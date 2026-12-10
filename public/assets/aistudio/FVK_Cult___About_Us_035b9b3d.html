@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>about — fvk cult (@fvk.cult)</title>
+  <meta name="description" content="FVK Cult (@fvk.cult) — Gen-Z creator club, indie filmmaker collective, underground parties & heavy streetwear drip. Zero fucks given." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            cultBlack: '#000000',
+            cultCard: '#121212',
+            cultMenu: '#161616',
+            cultRed: '#e04322',
+            cultOrange: '#d93814',
+            cultGlow: '#ff3b1d',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base dark aesthetic & custom selection */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', 'Helvetica Neue', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #ff3b1d;
+      color: #000000;
+    }
+
+    /* Pure CSS Halftone Dot-Matrix Portrait Placeholder (Zero <img> tags) */
+    .halftone-frame {
+      background-color: #d93814;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Halftone dot grid overlay */
+    .halftone-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#000000 1.45px, transparent 1.55px);
+      background-size: 6px 6px;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    /* Pure CSS Silhouette Shape rendered in halftone density */
+    .halftone-silhouette-1 {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 34% 38% at 50% 42%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 55%, transparent 74%),
+        radial-gradient(ellipse 56% 36% at 50% 96%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 60%, transparent 78%);
+      mix-blend-mode: multiply;
+    }
+
+    .halftone-silhouette-2 {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 39%, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.7) 30%, transparent 44%),
+        radial-gradient(ellipse 64% 34% at 50% 98%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.7) 58%, transparent 76%);
+      mix-blend-mode: multiply;
+    }
+
+    .halftone-silhouette-3 {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 38% 46% at 50% 45%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.62) 56%, transparent 73%),
+        radial-gradient(ellipse 60% 35% at 50% 97%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 60%, transparent 77%);
+      mix-blend-mode: multiply;
+    }
+
+    /* Subtle scanline/grain texture on halftone cards */
+    .halftone-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#000000 2.1px, transparent 2.2px);
+      background-size: 8px 8px;
+      background-position: 3px 3px;
+      opacity: 0.35;
+      mask-image: radial-gradient(circle at 50% 55%, black 35%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 55%, black 35%, transparent 78%);
+    }
+
+    /* Footer burnt red-orange gradient */
+    .footer-glow {
+      background: linear-gradient(
+        180deg,
+        #000000 0%,
+        #000000 26%,
+        #3a0e05 52%,
+        #8f220b 74%,
+        #d93814 90%,
+        #ff3b1d 100%
+      );
+    }
+
+    /* Pill glow dot pulse */
+    @keyframes dotPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(255, 59, 29, 0);
+      }
+    }
+
+    .glow-dot {
+      animation: dotPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Pill bounce feedback */
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.9) rotate(-4deg); }
+      75% { transform: scale(1.08) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .animate-pop {
+      animation: pillPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 3D Inflated Silver Chrome Balloon Wordmark ('fvk') */
+    .fvk-chrome-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.85;
+      text-transform: lowercase;
+      user-select: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 2px 8px rgba(255, 85, 35, 0.45));
+    }
+
+    .fvk-chrome-wordmark:hover {
+      transform: scale(1.03) translateY(-2px);
+      filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.75)) drop-shadow(0 4px 16px rgba(255, 110, 50, 0.7));
+    }
+
+    .fvk-chrome-glyph {
+      position: relative;
+      display: inline-block;
+      padding: 0 0.015em;
+      /* Multi-stop liquid-chrome silver metallic gradient */
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f2f5f8 14%,
+        #9aa2ab 30%,
+        #2b3036 47%,
+        #eef2f6 53%,
+        #ffffff 66%,
+        #b8c0c8 80%,
+        #5e6670 91%,
+        #ff8f6b 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+      /* Rounded balloon bevel & specular inner glow */
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4),
+        0 -2px 6px rgba(255, 255, 255, 0.35),
+        0 10px 18px rgba(25, 6, 2, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased selection:bg-[#ff3b1d] selection:text-black">
+
+  <!-- Main Mobile-First Container (centered editorial column on larger screens, full width on mobile) -->
+  <div class="relative min-h-screen w-full mx-auto bg-black">
+
+    <!-- =========================================================
+         1. TOP NAVIGATION BAR
+    ========================================================== -->
+    <header class="sticky top-0 z-40 w-full max-w-5xl mx-auto px-5 pt-5 pb-3 flex items-center justify-between bg-black/80 backdrop-blur-md">
+      <!-- Left: Hindi Back Link -->
+      <button
+        id="backBtn"
+        type="button"
+        class="text-[#e04322] hover:text-[#ff5733] text-base sm:text-lg font-medium tracking-tight transition-colors cursor-pointer py-1 px-1"
+        aria-label="Go back"
+      >
+        पीछे
+      </button>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION ('cult backstage')
+    ========================================================== -->
+    <main class="w-full">
+      <section class="relative w-full max-w-2xl mx-auto pt-6 sm:pt-10 pb-4 px-3 sm:px-6">
+        <!-- Stacked Bold Lowercase Title -->
+        <div class="relative z-20 text-center select-none pointer-events-none">
+          <h1 class="text-[2.75rem] sm:text-6xl font-bold tracking-[-0.04em] leading-[0.92] text-white lowercase">
+            cult<br />backstage
+          </h1>
+        </div>
+
+        <!-- Full-Width Dashed Horizontal Divider with Scissors Icon -->
+        <div class="mt-8 pt-2 flex items-center gap-3 w-full">
+          <span class="text-white text-lg sm:text-xl leading-none select-none" aria-hidden="true">✂</span>
+          <div class="flex-1 border-t border-dashed border-neutral-600"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. 'our founders' SECTION (Halftone CSS Placeholder Cards)
+      ========================================================== -->
+      <section class="w-full max-w-4xl mx-auto px-6 sm:px-10 pt-10 sm:pt-14 pb-12">
+        <!-- Centered Heading: bold lowercase 'our' + italic serif 'founder' -->
+        <h2 class="text-center text-3xl sm:text-4xl tracking-tight text-white mb-10 sm:mb-12">
+          <span class="font-bold lowercase">our</span>
+          <span class="font-serif italic font-normal text-[2.25rem] sm:text-[2.75rem] ml-0.5">founder</span>
+        </h2>
+
+        <!-- Centered Single Founder Card -->
+        <div class="max-w-[320px] mx-auto">
+
+          <!-- Founder Card 01 -->
+          <article class="group flex flex-col">
+            <div class="halftone-frame aspect-square w-full rounded-[12px] border border-white/10 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+              <img
+                src="/assets/aistudio/IMG_20261210_163141_ca5ddf14.png"
+                alt="Harshit Singh"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="mt-3 text-left">
+              <h3 class="text-[15px] sm:text-base font-medium text-white tracking-tight">
+                Harshit Singh <span class="font-serif italic font-normal text-lg text-white/95">(19)</span>
+              </h3>
+              <a href="https://www.instagram.com/Harshxt.xi/" target="_blank" rel="noopener noreferrer" class="block text-sm text-[#777777] hover:text-[#ff3b1d] transition-colors mt-0.5">
+                @Harshxt.xi
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. ABOUT US & MANIFESTO SECTION (Full SEO-Optimized Narrative)
+      ========================================================== -->
+      <section id="about" aria-labelledby="aboutHeading" class="w-full max-w-2xl mx-auto px-6 sm:px-8 pt-8 sm:pt-12 pb-16">
+        <!-- Editorial Section Header -->
+        <div class="text-center mb-10 sm:mb-12">
+          <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#ff3b1d] mb-2">
+            about fvk cult • @fvk.cult
+          </p>
+          <h2 id="aboutHeading" class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white lowercase">
+            built different. <span class="font-serif italic font-normal text-[2.2rem] sm:text-[3.35rem] text-white/95">zero fucks given.</span>
+          </h2>
+        </div>
+
+        <!-- Centered Raw Lowercase Manifesto Opening -->
+        <div class="space-y-6 text-center text-[15px] sm:text-[17px] leading-[1.72] text-neutral-300 lowercase">
+          <p>
+            <strong class="text-white font-semibold">fvk cult</strong> isn’t your average corporate agency, gatekept creative club, or try-hard fashion label. we are a raw, unfiltered <strong class="text-white font-medium">gen-z creator community</strong>, <strong class="text-white font-medium">underground party collective</strong>, and <strong class="text-white font-medium">streetwear brand</strong> built for the misfits, the beginners, and the ones who refuse to blend in.
+          </p>
+          <p>
+            whether you are shooting your first vertical short film at 3 am, figuring out how to survive the creative grind, or just looking for a space where you can chill without fake hustle culture—you just found your people.
+          </p>
+        </div>
+
+        <!-- Three Core Pillars: Creators, Parties, Drip -->
+        <div class="mt-12 sm:mt-14 space-y-6">
+
+          <!-- Pillar 01: Supporting Newbie Creators & Filmmakers -->
+          <article class="bg-[#0d0d0d] border border-white/10 hover:border-[#ff3b1d]/50 rounded-2xl p-6 sm:p-7 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#ff3b1d]">01 / day zero</span>
+              <span class="text-xs font-serif italic text-neutral-400">no gatekeeping</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white lowercase mb-3">
+              supporting newbie creators <span class="font-serif italic font-normal text-2xl sm:text-[1.7rem]">&amp; indie filmmakers</span>
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-[1.68] text-neutral-300 lowercase mb-4">
+              starting out as an independent creator, artist, or filmmaker sucks when everyone expects you to already have 100k followers and a studio budget. at <strong class="text-white font-medium">fvk cult</strong>, we back <strong class="text-white font-medium">newbie creators</strong> from day zero.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-400 lowercase">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">no gatekeeping:</strong> you don’t need a polished portfolio or industry connections to pull up.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">real community:</strong> connect with emerging filmmakers, editors, designers, and gen-z storytellers building from scratch.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">create, fail, repeat:</strong> we celebrate messy first drafts, experimental edits, and pure creative freedom without pressure.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pillar 02: Underground Parties & Zero Pretense -->
+          <article class="bg-[#0d0d0d] border border-white/10 hover:border-[#ff3b1d]/50 rounded-2xl p-6 sm:p-7 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#ff3b1d]">02 / afterhours</span>
+              <span class="text-xs font-serif italic text-neutral-400">zero pretense</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white lowercase mb-3">
+              the parties: pure chaos, <span class="font-serif italic font-normal text-2xl sm:text-[1.7rem]">good energy &amp; fun</span>
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-[1.68] text-neutral-300 lowercase mb-4">
+              forget overpriced vip tables and dead networking mixers. <strong class="text-white font-medium">fvk cult hosts underground parties and secret pop-ups</strong> designed for one thing: having an unreal time.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-400 lowercase">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">unmatched vibe:</strong> high-energy nights, raw music, live creator cyphers, and an atmosphere where nobody poses for validation.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">chill &amp; connect:</strong> meet people who match your frequency—no stiff small talk, just pure fun and unforgettable memories.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pillar 03: Heavy Streetwear Drip & Main-Character Energy -->
+          <article class="bg-[#0d0d0d] border border-white/10 hover:border-[#ff3b1d]/50 rounded-2xl p-6 sm:p-7 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#ff3b1d]">03 / heavy drip</span>
+              <span class="text-xs font-serif italic text-neutral-400">main-character energy</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white lowercase mb-3">
+              the drip: streetwear that <span class="font-serif italic font-normal text-2xl sm:text-[1.7rem]">hits different</span>
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-[1.68] text-neutral-300 lowercase mb-4">
+              what you wear should say everything before you even speak. the <strong class="text-white font-medium">fvk cult merch and streetwear line</strong> is engineered to give you instant main-character energy and make sure you never look like everyone else in the room.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-400 lowercase">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">limited drops:</strong> bold graphics, heavyweight fabrics, and statement pieces made for late-night shoots and loud rooms.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#ff3b1d] mt-0.5">✦</span>
+                <span><strong class="text-neutral-200 font-medium">fuel the culture:</strong> every piece of <strong class="text-neutral-200 font-medium">fvk cult drip</strong> directly powers our free creator meetups, indie film projects, and community events.</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <!-- Closing Manifesto Note + Reach Out CTA Pill -->
+        <div class="mt-12 sm:mt-14 text-center space-y-5">
+          <p class="text-sm sm:text-[16px] leading-[1.75] text-neutral-400 lowercase max-w-lg mx-auto">
+            we don’t have a 10-step masterplan, and we aren’t selling you a grindset course. <strong class="text-neutral-200 font-medium">fvk cult</strong> is for people who want to chill, make cool stuff, throw legendary parties, and wear drip that sets them apart from the crowd. aap aaye accha laga... <span class="font-serif italic text-neutral-200 text-lg">shab-ba-khair.</span>
+          </p>
+
+          <p class="text-xs sm:text-sm font-medium text-white lowercase tracking-tight">
+            stop blending in. pull up, grab the drip, and join the cult.
+          </p>
+
+          <div class="pt-3 flex justify-center">
+            <button
+              id="reachOutBtn"
+              type="button"
+              class="inline-flex items-center gap-3 bg-black hover:bg-[#141414] text-white text-sm sm:text-base font-medium px-7 py-3.5 rounded-full border border-white/25 hover:border-[#ff3b1d] transition-all cursor-pointer shadow-[0_0_30px_rgba(255,59,29,0.16)]"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff3b1d] glow-dot"></span>
+              <span>Reach Out</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         5. FOOTER WITH BURNT RED-ORANGE GLOW & 3D 'fvk' WORDMARK
+    ========================================================== -->
+    <footer class="footer-glow w-full pt-12 pb-10 px-6 sm:px-10">
+      <div class="max-w-2xl mx-auto">
+        <!-- Two-Column Lowercase Navigation Links -->
+        <div class="grid grid-cols-2 gap-8 text-sm sm:text-[15px] text-white/90 lowercase">
+          <!-- Left Column -->
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2.5">
+              <a href="#about" class="hover:text-[#ff3b1d] transition-colors">about</a>
+              <button type="button" class="open-contact-trigger text-left hover:text-[#ff3b1d] transition-colors cursor-pointer">model for us</button>
+              <button type="button" class="open-contact-trigger text-left hover:text-[#ff3b1d] transition-colors cursor-pointer">contact</button>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <a href="#about" class="text-left hover:text-[#ff3b1d] transition-colors">creator club</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <a href="#about" class="text-left hover:text-[#ff3b1d] transition-colors">drip drops</a>
+              <a href="#about" class="text-left hover:text-[#ff3b1d] transition-colors">parties</a>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="flex flex-col gap-6 items-end text-right">
+            <div class="flex flex-col gap-2.5">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff3b1d] transition-colors">youtube</a>
+              <a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff3b1d] transition-colors">instagram</a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff3b1d] transition-colors">pinterest</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#ff3b1d] transition-colors">linkedin</a>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <a href="#about" class="text-right hover:text-[#ff3b1d] transition-colors">filmmakers</a>
+              <button id="sizeChartBtn" type="button" class="text-right hover:text-[#ff3b1d] transition-colors cursor-pointer">size chart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Massive Edge-to-Edge Lowercase Wordmark ('fvk' in 3D Silver Chrome Balloon Style) -->
+        <div class="mt-14 sm:mt-20 pt-2 select-none text-center">
+          <div
+            id="brandWordmark"
+            title="fvk cult (@fvk.cult)"
+            class="fvk-chrome-wordmark cursor-pointer w-full"
+            style="font-size: clamp(6.2rem, 30vw, 14.5rem);"
+            aria-label="fvk"
+          >
+            <svg
+              viewBox="0 0 540 230"
+              class="w-full max-w-[520px] h-auto mx-auto overflow-visible"
+              role="img"
+              aria-label="fvk 3D silver chrome balloon logo"
+            >
+              <defs>
+                <!-- Liquid Silver Chrome Metallic Gradient -->
+                <linearGradient id="fvkChromeFill" x1="0%" y1="0%" x2="8%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="14%" stop-color="#eef2f6" />
+                  <stop offset="31%" stop-color="#8b939c" />
+                  <stop offset="46%" stop-color="#23272c" />
+                  <stop offset="51%" stop-color="#d8dfe6" />
+                  <stop offset="64%" stop-color="#ffffff" />
+                  <stop offset="79%" stop-color="#9ca4ae" />
+                  <stop offset="91%" stop-color="#484e56" />
+                  <stop offset="100%" stop-color="#ff9978" />
+                </linearGradient>
+
+                <!-- Specular Rim Gradient -->
+                <linearGradient id="fvkRimStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="45%" stop-color="#cfd6de" stop-opacity="0.55" />
+                  <stop offset="75%" stop-color="#ffffff" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ff6b3d" stop-opacity="0.9" />
+                </linearGradient>
+
+                <!-- 3D Balloon Inflation Filter (Specular Lighting + Inner Bevel + Drop Shadow) -->
+                <filter id="fvkBalloon3D" x="-15%" y="-15%" width="130%" height="135%">
+                  <!-- Soften alpha to create rounded balloon inflation heightmap -->
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="blurAlpha" />
+
+                  <!-- Primary top-left studio specular highlight -->
+                  <feSpecularLighting
+                    in="blurAlpha"
+                    surfaceScale="9"
+                    specularConstant="1.35"
+                    specularExponent="34"
+                    lighting-color="#ffffff"
+                    result="specWhite"
+                  >
+                    <fePointLight x="190" y="-90" z="190" />
+                  </feSpecularLighting>
+                  <feComposite in="specWhite" in2="SourceAlpha" operator="in" result="specWhiteClipped" />
+
+                  <!-- Secondary warm red-orange bottom rim reflection from footer glow -->
+                  <feSpecularLighting
+                    in="blurAlpha"
+                    surfaceScale="7"
+                    specularConstant="0.95"
+                    specularExponent="22"
+                    lighting-color="#ff5e2b"
+                    result="specWarm"
+                  >
+                    <fePointLight x="270" y="340" z="120" />
+                  </feSpecularLighting>
+                  <feComposite in="specWarm" in2="SourceAlpha" operator="in" result="specWarmClipped" />
+
+                  <!-- Combine metallic gradient base + white specular + warm rim light -->
+                  <feMerge>
+                    <feMergeNode in="SourceGraphic" />
+                    <feMergeNode in="specWhiteClipped" />
+                    <feMergeNode in="specWarmClipped" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Rounded Heavy Balloon Letterforms ('fvk') -->
+              <text
+                x="50%"
+                y="186"
+                text-anchor="middle"
+                fill="url(#fvkChromeFill)"
+                stroke="url(#fvkRimStroke)"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                filter="url(#fvkBalloon3D)"
+                style="
+                  font-family: 'Inter', 'Arial Rounded MT Bold', -apple-system, BlinkMacSystemFont, sans-serif;
+                  font-weight: 900;
+                  font-size: 214px;
+                  letter-spacing: -11px;
+                "
+              >
+                fvk
+              </text>
+            </svg>
+          </div>
+          <p class="mt-2 text-[11px] font-mono tracking-widest uppercase text-white/80">
+            @fvk.cult • zero fucks given
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================
+       MINIMAL CONTACT / JOIN MODAL (Replaces alert())
+  ========================================================== -->
+  <div
+    id="contactModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-5"
+  >
+    <div class="w-full max-w-sm bg-[#111111] border border-white/20 rounded-2xl p-6 shadow-2xl relative">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 text-neutral-400 hover:text-white text-lg cursor-pointer px-2"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 rounded-full bg-[#ff3b1d]"></span>
+        <span class="text-xs font-mono text-neutral-400">@fvk.cult</span>
+      </div>
+
+      <h3 id="modalTitle" class="text-2xl font-bold tracking-tight lowercase text-white">
+        pull up to <span class="font-serif italic font-normal text-3xl">fvk cult</span>
+      </h3>
+      <p class="text-xs text-neutral-400 mt-1 lowercase">
+        newbie creator, filmmaker, or just want invite codes to the next party & drip drop? drop your handle.
+      </p>
+
+      <form id="cultContactForm" class="mt-5 space-y-3.5">
+        <div>
+          <label for="handleInput" class="block text-xs text-neutral-400 lowercase mb-1">instagram / portfolio handle</label>
+          <input
+            id="handleInput"
+            type="text"
+            required
+            placeholder="@yourhandle"
+            class="w-full bg-black border border-white/15 focus:border-[#ff3b1d] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 outline-none transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="vibeSelect" class="block text-xs text-neutral-400 lowercase mb-1">what are you here for?</label>
+          <select
+            id="vibeSelect"
+            class="w-full bg-black border border-white/15 focus:border-[#ff3b1d] rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition-colors lowercase"
+          >
+            <option value="chill">just chilling / doing nothing</option>
+            <option value="creator">newbie creator / filmmaker support</option>
+            <option value="parties">underground party guestlist</option>
+            <option value="drip">early access to heavy drip</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 bg-[#ff3b1d] hover:bg-[#e04322] text-black font-semibold text-sm lowercase py-3 rounded-full transition-colors cursor-pointer"
+        >
+          send signal →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div
+    id="toastBanner"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 bg-[#161616] border border-white/20 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap"
+  ></div>
+
+  <!-- =========================================================
+       INTERACTIVE LOGIC
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backBtn = document.getElementById('backBtn');
+      const reachOutBtn = document.getElementById('reachOutBtn');
+      const contactModal = document.getElementById('contactModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cultContactForm = document.getElementById('cultContactForm');
+      const openContactTriggers = document.querySelectorAll('.open-contact-trigger');
+      const sizeChartBtn = document.getElementById('sizeChartBtn');
+      const brandWordmark = document.getElementById('brandWordmark');
+      const toastBanner = document.getElementById('toastBanner');
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // Hindi Back Link ('पीछे')
+      backBtn.addEventListener('click', () => {
+        if (window.history.length > 1) {
+          showToast('going back... (पीछे)');
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('already at top of @fvk.cult');
+        }
+      });
+
+      // Contact / Reach Out Modal
+      function openModal() {
+        contactModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        contactModal.classList.add('hidden');
+      }
+
+      reachOutBtn.addEventListener('click', openModal);
+      openContactTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', openModal);
+      });
+      closeModalBtn.addEventListener('click', closeModal);
+
+      contactModal.addEventListener('click', (e) => {
+        if (e.target === contactModal) closeModal();
+      });
+
+      cultContactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const handle = document.getElementById('handleInput').value.trim();
+        closeModal();
+        cultContactForm.reset();
+        showToast(`welcome to the cult, ${handle || 'friend'} ✦`);
+      });
+
+      sizeChartBtn.addEventListener('click', () => {
+        showToast('oversized boxy fit — size down for regular, tts for drip');
+      });
+
+      brandWordmark.addEventListener('click', () => {
+        brandWordmark.classList.remove('animate-pop');
+        void brandWordmark.offsetWidth;
+        brandWordmark.classList.add('animate-pop');
+        showToast('fvk cult — zero fucks given ✦');
+      });
+    });
+  </script>
+</body>
+</html>

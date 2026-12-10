@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+Ol+Chiki&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;900&family=Noto+Sans+Ol+Chiki&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{--orange:#ff6a00;--orange-d:#c24a00;--orange-dd:#8a3200;--ink:#000;--paper:#ff6a00}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -83,6 +83,9 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
 #page.open #menubtn i:nth-child(1){top:25px;transform:rotate(45deg)}
 #page.open #menubtn i:nth-child(2){top:25px;transform:rotate(-45deg)}
 #menubtn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#aboutView{position:fixed;inset:0;z-index:60;background:#000;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+#aboutView.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+#aboutFrame{width:100%;height:100%;border:0;display:block;background:#000}
 
 /* Stage 1: black intro */
 #intro{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
@@ -147,9 +150,28 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
 #orange.dark #follow{color:#1a0a00;background:linear-gradient(#ff8a2a,#ff6a00);box-shadow:0 1px 0 #ffc08a inset,0 5px 0 #c24a00,0 10px 0 #8a3200,0 18px 24px rgba(255,106,0,.3)}
 #orange.dark #follow:active{box-shadow:0 1px 0 #ffc08a inset,0 0 0 #c24a00,0 2px 0 #8a3200,0 4px 8px rgba(255,106,0,.3)}
 
+/* Shared bottom footer matching About Us design */
+#siteFooter{display:none;flex:none;width:100%;position:relative;z-index:3;padding:56px 24px calc(44px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000000 26%,#3a0e05 52%,#8f220b 74%,#d93814 90%,#ff3b1d 100%);font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#fff}
+#orange.dark #siteFooter{display:block}
+.footer-inner{max-width:672px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;font-size:clamp(14px,3.6vw,15px);color:rgba(255,255,255,.9);text-transform:lowercase}
+.footer-col{display:flex;flex-direction:column;gap:24px}
+.footer-col.right{align-items:flex-end;text-align:right}
+.footer-group{display:flex;flex-direction:column;gap:10px}
+.footer-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;text-align:inherit;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.footer-link:hover{color:#ff3b1d}
+.footer-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.footer-wordmark-wrap{margin-top:clamp(56px,8vw,80px);padding-top:8px;user-select:none;text-align:center}
+.fvk-chrome-wordmark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:100%;cursor:pointer;user-select:none;transition:transform .3s cubic-bezier(.22,1,.36,1),filter .3s ease;filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 2px 8px rgba(255,85,35,.45));-webkit-tap-highlight-color:transparent}
+.fvk-chrome-wordmark:hover{transform:scale(1.03) translateY(-2px);filter:drop-shadow(0 22px 32px rgba(0,0,0,.75)) drop-shadow(0 4px 16px rgba(255,110,50,.7))}
+.fvk-chrome-wordmark svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+@keyframes footerPop{0%{transform:scale(1)}40%{transform:scale(.9) rotate(-4deg)}75%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0deg)}}
+.fvk-chrome-wordmark.animate-pop{animation:footerPop .36s cubic-bezier(.22,1,.36,1)}
+.footer-tagline{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+
 @media (prefers-reduced-motion:reduce){
-  #num.roll,#num.flick,#num.settle,#word.pop{animation:none}
-  #orange,.curtain{transition:none}
+  #num.roll,#num.flick,#num.settle,#word.pop,.fvk-chrome-wordmark.animate-pop{animation:none}
+  #orange,.curtain,.fvk-chrome-wordmark{transition:none}
 }
 </style>
 </head>
@@ -157,7 +179,7 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
 
 <nav id="menu" aria-label="menu" aria-hidden="true">
   <ul><li><a href="#">login</a></li><li><a href="#">signup</a></li></ul>
-  <ul><li><a href="#">blog</a></li><li><a href="#">about us</a></li><li><a href="#">membership</a></li></ul>
+  <ul><li><a href="#">brand deals</a></li><li><a href="/about" id="aboutLink">about us</a></li><li><a href="#">membership</a></li></ul>
   <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="#">merch</a></li><li><a href="#">event</a></li><li><a href="#">linkedin</a></li></ul>
 </nav>
 
@@ -204,12 +226,90 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
       </div>
     </div>
   </section>
+  <footer id="siteFooter" aria-label="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-group">
+            <a href="/about" id="footerAboutLink" class="footer-link">about us</a>
+            <button type="button" class="footer-link footer-soon">model for us</button>
+            <button type="button" class="footer-link footer-soon">contact</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" class="footer-link footer-soon">creator club</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" class="footer-link footer-soon">drip drops</button>
+            <button type="button" class="footer-link footer-soon">parties</button>
+          </div>
+        </div>
+        <div class="footer-col right">
+          <div class="footer-group">
+            <button type="button" class="footer-link footer-soon">merch</button>
+            <a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener noreferrer" class="footer-link">instagram</a>
+            <button type="button" class="footer-link footer-soon">event</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" class="footer-link footer-soon">linkedin</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" class="footer-link footer-soon">filmmakers</button>
+            <button type="button" class="footer-link footer-soon">size chart</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-wordmark-wrap">
+        <div id="footerBrandWordmark" title="fvk cult (@fvk.cult)" class="fvk-chrome-wordmark" aria-label="fvk">
+          <svg viewBox="0 0 540 230" role="img" aria-label="fvk 3D silver chrome balloon logo">
+            <defs>
+              <linearGradient id="siteFvkChromeFill" x1="0%" y1="0%" x2="8%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="14%" stop-color="#eef2f6" />
+                <stop offset="31%" stop-color="#8b939c" />
+                <stop offset="46%" stop-color="#23272c" />
+                <stop offset="51%" stop-color="#d8dfe6" />
+                <stop offset="64%" stop-color="#ffffff" />
+                <stop offset="79%" stop-color="#9ca4ae" />
+                <stop offset="91%" stop-color="#484e56" />
+                <stop offset="100%" stop-color="#ff9978" />
+              </linearGradient>
+              <linearGradient id="siteFvkRimStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#cfd6de" stop-opacity="0.55" />
+                <stop offset="75%" stop-color="#ffffff" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ff6b3d" stop-opacity="0.9" />
+              </linearGradient>
+              <filter id="siteFvkBalloon3D" x="-15%" y="-15%" width="130%" height="135%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="blurAlpha" />
+                <feSpecularLighting in="blurAlpha" surfaceScale="9" specularConstant="1.35" specularExponent="34" lighting-color="#ffffff" result="specWhite">
+                  <fePointLight x="190" y="-90" z="190" />
+                </feSpecularLighting>
+                <feComposite in="specWhite" in2="SourceAlpha" operator="in" result="specWhiteClipped" />
+                <feSpecularLighting in="blurAlpha" surfaceScale="7" specularConstant="0.95" specularExponent="22" lighting-color="#ff5e2b" result="specWarm">
+                  <fePointLight x="270" y="340" z="120" />
+                </feSpecularLighting>
+                <feComposite in="specWarm" in2="SourceAlpha" operator="in" result="specWarmClipped" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="specWhiteClipped" />
+                  <feMergeNode in="specWarmClipped" />
+                </feMerge>
+              </filter>
+            </defs>
+            <text x="50%" y="186" text-anchor="middle" fill="url(#siteFvkChromeFill)" stroke="url(#siteFvkRimStroke)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#siteFvkBalloon3D)" style="font-family:'Inter','Arial Rounded MT Bold',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900;font-size:214px;letter-spacing:-11px">fvk</text>
+          </svg>
+        </div>
+        <p class="footer-tagline">@fvk.cult &bull; zero fucks given</p>
+      </div>
+    </div>
+  </footer>
 </div>
 <div id="curtains" aria-hidden="true">
   <div class="curtain left"><div class="curtain-inner"><div class="c-word" lang="en">namaste</div><div class="c-lang">for everyone</div></div></div>
   <div class="curtain right"><div class="curtain-inner"><div class="c-word" lang="en">namaste</div><div class="c-lang">for everyone</div></div></div>
 </div>
 </div>
+<div id="aboutView" aria-hidden="true"><iframe id="aboutFrame" title="About fvk cult"></iframe></div>
 
 <script>
 (function(){
@@ -337,9 +437,51 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
     })(t0);
   }
 
+  var ABOUT_URL='/assets/aistudio/FVK_Cult___About_Us_035b9b3d.html';
+  var aboutView=document.getElementById('aboutView'),
+      aboutFrame=document.getElementById('aboutFrame'),
+      aboutLoaded=false;
+  function ensureAboutLoaded(){
+    if(!aboutLoaded){
+      aboutLoaded=true;
+      aboutFrame.src=ABOUT_URL;
+    }
+  }
+  function openAbout(){
+    ensureAboutLoaded();
+    try{ if(aboutFrame.contentWindow) aboutFrame.contentWindow.scrollTo(0,0); }catch(e){}
+    aboutView.classList.add('open');
+    aboutView.setAttribute('aria-hidden','false');
+  }
+  function closeAbout(){
+    aboutView.classList.remove('open');
+    aboutView.setAttribute('aria-hidden','true');
+  }
+  aboutFrame.addEventListener('load',function(){
+    try{
+      var doc=aboutFrame.contentDocument||aboutFrame.contentWindow.document;
+      var back=doc&&doc.getElementById('backBtn');
+      if(back){
+        back.addEventListener('click',function(e){
+          e.stopImmediatePropagation();
+          closeAbout();
+        },true);
+      }
+      if(doc){
+        doc.addEventListener('keydown',function(e){
+          if(e.key==='Escape'){
+            var modal=doc.getElementById('contactModal');
+            if(!modal||modal.classList.contains('hidden')) closeAbout();
+          }
+        });
+      }
+    }catch(e){}
+  });
+
   function armScroll(){
     if(armed) return; armed=true;
     menubtn.hidden=false;
+    ensureAboutLoaded();
     orange.scrollTop=0;
     orange.tabIndex=-1;
     try{ orange.focus({preventScroll:true}); }catch(e){}
@@ -393,16 +535,47 @@ body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
   menubtn.addEventListener('click',function(e){ e.stopPropagation(); setMenu(!page.classList.contains('open')); });
   page.addEventListener('click',function(){ if(page.classList.contains('open')) setMenu(false); });
   var toast=document.getElementById('toast'), toastT=null;
+  function showSoonToast(){
+    toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT=setTimeout(function(){ toast.classList.remove('show'); },3800);
+  }
   menu.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('a'):null;
     if(!a) return;
     e.preventDefault();
-    toast.classList.add('show');
-    clearTimeout(toastT);
-    toastT=setTimeout(function(){ toast.classList.remove('show'); },3800);
+    if(a.id==='aboutLink'){
+      setMenu(false);
+      openAbout();
+      return;
+    }
+    showSoonToast();
   });
+  var footerAboutLink=document.getElementById('footerAboutLink'),
+      footerBrandWordmark=document.getElementById('footerBrandWordmark');
+  if(footerAboutLink){
+    footerAboutLink.addEventListener('click',function(e){
+      e.preventDefault();
+      openAbout();
+    });
+  }
+  document.querySelectorAll('#siteFooter .footer-soon').forEach(function(el){
+    el.addEventListener('click',showSoonToast);
+  });
+  if(footerBrandWordmark){
+    footerBrandWordmark.addEventListener('click',function(){
+      footerBrandWordmark.classList.remove('animate-pop');
+      void footerBrandWordmark.offsetWidth;
+      footerBrandWordmark.classList.add('animate-pop');
+    });
+  }
   toast.addEventListener('click',function(){ toast.classList.remove('show'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(aboutView.classList.contains('open')) closeAbout();
+      else setMenu(false);
+    }
+  });
 
   setTimeout(openNamaste,2000);
 })();
