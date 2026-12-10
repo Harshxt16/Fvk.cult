@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand Deals — Lipstick Scroll</title>
+<meta name="claude:search" content="A dark, scroll-driven landing page with a 3D purple lipstick that rises to the centre of the screen. Brand names Hilary Rhoda and buddysearch.in appear one after another with glowing backlights, followed by a list of more brands. Looks like a cinematic brand-deals showcase.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;900&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--or:#ff6a00;--pu:#c084fc;--mut:#cfcfd4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:radial-gradient(circle at 50% 40%,#120806,#000 65%);color:var(--fg);font-family:"Archivo Black",Arial Black,Helvetica,sans-serif;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0}
+#gA{background:radial-gradient(circle at 50% 50%,rgba(168,85,247,.6),rgba(88,28,135,.3) 32%,transparent 62%)}
+#gB{background:radial-gradient(circle at 50% 50%,rgba(255,106,0,.5),rgba(120,40,0,.25) 32%,transparent 62%)}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+.lbl{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:700;letter-spacing:.42em;color:var(--or);font-size:clamp(12px,1.6vw,18px);text-transform:uppercase;margin-bottom:2.2vh}
+.big{font-size:clamp(44px,10.5vw,150px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.it{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+.or{color:var(--or)}.pu{color:var(--pu)}
+.back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 22px);left:28px;z-index:10;color:#e2492f;font:400 24px "Tiro Devanagari Hindi",serif;text-decoration:none}
+.scroll{position:absolute;bottom:6vh;left:0;right:0;font-size:13px;letter-spacing:.45em;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{font-style:normal;font-size:22px;animation:b 1.6s ease-in-out infinite}
+@keyframes b{50%{transform:translateY(8px)}}
+.brand .lbl,.brand .big,.brand .sub{opacity:0;transform:translateY(40px);filter:blur(10px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+.brand .big{transition-delay:.08s}.brand .sub{transition-delay:.2s}
+.brand.on .lbl,.brand.on .big,.brand.on .sub{opacity:1;transform:none;filter:none}
+.sub{margin-top:3vh;font-family:Arial,sans-serif;color:var(--mut);font-size:clamp(12px,1.5vw,16px);letter-spacing:.08em}
+
+.list{margin-top:6vh;display:grid;grid-template-columns:repeat(2,1fr);gap:2.2vh 6vw;width:min(900px,100%)}
+.list div{font-size:clamp(20px,3.4vw,38px);text-align:left;padding:1.4vh 0;border-bottom:1px solid #ffffff22;opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.list div em{font-family:"Cormorant Garamond",Georgia,serif;color:var(--or);font-size:.6em;margin-right:.8em;font-style:normal;letter-spacing:.2em}
+.list.on div{opacity:1;transform:none}
+@media(max-width:560px){.list{grid-template-columns:1fr}}
+
+/* Shared bottom footer matching About Us design */
+.footer-glow{position:relative;z-index:4;width:100%;padding:72px 24px calc(44px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000000 26%,#3a0e05 52%,#8f220b 74%,#d93814 90%,#ff3b1d 100%);font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#fff}
+.footer-inner{max-width:672px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;font-size:clamp(14px,3.6vw,15px);color:rgba(255,255,255,.9);text-transform:lowercase}
+.footer-col{display:flex;flex-direction:column;gap:24px}
+.footer-col.right{align-items:flex-end;text-align:right}
+.footer-group{display:flex;flex-direction:column;gap:10px}
+.footer-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;text-align:inherit;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.footer-link:hover{color:#ff3b1d}
+.footer-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.footer-wordmark-wrap{margin-top:clamp(56px,8vw,80px);padding-top:8px;user-select:none;text-align:center}
+.fvk-chrome-wordmark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:100%;cursor:pointer;user-select:none;transition:transform .3s cubic-bezier(.22,1,.36,1),filter .3s ease;filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 2px 8px rgba(255,85,35,.45));-webkit-tap-highlight-color:transparent}
+.fvk-chrome-wordmark:hover{transform:scale(1.03) translateY(-2px);filter:drop-shadow(0 22px 32px rgba(0,0,0,.75)) drop-shadow(0 4px 16px rgba(255,110,50,.7))}
+.fvk-chrome-wordmark svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+@keyframes footerPop{0%{transform:scale(1)}40%{transform:scale(.9) rotate(-4deg)}75%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0deg)}}
+.fvk-chrome-wordmark.animate-pop{animation:footerPop .36s cubic-bezier(.22,1,.36,1)}
+.footer-tagline{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+#toastBanner{pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translate(-50%,12px);opacity:0;z-index:50;transition:opacity .25s ease,transform .25s ease;background:#161616;border:1px solid rgba(255,255,255,.2);color:#fff;font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:13px;padding:10px 18px;border-radius:9999px;box-shadow:0 20px 40px rgba(0,0,0,.6);white-space:nowrap}
+#toastBanner.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<a id="backBtn" class="back" href="/" aria-label="Go back">पीछे</a>
+<div class="glow" id="gA"></div><div class="glow" id="gB"></div>
+<canvas id="c"></canvas>
+
+<section id="top">
+  <div class="lbl">Brand Deals</div>
+  <div class="big">we deal <span class="it or">with them</span></div>
+  <div class="scroll">SCROLL<i>↓</i></div>
+</section>
+
+<section class="brand">
+  <div class="lbl">Brand 01 · Beauty</div>
+  <div class="big">Hilary <span class="it pu">Rhoda</span></div>
+  <div class="sub">Signature plum · Limited drop</div>
+</section>
+
+<section class="brand">
+  <div class="lbl">Brand 02 · Discovery</div>
+  <div class="big">buddysearch<span class="it or">.in</span></div>
+  <div class="sub">Search that feels like a friend</div>
+</section>
+
+<section id="more" class="brand">
+  <div class="lbl">And</div>
+  <div class="big">many <span class="it or">more</span></div>
+</section>
+
+<footer class="footer-glow" aria-label="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-group">
+          <a href="/about" id="footerAboutLink" class="footer-link">about us</a>
+          <button type="button" class="footer-link footer-soon">model for us</button>
+          <button type="button" class="footer-link footer-soon">contact</button>
+        </div>
+        <div class="footer-group">
+          <button type="button" class="footer-link footer-soon">creator club</button>
+        </div>
+        <div class="footer-group">
+          <button type="button" class="footer-link footer-soon">drip drops</button>
+          <button type="button" class="footer-link footer-soon">parties</button>
+        </div>
+      </div>
+      <div class="footer-col right">
+        <div class="footer-group">
+          <button type="button" class="footer-link footer-soon">merch</button>
+          <a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener noreferrer" class="footer-link">instagram</a>
+          <button type="button" class="footer-link footer-soon">event</button>
+        </div>
+        <div class="footer-group">
+          <button type="button" class="footer-link footer-soon">linkedin</button>
+        </div>
+        <div class="footer-group">
+          <button type="button" class="footer-link footer-soon">filmmakers</button>
+          <button type="button" id="sizeChartBtn" class="footer-link">size chart</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark-wrap">
+      <div id="brandWordmark" title="fvk cult (@fvk.cult)" class="fvk-chrome-wordmark" aria-label="fvk">
+        <svg viewBox="0 0 540 230" role="img" aria-label="fvk 3D silver chrome balloon logo">
+          <defs>
+            <linearGradient id="bdFvkChromeFill" x1="0%" y1="0%" x2="8%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="14%" stop-color="#eef2f6" />
+              <stop offset="31%" stop-color="#8b939c" />
+              <stop offset="46%" stop-color="#23272c" />
+              <stop offset="51%" stop-color="#d8dfe6" />
+              <stop offset="64%" stop-color="#ffffff" />
+              <stop offset="79%" stop-color="#9ca4ae" />
+              <stop offset="91%" stop-color="#484e56" />
+              <stop offset="100%" stop-color="#ff9978" />
+            </linearGradient>
+            <linearGradient id="bdFvkRimStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#cfd6de" stop-opacity="0.55" />
+              <stop offset="75%" stop-color="#ffffff" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#ff6b3d" stop-opacity="0.9" />
+            </linearGradient>
+            <filter id="bdFvkBalloon3D" x="-15%" y="-15%" width="130%" height="135%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="blurAlpha" />
+              <feSpecularLighting in="blurAlpha" surfaceScale="9" specularConstant="1.35" specularExponent="34" lighting-color="#ffffff" result="specWhite">
+                <fePointLight x="190" y="-90" z="190" />
+              </feSpecularLighting>
+              <feComposite in="specWhite" in2="SourceAlpha" operator="in" result="specWhiteClipped" />
+              <feSpecularLighting in="blurAlpha" surfaceScale="7" specularConstant="0.95" specularExponent="22" lighting-color="#ff5e2b" result="specWarm">
+                <fePointLight x="270" y="340" z="120" />
+              </feSpecularLighting>
+              <feComposite in="specWarm" in2="SourceAlpha" operator="in" result="specWarmClipped" />
+              <feMerge>
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="specWhiteClipped" />
+                <feMergeNode in="specWarmClipped" />
+              </feMerge>
+            </filter>
+          </defs>
+          <text x="50%" y="186" text-anchor="middle" fill="url(#bdFvkChromeFill)" stroke="url(#bdFvkRimStroke)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#bdFvkBalloon3D)" style="font-family:'Inter','Arial Rounded MT Bold',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900;font-size:214px;letter-spacing:-11px">fvk</text>
+        </svg>
+      </div>
+      <p class="footer-tagline">@fvk.cult &bull; zero fucks given</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toastBanner" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+
+try{
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
+document.querySelectorAll('.brand').forEach(function(b){io.observe(b)});
+}catch(e){document.querySelectorAll('.brand,.list').forEach(function(b){b.classList.add('on')})}
+
+var backBtn=document.getElementById('backBtn'),toastBanner=document.getElementById('toastBanner'),sizeChartBtn=document.getElementById('sizeChartBtn'),brandWordmark=document.getElementById('brandWordmark'),toastTimer=null;
+function showToast(msg){
+  if(!toastBanner)return;
+  toastBanner.textContent=msg;
+  toastBanner.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastBanner.classList.remove('show')},2600);
+}
+if(backBtn){
+  backBtn.addEventListener('click',function(e){
+    e.preventDefault();
+    if(window.history.length>1&&document.referrer){window.history.back()}
+    else{window.location.href='/'}
+  });
+}
+document.querySelectorAll('.footer-soon').forEach(function(el){
+  el.addEventListener('click',function(){showToast('nothing here yet — update coming soon')});
+});
+if(sizeChartBtn){
+  sizeChartBtn.addEventListener('click',function(){showToast('oversized boxy fit — size down for regular, tts for drip')});
+}
+if(brandWordmark){
+  brandWordmark.addEventListener('click',function(){
+    brandWordmark.classList.remove('animate-pop');
+    void brandWordmark.offsetWidth;
+    brandWordmark.classList.add('animate-pop');
+    showToast('fvk cult — zero fucks given ✦');
+  });
+}
+
+var cv=document.getElementById('c'),R;
+try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){cv.style.display='none';return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=9;
+S.add(new THREE.AmbientLight(0xffffff,.55));
+var k=new THREE.DirectionalLight(0xffffff,1.1);k.position.set(3,4,5);S.add(k);
+var p1=new THREE.PointLight(0xa855f7,2.2,20);p1.position.set(-4,1,3);S.add(p1);
+var p2=new THREE.PointLight(0xff6a00,1.6,20);p2.position.set(4,-2,2);S.add(p2);
+var p3=new THREE.PointLight(0xffffff,1.2,20);p3.position.set(0,3,-4);S.add(p3);
+
+function M(c,m,r){return new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r})}
+var gold=M(0xd4a84b,.7,.28),black=M(0x121216,.55,.22),plum=M(0x8a2be2,.1,.3);
+var G=new THREE.Group();S.add(G);
+function cyl(r,h,y,mat){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,64),mat);m.position.y=y;G.add(m);return m}
+cyl(.44,1.7,-.95,black);cyl(.46,.1,-1.78,gold);cyl(.46,.12,-.1,gold);
+var sleeve=cyl(.41,.5,.22,gold);
+var bg=new THREE.CylinderGeometry(.34,.34,1,64,1),pos=bg.attributes.position;
+for(var i=0;i<pos.count;i++){if(pos.getY(i)>0)pos.setY(i,pos.getY(i)+pos.getX(i)*.55)}
+bg.computeVertexNormals();
+var bullet=new THREE.Mesh(bg,plum);bullet.position.y=.97;G.add(bullet);
+
+function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();G.scale.setScalar(w<600?.85:1.15)}
+addEventListener('resize',size);size();
+
+var cur=0,mx=0,my=0,gA=document.getElementById('gA'),gB=document.getElementById('gB');
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+var cl=function(v){return Math.max(0,Math.min(1,v))};
+function loop(){
+  var vh=innerHeight,t=scrollY;cur+=(t-cur)*.09;
+  var e=cl(cur/vh),over=Math.max(0,cur-vh);
+  G.position.y=(cur-vh)*5.67/vh;
+  G.rotation.y=cur*.0045+mx*.8;
+  G.rotation.z=.22-my*.15;
+  G.rotation.x=my*.3;
+  bullet.position.y=.97+Math.sin(cur*.004)*.0;
+  gA.style.opacity=e*(1-cl(over/(.9*vh)));
+  gA.style.transform='translateY('+(-over*.7)+'px)';
+  gB.style.opacity=cl((cur-1.2*vh)/(.8*vh))*(1-cl((cur-2.2*vh)/(.8*vh)));
+  R.render(S,cam);requestAnimationFrame(loop)
+}
+loop();
+})();
+</script>
+</body>
+</html>
