@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARE YOU A SMALL BUSINESS? — 0% Commission Onboarding</title>
+  <meta name="description" content="Enlist your small business on our website for 0% per order commission. Keep 100% of every sale." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton (Condensed Display), Space Grotesk (Grotesque), JetBrains Mono (Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            sans: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            voidBlack: '#050505',
+            surfaceDark: '#0E0E0E',
+            electricOrange: '#FF5A00',
+            brightOrange: '#FF731D',
+            offWhite: '#F5F5F0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #050505;
+      color: #F5F5F0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #FF5A00;
+      color: #050505;
+    }
+
+    /* Subtle Architectural Grid Background */
+    .architectural-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    }
+
+    /* Tactile 3D Neo-Brutalist Electric Orange CTA Button */
+    .brutal-cta {
+      background: linear-gradient(180deg, #FF731D 0%, #FF5A00 100%);
+      color: #050505;
+      border: 2px solid #F5F5F0;
+      box-shadow: 0 6px 0 #9A3400, 0 0 38px rgba(255, 90, 0, 0.45);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.2s ease;
+    }
+
+    .brutal-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #9A3400, 0 0 54px rgba(255, 115, 29, 0.72);
+      filter: brightness(1.04);
+    }
+
+    .brutal-cta:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #9A3400, 0 0 24px rgba(255, 90, 0, 0.4);
+    }
+
+    /* Neo-Brutalist Hard Card Shadow */
+    .brutal-card {
+      background-color: #0C0C0C;
+      border: 1.5px solid rgba(245, 245, 240, 0.16);
+      box-shadow: 6px 6px 0px #1A1A1A;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .brutal-card:hover {
+      transform: translate(-2px, -2px);
+      border-color: #FF5A00;
+      box-shadow: 8px 8px 0px #FF5A00;
+    }
+
+    /* Range Slider Custom Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      background: #1F1F1F;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: #FF5A00;
+      border: 2px solid #F5F5F0;
+      border-radius: 2px;
+      margin-top: -8px;
+      box-shadow: 2px 2px 0 #050505;
+    }
+
+    /* Marquee Ticker Animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-[#F5F5F0] architectural-grid min-h-screen flex flex-col justify-between">
+
+  <!-- =========================================================
+       1. TOP NAVIGATION BAR (Iconic Two-Line Toggle '=' on Left)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#050505]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left: Signature Two-Line Hamburger Toggle ('=') -->
+      <button
+        id="menuToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+        aria-label="Open navigation menu"
+        class="group inline-flex items-center gap-3.5 py-2.5 pr-4 pl-1 cursor-pointer focus:outline-none"
+      >
+        <span class="flex flex-col justify-center gap-[6px] w-7 sm:w-8">
+          <span class="block h-[3px] w-full bg-[#F5F5F0] group-hover:bg-[#FF5A00] transition-colors rounded-[1px]"></span>
+          <span class="block h-[3px] w-full bg-[#F5F5F0] group-hover:bg-[#FF5A00] transition-colors rounded-[1px]"></span>
+        </span>
+        <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 group-hover:text-[#F5F5F0] transition-colors">
+          menu
+        </span>
+      </button>
+
+      <!-- Center Brand Badge -->
+      <a href="#top" class="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#F5F5F0] flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-[#FF5A00] inline-block"></span>
+        <span>MERCHANT // ZERO</span>
+      </a>
+
+      <!-- Right Quick Action Pill -->
+      <button
+        type="button"
+        class="open-enlist-trigger font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-2 border border-white/25 hover:border-[#FF5A00] hover:bg-[#FF5A00] hover:text-[#050505] transition-all cursor-pointer rounded-[2px]"
+      >
+        0% Fee →
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULL-SCREEN / SLIDE-OUT NEO-BRUTALIST NAVIGATION DRAWER
+  ========================================================== -->
+  <div
+    id="navDrawer"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden bg-[#050505]/98 backdrop-blur-xl flex-col justify-between p-6 sm:p-12 border-b-4 border-[#FF5A00]"
+  >
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between">
+      <button
+        id="closeDrawerBtn"
+        type="button"
+        aria-label="Close navigation menu"
+        class="inline-flex items-center gap-3 text-[#F5F5F0] hover:text-[#FF5A00] font-mono text-sm uppercase tracking-widest py-2 cursor-pointer"
+      >
+        <span class="text-xl font-bold leading-none">✕</span>
+        <span>close</span>
+      </button>
+      <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A00]">0% PER ORDER COMMISSION</span>
+    </div>
+
+    <nav aria-label="Primary Drawer Navigation" class="max-w-6xl w-full mx-auto my-auto py-8">
+      <ul class="space-y-4 sm:space-y-6">
+        <li>
+          <a href="#hero" class="drawer-link block font-display text-4xl sm:text-7xl uppercase tracking-tight text-[#F5F5F0] hover:text-[#FF5A00] hover:translate-x-3 transition-all">
+            01 / HOME
+          </a>
+        </li>
+        <li>
+          <a href="#calculator" class="drawer-link block font-display text-4xl sm:text-7xl uppercase tracking-tight text-[#F5F5F0] hover:text-[#FF5A00] hover:translate-x-3 transition-all">
+            02 / SAVINGS CALCULATOR
+          </a>
+        </li>
+        <li>
+          <a href="#perks" class="drawer-link block font-display text-4xl sm:text-7xl uppercase tracking-tight text-[#F5F5F0] hover:text-[#FF5A00] hover:translate-x-3 transition-all">
+            03 / WHY 0% COMMISSION
+          </a>
+        </li>
+        <li>
+          <button type="button" class="drawer-link open-enlist-trigger text-left font-display text-4xl sm:text-7xl uppercase tracking-tight text-[#FF5A00] hover:text-[#F5F5F0] hover:translate-x-3 transition-all cursor-pointer">
+            04 / ENLIST NOW →
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="max-w-6xl w-full mx-auto pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-neutral-400">
+      <span>BUILT FOR INDEPENDENT MAKERS, BRANDS &amp; LOCAL SHOPS</span>
+      <span class="text-[#F5F5F0]">NO HIDDEN CUTS. EVER.</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HERO SECTION (Faithful Core Message + High-Impact Boldness)
+  ========================================================== -->
+  <main id="top" class="flex-1">
+    <section id="hero" class="relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8 border-b border-white/10">
+      <!-- Giant Semi-Transparent Background Watermark ('0%') -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      >
+        <span class="font-display text-[17rem] sm:text-[28rem] md:text-[36rem] leading-none text-white/[0.035] tracking-tighter">
+          0%
+        </span>
+      </div>
+
+      <!-- Subtle Radial Orange Glow Behind CTA -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[540px] h-[220px] sm:h-[300px] rounded-full bg-[#FF5A00]/20 blur-[95px]"
+      ></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+        <!-- Top Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 sm:mb-9 bg-[#0E0E0E] border border-white/20 rounded-[2px]">
+          <span class="w-2 h-2 rounded-full bg-[#FF5A00] animate-ping"></span>
+          <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5F5F0]">
+            SMALL BUSINESS PARTNER PROGRAM
+          </span>
+        </div>
+
+        <!-- Exact Bold Headline from Screenshot -->
+        <h1 class="font-display text-[3.35rem] sm:text-[5.75rem] md:text-[7.25rem] uppercase leading-[0.94] tracking-[-0.01em] text-[#F5F5F0] max-w-4xl">
+          ARE YOU A <span class="text-[#FF5A00] underline decoration-[#F5F5F0]/25 decoration-4 underline-offset-8">SMALL</span> BUSINESS?
+        </h1>
+
+        <!-- Exact Subheadline with High-Contrast Electric Orange '0% PER' Callout -->
+        <p class="mt-6 sm:mt-8 text-lg sm:text-2xl md:text-[1.7rem] font-medium text-neutral-200 max-w-2xl leading-snug">
+          Enlist your business on our website for
+          <span class="inline-block bg-[#FF5A00]/15 border border-[#FF5A00] text-[#FF5A00] font-mono font-extrabold px-2.5 py-0.5 mx-1 rounded-[2px] tracking-tight">
+            0% PER
+          </span>
+          order commission
+        </p>
+
+        <!-- Primary Tactile Electric Orange CTA Button ('Enlist now') -->
+        <div class="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <button
+            id="heroEnlistBtn"
+            type="button"
+            class="open-enlist-trigger brutal-cta w-full sm:w-auto px-10 sm:px-14 py-4 sm:py-5 rounded-[6px] font-sans font-extrabold text-lg sm:text-xl tracking-tight cursor-pointer"
+          >
+            Enlist now
+          </button>
+
+          <a
+            href="#calculator"
+            class="w-full sm:w-auto px-7 py-4 sm:py-5 rounded-[6px] border border-white/20 hover:border-[#F5F5F0] bg-[#0B0B0B] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-300 hover:text-white transition-colors"
+          >
+            Calculate Savings ↓
+          </a>
+        </div>
+
+        <!-- Micro Trust Strip -->
+        <div class="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] sm:text-xs text-neutral-400 uppercase tracking-wider">
+          <span>[✓] 0% Order Cut</span>
+          <span>[✓] Direct Payouts</span>
+          <span>[✓] 2-Minute Setup</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. HIGH-CONTRAST MARQUEE STRIP
+    ========================================================== -->
+    <div class="w-full bg-[#FF5A00] text-[#050505] py-2.5 border-b border-white/20 overflow-hidden select-none">
+      <div class="animate-marquee font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em]">
+        <span class="mx-6">★ 0% PER ORDER COMMISSION</span>
+        <span class="mx-6">★ KEEP 100% OF YOUR REVENUE</span>
+        <span class="mx-6">★ BUILT FOR SMALL BUSINESSES</span>
+        <span class="mx-6">★ ZERO LISTING FEES</span>
+        <span class="mx-6">★ 0% PER ORDER COMMISSION</span>
+        <span class="mx-6">★ KEEP 100% OF YOUR REVENUE</span>
+        <span class="mx-6">★ BUILT FOR SMALL BUSINESSES</span>
+        <span class="mx-6">★ ZERO LISTING FEES</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. INTERACTIVE 0% VS MARKETPLACE SAVINGS CALCULATOR
+    ========================================================== -->
+    <section id="calculator" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A00]">01 // THE MATH</span>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-[#F5F5F0] mt-1">
+            STOP PAYING 25% TO MIDDLEMEN
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-neutral-400 max-w-sm">
+          Slide your monthly order volume to see how much profit stays in your pocket at <strong class="text-[#F5F5F0]">0% per order</strong>.
+        </p>
+      </div>
+
+      <div class="brutal-card p-6 sm:p-10 rounded-[4px]">
+        <!-- Slider Control -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <label for="revenueSlider" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-neutral-300">
+              Estimated Monthly Order Sales
+            </label>
+            <span id="salesDisplay" class="font-mono text-xl sm:text-3xl font-extrabold text-[#FF5A00]">
+              ₹50,000
+            </span>
+          </div>
+          <input
+            id="revenueSlider"
+            type="range"
+            min="10000"
+            max="500000"
+            step="5000"
+            value="50000"
+            class="w-full"
+          />
+          <div class="flex justify-between font-mono text-[11px] text-neutral-500 mt-2">
+            <span>₹10,000 / mo</span>
+            <span>₹2,50,000 / mo</span>
+            <span>₹5,00,000 / mo</span>
+          </div>
+        </div>
+
+        <!-- Comparison Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Typical Platforms -->
+          <div class="bg-[#121212] border border-white/10 p-5 rounded-[4px]">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-neutral-400">Other Platforms (25% Cut)</span>
+            <p id="otherFeeDisplay" class="font-display text-3xl sm:text-4xl text-neutral-400 line-through mt-2">
+              -₹12,500 / mo
+            </p>
+            <p class="text-xs text-neutral-500 mt-1">Lost to order commissions</p>
+          </div>
+
+          <!-- Our Website (0% PER Order) -->
+          <div class="bg-[#160B05] border-2 border-[#FF5A00] p-5 rounded-[4px]">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF5A00]">Our Website (0% PER Order)</span>
+            <p class="font-display text-3xl sm:text-4xl text-[#F5F5F0] mt-2">
+              ₹0 COMMISSION
+            </p>
+            <p class="text-xs text-neutral-300 mt-1">100% of every order is yours</p>
+          </div>
+
+          <!-- Annual Savings -->
+          <div class="bg-[#FF5A00] text-[#050505] p-5 rounded-[4px] flex flex-col justify-between">
+            <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider">You Save Per Year</span>
+            <p id="annualSavingsDisplay" class="font-display text-4xl sm:text-5xl tracking-tight mt-2">
+              ₹1,50,000
+            </p>
+            <p class="font-mono text-[11px] font-bold uppercase mt-1">Reinvest into your brand →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BOLD VALUE PILLARS GRID
+    ========================================================== -->
+    <section id="perks" class="max-w-5xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A00]">02 // BUILT FOR GROWTH</span>
+        <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-[#F5F5F0] mt-1">
+          ZERO COMMISSION. FULL CONTROL.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="brutal-card p-6 sm:p-7 rounded-[4px] flex flex-col justify-between">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold bg-[#FF5A00] text-[#050505] px-2.5 py-1 mb-5">
+              01 // 0% PER ORDER
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F5F0] mb-3">
+              ZERO ORDER TAX
+            </h3>
+            <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+              Whether you get 5 orders a week or 5,000 orders a day, we take <strong class="text-[#F5F5F0]">0% per order commission</strong>. Your margins stay intact.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-[#FF5A00]">
+            RATE: 0.00% FOREVER
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="brutal-card p-6 sm:p-7 rounded-[4px] flex flex-col justify-between">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold bg-white/10 text-[#F5F5F0] px-2.5 py-1 mb-5">
+              02 // FAST LISTING
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F5F0] mb-3">
+              LIVE IN MINUTES
+            </h3>
+            <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+              No bloated enterprise paperwork. Submit your small business details once and start receiving direct customer orders immediately.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-neutral-300">
+            SETUP TIME: ~2 MINS
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="brutal-card p-6 sm:p-7 rounded-[4px] flex flex-col justify-between">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold bg-white/10 text-[#F5F5F0] px-2.5 py-1 mb-5">
+              03 // DISCOVERY
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F5F0] mb-3">
+              REAL BUYERS
+            </h3>
+            <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+              Get featured directly in front of shoppers actively hunting for independent creators, homegrown labels, and local businesses.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-neutral-300">
+            DIRECT CUSTOMER ACCESS
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Banner CTA -->
+      <div class="mt-14 bg-[#0D0D0D] border-2 border-[#FF5A00] p-8 sm:p-12 rounded-[4px] text-center flex flex-col items-center">
+        <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F5F5F0]">
+          READY TO KEEP 100% OF YOUR ORDERS?
+        </h2>
+        <p class="mt-3 text-sm sm:text-lg text-neutral-300 max-w-xl">
+          Enlist your business on our website today for <span class="text-[#FF5A00] font-bold">0% PER</span> order commission.
+        </p>
+        <button
+          type="button"
+          class="open-enlist-trigger brutal-cta mt-7 px-10 py-4 rounded-[6px] font-sans font-extrabold text-lg cursor-pointer"
+        >
+          Enlist now
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. MINIMAL DARK FOOTER
+  ========================================================== -->
+  <footer class="border-t border-white/10 bg-[#050505] py-8 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500">
+      <div class="flex items-center gap-2 text-[#F5F5F0]">
+        <span class="w-2 h-2 bg-[#FF5A00]"></span>
+        <span>MERCHANT // ZERO — 0% PER ORDER COMMISSION</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#hero" class="hover:text-[#FF5A00] transition-colors">TOP</a>
+        <a href="#calculator" class="hover:text-[#FF5A00] transition-colors">CALCULATOR</a>
+        <button type="button" class="open-enlist-trigger hover:text-[#FF5A00] transition-colors cursor-pointer">ENLIST</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. INTERACTIVE 'ENLIST NOW' ONBOARDING MODAL
+  ========================================================== -->
+  <div
+    id="enlistModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="enlistModalTitle"
+    class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="w-full max-w-md bg-[#0B0B0B] border-2 border-[#FF5A00] shadow-[10px_10px_0px_#FF5A00] rounded-[4px] p-6 sm:p-8 relative">
+      <button
+        id="closeEnlistModalBtn"
+        type="button"
+        aria-label="Close enlistment form"
+        class="absolute top-4 right-4 text-neutral-400 hover:text-[#FF5A00] font-mono text-lg px-2 py-1 cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="inline-block font-mono text-[11px] font-bold uppercase tracking-widest bg-[#FF5A00] text-[#050505] px-2.5 py-0.5 mb-3">
+        0% PER ORDER COMMISSION
+      </div>
+
+      <h3 id="enlistModalTitle" class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-[#F5F5F0]">
+        ENLIST YOUR BUSINESS
+      </h3>
+      <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+        Lock in permanent 0% order commission. We’ll verify and activate your storefront within 24 hours.
+      </p>
+
+      <form id="enlistForm" class="mt-6 space-y-4">
+        <div>
+          <label for="bizName" class="block font-mono text-xs uppercase text-neutral-300 mb-1.5">Business / Brand Name *</label>
+          <input
+            id="bizName"
+            type="text"
+            required
+            placeholder="e.g. Studio Kairo"
+            class="w-full bg-[#050505] border border-white/20 focus:border-[#FF5A00] rounded-[2px] px-3.5 py-2.5 text-sm text-[#F5F5F0] placeholder-neutral-600 outline-none transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="bizCategory" class="block font-mono text-xs uppercase text-neutral-300 mb-1.5">Category *</label>
+          <select
+            id="bizCategory"
+            class="w-full bg-[#050505] border border-white/20 focus:border-[#FF5A00] rounded-[2px] px-3.5 py-2.5 text-sm text-[#F5F5F0] outline-none transition-colors"
+          >
+            <option value="streetwear">Apparel / Streetwear</option>
+            <option value="food">Home Bakery / Cloud Kitchen</option>
+            <option value="art">Art, Prints &amp; Handmade Goods</option>
+            <option value="beauty">Skincare &amp; Wellness</option>
+            <option value="other">Other Small Business</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="bizLink" class="block font-mono text-xs uppercase text-neutral-300 mb-1.5">Instagram Handle or Website *</label>
+          <input
+            id="bizLink"
+            type="text"
+            required
+            placeholder="@yourbrand or https://..."
+            class="w-full bg-[#050505] border border-white/20 focus:border-[#FF5A00] rounded-[2px] px-3.5 py-2.5 text-sm text-[#F5F5F0] placeholder-neutral-600 outline-none transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="bizContact" class="block font-mono text-xs uppercase text-neutral-300 mb-1.5">Email or WhatsApp Number *</label>
+          <input
+            id="bizContact"
+            type="text"
+            required
+            placeholder="founder@brand.com / +91..."
+            class="w-full bg-[#050505] border border-white/20 focus:border-[#FF5A00] rounded-[2px] px-3.5 py-2.5 text-sm text-[#F5F5F0] placeholder-neutral-600 outline-none transition-colors"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="brutal-cta w-full mt-2 py-3.5 rounded-[4px] font-sans font-extrabold text-base uppercase tracking-wide cursor-pointer"
+        >
+          Confirm 0% Enlistment →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div
+    id="toastMessage"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 bg-[#0E0E0E] border-2 border-[#FF5A00] text-[#F5F5F0] font-mono text-xs sm:text-sm px-5 py-3 rounded-[4px] shadow-2xl whitespace-nowrap"
+  >
+    0% commission slot reserved.
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navigation Drawer Controls
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const navDrawer = document.getElementById('navDrawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function openDrawer() {
+        navDrawer.classList.remove('hidden');
+        navDrawer.classList.add('flex');
+        navDrawer.setAttribute('aria-hidden', 'false');
+        menuToggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        navDrawer.classList.add('hidden');
+        navDrawer.classList.remove('flex');
+        navDrawer.setAttribute('aria-hidden', 'true');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuToggleBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerLinks.forEach((link) => link.addEventListener('click', closeDrawer));
+
+      // Enlist Modal Controls
+      const enlistModal = document.getElementById('enlistModal');
+      const closeEnlistModalBtn = document.getElementById('closeEnlistModalBtn');
+      const openEnlistTriggers = document.querySelectorAll('.open-enlist-trigger');
+      const enlistForm = document.getElementById('enlistForm');
+      const toastMessage = document.getElementById('toastMessage');
+
+      let toastTimer = null;
+
+      function showToast(text) {
+        toastMessage.textContent = text;
+        toastMessage.classList.remove('opacity-0', 'translate-y-3');
+        toastMessage.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMessage.classList.add('opacity-0', 'translate-y-3');
+          toastMessage.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      function openEnlistModal() {
+        closeDrawer();
+        enlistModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeEnlistModal() {
+        enlistModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openEnlistTriggers.forEach((btn) => btn.addEventListener('click', openEnlistModal));
+      closeEnlistModalBtn.addEventListener('click', closeEnlistModal);
+
+      enlistModal.addEventListener('click', (e) => {
+        if (e.target === enlistModal) closeEnlistModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeEnlistModal();
+        }
+      });
+
+      enlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const bizName = document.getElementById('bizName').value.trim();
+        closeEnlistModal();
+        enlistForm.reset();
+        showToast(`✓ ${bizName || 'Your business'} enlisted at 0% PER order!`);
+      });
+
+      // Interactive Savings Calculator
+      const revenueSlider = document.getElementById('revenueSlider');
+      const salesDisplay = document.getElementById('salesDisplay');
+      const otherFeeDisplay = document.getElementById('otherFeeDisplay');
+      const annualSavingsDisplay = document.getElementById('annualSavingsDisplay');
+
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      function updateCalculator() {
+        const monthlySales = Number(revenueSlider.value);
+        const monthlyCut = Math.round(monthlySales * 0.25);
+        const yearlySavings = monthlyCut * 12;
+
+        salesDisplay.textContent = formatINR(monthlySales);
+        otherFeeDisplay.textContent = `-${formatINR(monthlyCut)} / mo`;
+        annualSavingsDisplay.textContent = formatINR(yearlySavings);
+      }
+
+      revenueSlider.addEventListener('input', updateCalculator);
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>

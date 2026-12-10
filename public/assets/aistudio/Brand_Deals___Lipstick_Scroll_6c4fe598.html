@@ -10,12 +10,14 @@
 :root{--bg:#000;--fg:#fff;--or:#ff6a00;--pu:#c084fc;--mut:#cfcfd4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:var(--bg)}
-body{background:radial-gradient(circle at 50% 40%,#120806,#000 65%);color:var(--fg);font-family:"Archivo Black",Arial Black,Helvetica,sans-serif;overflow-x:hidden}
+body{background:radial-gradient(circle at 50% 40%,#120806,#000 65%);color:var(--fg);font-family:"Archivo Black",Arial Black,Helvetica,sans-serif;overflow-x:clip}
 .glow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0}
 #gA{background:radial-gradient(circle at 50% 50%,rgba(168,85,247,.6),rgba(88,28,135,.3) 32%,transparent 62%)}
 #gB{background:radial-gradient(circle at 50% 50%,rgba(255,106,0,.5),rgba(120,40,0,.25) 32%,transparent 62%)}
 #c{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+.stage{position:relative;z-index:2;height:220vh;min-height:220vh;padding:0;display:block}
+.stage-pin{position:sticky;top:0;height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
 .lbl{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:700;letter-spacing:.42em;color:var(--or);font-size:clamp(12px,1.6vw,18px);text-transform:uppercase;margin-bottom:2.2vh}
 .big{font-size:clamp(44px,10.5vw,150px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .it{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
@@ -67,13 +69,14 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
   <div class="scroll">SCROLL<i>↓</i></div>
 </section>
 
-<section class="brand">
-  <div class="lbl">Brand 01 · Beauty</div>
-  <div class="big">Hilary <span class="it pu">Rhoda</span></div>
-  <div class="sub">Signature plum · Limited drop</div>
+<section id="hilaryStage" class="stage">
+  <div class="stage-pin brand">
+    <div class="lbl">Brand 01 · Beauty</div>
+    <div class="big">Hilary <span class="it pu">Rhoda</span></div>
+  </div>
 </section>
 
-<section class="brand">
+<section id="buddySection" class="brand">
   <div class="lbl">Brand 02 · Discovery</div>
   <div class="big">buddysearch<span class="it or">.in</span></div>
   <div class="sub">Search that feels like a friend</div>
@@ -169,7 +172,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 (function(){
 
 try{
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-15% 0px -15% 0px'});
 document.querySelectorAll('.brand').forEach(function(b){io.observe(b)});
 }catch(e){document.querySelectorAll('.brand,.list').forEach(function(b){b.classList.add('on')})}
 
@@ -204,6 +207,7 @@ if(brandWordmark){
 }
 
 var cv=document.getElementById('c'),R;
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault()},false);
 try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){cv.style.display='none';return}
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 var S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=9;
@@ -224,23 +228,33 @@ for(var i=0;i<pos.count;i++){if(pos.getY(i)>0)pos.setY(i,pos.getY(i)+pos.getX(i)
 bg.computeVertexNormals();
 var bullet=new THREE.Mesh(bg,plum);bullet.position.y=.97;G.add(bullet);
 
-function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();G.scale.setScalar(w<600?.85:1.15)}
+function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();G.scale.setScalar(w<600?.56:.72)}
 addEventListener('resize',size);size();
 
-var cur=0,mx=0,my=0,gA=document.getElementById('gA'),gB=document.getElementById('gB');
+var cur=0,mx=0,my=0,gA=document.getElementById('gA'),gB=document.getElementById('gB'),hilaryStage=document.getElementById('hilaryStage'),buddySection=document.getElementById('buddySection');
 addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 var cl=function(v){return Math.max(0,Math.min(1,v))};
 function loop(){
   var vh=innerHeight,t=scrollY;cur+=(t-cur)*.09;
-  var e=cl(cur/vh),over=Math.max(0,cur-vh);
-  G.position.y=(cur-vh)*5.67/vh;
+  var stageTop=hilaryStage?Math.max(1,hilaryStage.offsetTop):vh;
+  var pinRange=hilaryStage?Math.max(1,hilaryStage.offsetHeight-vh):vh;
+  var buddyTop=buddySection?buddySection.offsetTop:(stageTop+pinRange+vh);
+  var travel=4.8;
+  var posY;
+  if(cur<=stageTop){
+    posY=(cur/stageTop-1)*travel;
+  }else{
+    posY=((cur-stageTop)/pinRange)*travel;
+  }
+  var e=cl(cur/stageTop),over=Math.max(0,cur-stageTop);
+  G.position.y=posY;
   G.rotation.y=cur*.0045+mx*.8;
   G.rotation.z=.22-my*.15;
   G.rotation.x=my*.3;
-  bullet.position.y=.97+Math.sin(cur*.004)*.0;
-  gA.style.opacity=e*(1-cl(over/(.9*vh)));
-  gA.style.transform='translateY('+(-over*.7)+'px)';
-  gB.style.opacity=cl((cur-1.2*vh)/(.8*vh))*(1-cl((cur-2.2*vh)/(.8*vh)));
+  bullet.position.y=.97;
+  gA.style.opacity=e*(1-cl(over/(pinRange*.85)));
+  gA.style.transform='translateY('+(-over*.45)+'px)';
+  gB.style.opacity=cl((cur-(buddyTop-.8*vh))/(.8*vh))*(1-cl((cur-(buddyTop+.2*vh))/(.8*vh)));
   R.render(S,cam);requestAnimationFrame(loop)
 }
 loop();

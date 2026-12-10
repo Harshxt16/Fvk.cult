@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARE YOU A CONTENT CREATOR? — Direct Brand Deals</title>
+  <meta name="description" content="Enlist as a content creator for direct brand deals without middleman agency cuts or follower-count gatekeeping." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Type Pairing: Instrument Serif + Plus Jakarta Sans + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0E0D0C',
+            paper: '#F2EFE9',
+            stone: '#9A948C',
+            rule: '#262421',
+            safety: '#F96302',
+            safetyEdge: '#A83F00',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #0E0D0C;
+      color: #F2EFE9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #F96302;
+      color: #0E0D0C;
+    }
+
+    /* Tactile Physical Press Button (No Neon Glows or Gradients) */
+    .press-btn {
+      background-color: #F96302;
+      color: #0E0D0C;
+      border: 1.5px solid #F96302;
+      box-shadow: 0 5px 0 #A83F00;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .press-btn:hover {
+      background-color: #FF7114;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #A83F00;
+    }
+
+    .press-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #A83F00;
+    }
+
+    /* Clean Underlined Editorial Form Inputs */
+    .ledger-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #3A3632;
+      border-radius: 0;
+      color: #F2EFE9;
+      padding: 0.75rem 0;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .ledger-input:focus {
+      outline: none;
+      border-bottom-color: #F96302;
+    }
+
+    .ledger-input::placeholder {
+      color: #5C5751;
+    }
+
+    select.ledger-input option {
+      background-color: #0E0D0C;
+      color: #F2EFE9;
+    }
+  </style>
+</head>
+<body class="bg-ink text-paper min-h-screen flex flex-col justify-between">
+
+  <!-- =========================================================
+       TOP BAR — Signature Two-Line Hamburger Toggle ('=')
+  ========================================================== -->
+  <header class="w-full border-b border-rule">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Top-Left Two-Line Menu Trigger -->
+      <button
+        id="menuOpenBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="editorialMenu"
+        class="group inline-flex items-center gap-3.5 py-2 pr-4 cursor-pointer focus:outline-none"
+      >
+        <span class="flex flex-col justify-center gap-[6px] w-7">
+          <span class="block h-[2.5px] w-full bg-paper group-hover:bg-safety transition-colors"></span>
+          <span class="block h-[2.5px] w-full bg-paper group-hover:bg-safety transition-colors"></span>
+        </span>
+        <span class="font-mono text-xs uppercase tracking-[0.16em] text-stone group-hover:text-paper transition-colors">
+          index
+        </span>
+      </button>
+
+      <!-- Minimal Editorial Masthead Metadata -->
+      <div class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-stone">
+        CREATOR ROSTER — ISSUE NO. 02
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULL-SCREEN EDITORIAL INDEX OVERLAY
+  ========================================================== -->
+  <div
+    id="editorialMenu"
+    aria-hidden="true"
+    class="hidden fixed inset-0 z-50 bg-ink flex-col justify-between p-6 sm:p-12 border-b border-rule"
+  >
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between border-b border-rule pb-5">
+      <button
+        id="menuCloseBtn"
+        type="button"
+        aria-label="Close menu"
+        class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:text-safety py-1 cursor-pointer"
+      >
+        <span class="text-base leading-none">✕</span>
+        <span>close</span>
+      </button>
+      <span class="font-mono text-xs uppercase tracking-[0.16em] text-stone">DIRECT BRAND DEALS</span>
+    </div>
+
+    <nav aria-label="Primary Editorial Navigation" class="max-w-5xl w-full mx-auto my-auto py-8">
+      <ul class="divide-y divide-rule border-y border-rule">
+        <li>
+          <a href="#hero" class="menu-nav-link flex items-baseline justify-between py-5 sm:py-6 group">
+            <span class="font-serif text-4xl sm:text-6xl text-paper group-hover:text-safety transition-colors">
+              01. Creator Callout
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-stone group-hover:text-paper">top →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#manifesto" class="menu-nav-link flex items-baseline justify-between py-5 sm:py-6 group">
+            <span class="font-serif text-4xl sm:text-6xl text-paper group-hover:text-safety transition-colors">
+              02. How Brand Deals Work
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-stone group-hover:text-paper">read →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ledger" class="menu-nav-link flex items-baseline justify-between py-5 sm:py-6 group">
+            <span class="font-serif text-4xl sm:text-6xl text-paper group-hover:text-safety transition-colors">
+              03. Agency vs. Direct Roster
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-stone group-hover:text-paper">compare →</span>
+          </a>
+        </li>
+        <li>
+          <a href="#enlist-slip" class="menu-nav-link flex items-baseline justify-between py-5 sm:py-6 group">
+            <span class="font-serif italic text-4xl sm:text-6xl text-safety group-hover:text-paper transition-colors">
+              04. Enlist on the Roster
+            </span>
+            <span class="font-mono text-xs uppercase tracking-widest text-safety">apply →</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="max-w-5xl w-full mx-auto pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-stone">
+      <span>NO MIDDLEMAN CUTS • NO FOLLOWER GATEKEEPING</span>
+      <span class="text-paper">DIRECT INTRODUCTIONS ONLY</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN BROADSHEET CONTENT
+  ========================================================== -->
+  <main class="flex-1">
+
+    <!-- 1. HERO SECTION (Faithful to 57950.jpg with Editorial Craft) -->
+    <section id="hero" class="border-b border-rule px-6 sm:px-10 py-20 sm:py-32">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-stone mb-6 sm:mb-8">
+          OPEN CALL // INDEPENDENT CREATORS &amp; STORYTELLERS
+        </p>
+
+        <h1 class="font-serif text-[3.2rem] sm:text-[5.5rem] md:text-[6.6rem] uppercase leading-[0.95] tracking-[-0.01em] text-paper">
+          ARE YOU A CONTENT CREATOR?
+        </h1>
+
+        <p class="mt-6 sm:mt-8 text-xl sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight text-paper">
+          Need a <span class="text-safety">brand deal?</span>
+        </p>
+
+        <div class="mt-9 sm:mt-11">
+          <a
+            href="#enlist-slip"
+            class="press-btn inline-block px-10 sm:px-12 py-4 rounded-[8px] font-sans font-bold text-lg sm:text-xl tracking-tight cursor-pointer"
+          >
+            Enlist now
+          </a>
+        </div>
+
+        <p class="mt-8 font-mono text-xs text-stone tracking-wide">
+          Zero agency middlemen. Direct briefs from independent brands.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. EDITORIAL MANIFESTO -->
+    <section id="manifesto" class="border-b border-rule px-6 sm:px-10 py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto">
+        <div class="font-mono text-xs uppercase tracking-[0.18em] text-safety mb-5">
+          01 / THE BRIEF
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-5xl leading-[1.08] text-paper mb-6">
+          Good creators shouldn’t have to beg talent managers just to get paid for their work.
+        </h2>
+
+        <div class="space-y-5 text-base sm:text-lg text-stone leading-relaxed">
+          <p>
+            If you make videos, shoot reels, write essays, or build an honest corner of the internet, landing your first real brand collaboration usually hits a wall: agencies want 100K followers before replying, and middlemen quietly skim a third of your fee.
+          </p>
+          <p class="text-paper">
+            We keep an open creator ledger. Independent brands, streetwear labels, and small businesses come to us looking for real voices—and we connect them straight to you with <span class="text-safety font-semibold">0% agency cut</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TWO-COLUMN PRINT LEDGER (Talent Agencies vs. Direct Roster) -->
+    <section id="ledger" class="border-b border-rule px-6 sm:px-10 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-rule">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-safety">02 / THE LEDGER</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-paper mt-1">
+              Why enlist directly?
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-stone uppercase tracking-wider">
+            SIDE-BY-SIDE COMPARISON
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule border-b border-rule">
+          <!-- Column A: Typical Talent Agencies -->
+          <div class="py-8 md:pr-10">
+            <div class="font-mono text-xs uppercase tracking-[0.16em] text-stone mb-6">
+              TYPICAL TALENT AGENCIES
+            </div>
+            <ul class="space-y-5 text-sm sm:text-base text-stone">
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Management commission</span>
+                <span class="font-mono text-paper shrink-0">20% – 35% cut</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Minimum audience gatekeeping</span>
+                <span class="font-mono text-paper shrink-0">50K+ required</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Communication chain</span>
+                <span class="font-mono text-paper shrink-0">3 middlemen</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <span>Creative control</span>
+                <span class="font-mono text-paper shrink-0">Rigid scripts</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column B: Direct Creator Roster -->
+          <div class="py-8 md:pl-10">
+            <div class="font-mono text-xs uppercase tracking-[0.16em] text-safety mb-6">
+              THIS CREATOR ROSTER
+            </div>
+            <ul class="space-y-5 text-sm sm:text-base text-paper">
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Your campaign fee</span>
+                <span class="font-mono text-safety font-semibold shrink-0">100% yours</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Micro &amp; emerging creators</span>
+                <span class="font-mono text-paper shrink-0">Open from 1K+</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-4 border-b border-rule/70">
+                <span>Brand introductions</span>
+                <span class="font-mono text-paper shrink-0">Direct brief</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <span>Deliverables &amp; style</span>
+                <span class="font-mono text-paper shrink-0">Your own voice</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UNDERLINED CREATOR ENLISTMENT SLIP -->
+    <section id="enlist-slip" class="px-6 sm:px-10 py-16 sm:py-24">
+      <div class="max-w-2xl mx-auto">
+        <div class="font-mono text-xs uppercase tracking-[0.18em] text-safety mb-3">
+          03 / ROSTER SLIP
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-paper">
+          Enlist for brand deals
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-stone">
+          Drop your details below. When a brand matches your niche and vibe, we send the brief directly to you.
+        </p>
+
+        <!-- Enlistment Form -->
+        <form id="creatorEnlistForm" class="mt-10 space-y-7">
+          <div>
+            <label for="creatorName" class="block font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              01. Creator Name / Handle *
+            </label>
+            <input
+              id="creatorName"
+              name="creatorName"
+              type="text"
+              required
+              placeholder="e.g. Aarav Verma / @aarav.frames"
+              class="ledger-input"
+            />
+          </div>
+
+          <div>
+            <label for="platformLink" class="block font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              02. Primary Platform &amp; Profile Link *
+            </label>
+            <input
+              id="platformLink"
+              name="platformLink"
+              type="text"
+              required
+              placeholder="instagram.com/yourhandle or youtube.com/@channel"
+              class="ledger-input"
+            />
+          </div>
+
+          <div>
+            <label for="creatorNiche" class="block font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              03. Niche / Content Style *
+            </label>
+            <input
+              id="creatorNiche"
+              name="creatorNiche"
+              type="text"
+              required
+              placeholder="e.g. Streetwear, Filmmaking, Tech Reviews, Comedy, Lifestyle"
+              class="ledger-input"
+            />
+          </div>
+
+          <div>
+            <label for="followerRange" class="block font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              04. Follower / Subscriber Range *
+            </label>
+            <select id="followerRange" name="followerRange" class="ledger-input cursor-pointer">
+              <option value="1K – 10K (Nano / Emerging)">1K – 10K (Nano / Emerging)</option>
+              <option value="10K – 50K (Micro Creator)">10K – 50K (Micro Creator)</option>
+              <option value="50K – 250K (Mid-Tier Creator)">50K – 250K (Mid-Tier Creator)</option>
+              <option value="250K+ (Established Creator)">250K+ (Established Creator)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="creatorContact" class="block font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              05. Contact Email or WhatsApp *
+            </label>
+            <input
+              id="creatorContact"
+              name="creatorContact"
+              type="text"
+              required
+              placeholder="you@domain.com or +91 98XXXXXXXX"
+              class="ledger-input"
+            />
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button
+              type="submit"
+              class="press-btn px-9 py-3.5 rounded-[8px] font-sans font-bold text-base sm:text-lg tracking-tight cursor-pointer"
+            >
+              Enlist now
+            </button>
+            <span class="font-mono text-[11px] text-stone">
+              No spam. Only paid &amp; gifted briefs.
+            </span>
+          </div>
+        </form>
+
+        <!-- Printed Editorial Confirmation Receipt (Hidden until submit) -->
+        <div
+          id="printedReceipt"
+          class="hidden mt-10 border border-paper p-6 sm:p-8 bg-ink"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="flex items-center justify-between border-b border-rule pb-4 mb-5 font-mono text-xs">
+            <span class="text-safety uppercase tracking-widest">● ROSTER ENTRY RECORDED</span>
+            <span id="receiptId" class="text-stone">#CR-0000</span>
+          </div>
+
+          <h3 class="font-serif text-3xl text-paper mb-4">
+            You’re on the creator list.
+          </h3>
+
+          <dl class="space-y-2.5 font-mono text-xs sm:text-sm border-b border-rule pb-5 mb-5">
+            <div class="flex justify-between gap-4">
+              <dt class="text-stone">CREATOR:</dt>
+              <dd id="receiptName" class="text-paper text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-stone">PROFILE:</dt>
+              <dd id="receiptPlatform" class="text-paper text-right break-all"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-stone">NICHE:</dt>
+              <dd id="receiptNiche" class="text-paper text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-stone">REACH:</dt>
+              <dd id="receiptReach" class="text-paper text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-stone">CONTACT:</dt>
+              <dd id="receiptContact" class="text-safety text-right"></dd>
+            </div>
+          </dl>
+
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-stone">COMMISSION RATE: 0%</span>
+            <button
+              id="resetSlipBtn"
+              type="button"
+              class="font-mono text-xs uppercase tracking-wider text-paper underline underline-offset-4 hover:text-safety cursor-pointer"
+            >
+              Add another creator →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="border-t border-rule px-6 sm:px-10 py-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-stone">
+      <span>DIRECT CREATOR ROSTER — BUILT FOR REAL MAKERS</span>
+      <a href="#hero" class="text-paper hover:text-safety transition-colors">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPT (Menu Overlay & Receipt Printer)
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuOpenBtn = document.getElementById('menuOpenBtn');
+      const menuCloseBtn = document.getElementById('menuCloseBtn');
+      const editorialMenu = document.getElementById('editorialMenu');
+      const menuNavLinks = document.querySelectorAll('.menu-nav-link');
+
+      function openMenu() {
+        editorialMenu.classList.remove('hidden');
+        editorialMenu.classList.add('flex');
+        editorialMenu.setAttribute('aria-hidden', 'false');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        editorialMenu.classList.add('hidden');
+        editorialMenu.classList.remove('flex');
+        editorialMenu.setAttribute('aria-hidden', 'true');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuOpenBtn.addEventListener('click', openMenu);
+      menuCloseBtn.addEventListener('click', closeMenu);
+      menuNavLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !editorialMenu.classList.contains('hidden')) {
+          closeMenu();
+        }
+      });
+
+      // Form Submission & Receipt Printing
+      const creatorEnlistForm = document.getElementById('creatorEnlistForm');
+      const printedReceipt = document.getElementById('printedReceipt');
+      const resetSlipBtn = document.getElementById('resetSlipBtn');
+
+      creatorEnlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameVal = document.getElementById('creatorName').value.trim();
+        const platformVal = document.getElementById('platformLink').value.trim();
+        const nicheVal = document.getElementById('creatorNiche').value.trim();
+        const reachVal = document.getElementById('followerRange').value;
+        const contactVal = document.getElementById('creatorContact').value.trim();
+
+        const randomSerial = '#CR-' + Math.floor(1000 + Math.random() * 9000);
+
+        document.getElementById('receiptId').textContent = randomSerial;
+        document.getElementById('receiptName').textContent = nameVal;
+        document.getElementById('receiptPlatform').textContent = platformVal;
+        document.getElementById('receiptNiche').textContent = nicheVal;
+        document.getElementById('receiptReach').textContent = reachVal;
+        document.getElementById('receiptContact').textContent = contactVal;
+
+        creatorEnlistForm.classList.add('hidden');
+        printedReceipt.classList.remove('hidden');
+        printedReceipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      resetSlipBtn.addEventListener('click', () => {
+        creatorEnlistForm.reset();
+        printedReceipt.classList.add('hidden');
+        creatorEnlistForm.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
