@@ -1,12 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/about", "destination": "/assets/aistudio/FVK_Cult___About_Us_035b9b3d.html" },
     { "source": "/about.html", "destination": "/assets/aistudio/FVK_Cult___About_Us_035b9b3d.html" },
     { "source": "/brand-deals", "destination": "/assets/aistudio/Brand_Deals___Lipstick_Scroll_6c4fe598.html" },
-    { "source": "/brand-deals.html", "destination": "/assets/aistudio/Brand_Deals___Lipstick_Scroll_6c4fe598.html" },
-    { "source": "/((?!assets/|src/|hero3d\\.js|favicon\\.ico).*)", "destination": "/index.html" }
+    { "source": "/brand-deals.html", "destination": "/assets/aistudio/Brand_Deals___Lipstick_Scroll_6c4fe598.html" }
   ]
 }
