@@ -185,12 +185,21 @@ export function initHeroScene({ stageEl, canvasEl, photoImgEl, streamCanvasEl, w
   }
 
   if (photoImgEl) {
-    photoImgEl.addEventListener('load', () => {
-      renderStreamCutout();
-    });
+    const syncCutout = () => {
+      if (typeof photoImgEl.decode === 'function') {
+        photoImgEl.decode().then(renderStreamCutout).catch(renderStreamCutout);
+      } else {
+        renderStreamCutout();
+      }
+    };
+    photoImgEl.addEventListener('load', syncCutout);
+    if (photoImgEl.complete && photoImgEl.naturalWidth) syncCutout();
   }
 
   updateSize();
+  requestAnimationFrame(() => {
+    if (!disposed) updateSize();
+  });
   window.addEventListener('resize', updateSize);
 
   /* ------------------------------------------------------------------
