@@ -65,7 +65,7 @@ body{font-family:"Archivo Black",system-ui,sans-serif;padding-top:env(safe-area-
 }
 
 /* Enquiry modal */
-#enquireModal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,3,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s .24s;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#enquireModal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,3,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s .24s;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 #enquireModal.open{opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s}
 .enq-dialog{width:min(520px,100%);max-height:90dvh;overflow-y:auto;background:#100e0d;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(20px,4vw,28px);color:#f3efe8;box-shadow:0 28px 64px rgba(0,0,0,.72);display:flex;flex-direction:column;gap:16px}
 .enq-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -139,7 +139,7 @@ body{font-family:"Archivo Black",system-ui,sans-serif;padding-top:env(safe-area-
 @keyframes hb{50%{transform:translateY(6px)}}
 #igfallback{display:none;position:absolute;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom,0px));text-align:center;z-index:16;color:#ff6a00;font-size:clamp(15px,4vw,20px);text-underline-offset:.2em}
 
-#toast{position:fixed;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));z-index:50;width:min(460px,90vw);transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#0d0d0d;color:#f5f4ef;border-radius:14px;border:1px solid rgba(255,255,255,.16);padding:18px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:opacity .3s,transform .3s;text-align:left}
+#toast{position:fixed;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));z-index:80;width:min(460px,90vw);transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#0d0d0d;color:#f5f4ef;border-radius:14px;border:1px solid rgba(255,255,255,.16);padding:18px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:opacity .3s,transform .3s;text-align:left}
 #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast b{display:block;font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;font-size:clamp(18px,4.6vw,22px);color:#ff6a00;margin-bottom:6px}
 #toast span{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,4.8vw,24px);line-height:1.3}
@@ -253,9 +253,96 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 .fvk-chrome-wordmark.animate-pop{animation:footerPop .36s cubic-bezier(.22,1,.36,1)}
 .footer-tagline{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
+/* Main page floating event promo card (hover lift + vanish on scroll > 70px) */
+#heroEventPromo{position:fixed;right:clamp(18px,3vw,36px);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:19;width:min(372px,calc(100vw - 24px));background:#0D0E10;border:1px solid #26282C;border-radius:16px;padding:12px 40px 12px 12px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 14px 32px rgba(0,0,0,.62);cursor:pointer;opacity:0;pointer-events:none;transform:translate3d(0,20px,0);transition:opacity .26s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),border-color .18s ease,box-shadow .18s ease;display:flex;align-items:center;gap:12px;-webkit-tap-highlight-color:transparent}
+#heroEventPromo.is-active{opacity:1;pointer-events:auto;transform:translate3d(0,0,0)}
+#heroEventPromo.is-active:hover{transform:translate3d(0,-4px,0);border-color:#FF5200;box-shadow:0 22px 44px rgba(0,0,0,.76),0 0 0 1px rgba(255,82,0,.22)}
+#heroEventPromo:focus-visible{outline:2px solid #FF5200;outline-offset:3px}
+.promo-thumb{width:54px;height:68px;border-radius:10px;object-fit:cover;object-position:center 28%;flex-shrink:0;border:1px solid rgba(255,255,255,.12);background:#1b0c0a}
+.promo-body{min-width:0;flex:1}
+.promo-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF5200;margin-bottom:4px}
+.promo-title{font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;font-size:13px;line-height:1.25;letter-spacing:.01em;color:#fff;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.promo-sub{margin-top:4px;font-size:12px;font-weight:500;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo-close{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#9CA3AF;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .16s ease,color .16s ease}
+.promo-close:hover{background:rgba(255,255,255,.08);color:#fff}
+.promo-close:focus-visible{outline:2px solid #FF5200;outline-offset:2px}
+@media (max-width:720px){
+  #heroEventPromo{right:auto;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate3d(-50%,20px,0)}
+  #heroEventPromo.is-active{transform:translate3d(-50%,0,0)}
+  #heroEventPromo.is-active:hover{transform:translate3d(-50%,-4px,0)}
+  body.promo-visible #hint{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Events Tab / Page — Swiggy Scenes dark-mode layout */
+#eventsView{position:fixed;inset:0;z-index:62;background:#0B0C0E;color:#fff;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s ease,transform .28s ease,visibility 0s .28s}
+#eventsView.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .28s ease,visibility 0s}
+.ev-shell{width:min(760px,100%);margin:0 auto;padding:0 16px calc(108px + env(safe-area-inset-bottom,0px))}
+.ev-header{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px;background:rgba(11,12,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.ev-circle-btn{width:44px;height:44px;border-radius:999px;border:1px solid #26282C;background:#16181C;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:background-color .16s ease,border-color .16s ease,color .16s ease;-webkit-tap-highlight-color:transparent}
+.ev-circle-btn:hover{background:#23262C;border-color:#FF5200;color:#FF5200}
+.ev-circle-btn:focus-visible{outline:2px solid #FF5200;outline-offset:2px}
+.ev-header-title{font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;font-size:clamp(12px,2.2vw,15px);line-height:1.2;letter-spacing:.03em;text-transform:uppercase;text-align:center;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ev-banner-wrap{margin:16px auto 0;width:min(460px,100%);border-radius:18px;overflow:hidden;border:1px solid #26282C;background:#16181C;box-shadow:0 22px 48px rgba(0,0,0,.62)}
+.ev-banner-img{display:block;width:100%;height:auto;aspect-ratio:1400 / 1869;object-fit:cover}
+.ev-banner-heading{margin:16px 0 4px;font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;font-size:clamp(16px,3.2vw,21px);line-height:1.2;letter-spacing:.02em;text-transform:uppercase;text-align:center;color:#fff}
+.ev-quick-card{margin-top:16px;background:#16181C;border:1px solid #23262C;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ev-quick-row{display:flex;align-items:center;gap:12px}
+.ev-quick-row.between{justify-content:space-between}
+.ev-quick-left{display:flex;align-items:center;gap:12px;min-width:0}
+.ev-quick-ico{width:38px;height:38px;border-radius:10px;background:rgba(255,82,0,.12);color:#FF5200;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ev-quick-main{font-size:15px;font-weight:700;color:#fff;line-height:1.25}
+.ev-quick-sub{font-size:13px;color:#9CA3AF;margin-top:2px}
+.ev-quick-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ev-tabs-sticky{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:11;padding:12px 0;background:linear-gradient(180deg,#0B0C0E 78%,rgba(11,12,14,0) 100%)}
+.ev-tabs-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#1C1E22;border-radius:999px;border:1px solid #26282C}
+.ev-tab-btn{min-height:40px;border:0;border-radius:999px;background:transparent;color:#9CA3AF;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent}
+.ev-tab-btn.active{background:#FFFFFF;color:#0B0C0E;font-weight:700}
+.ev-tab-btn:focus-visible{outline:2px solid #FF5200;outline-offset:2px}
+.ev-section{padding-top:10px;scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
+.ev-sec-label{font-size:16px;font-weight:700;color:#fff;margin:18px 0 12px}
+.ev-offer-card{background:#13241D;border:1px solid rgba(52,211,153,.24);border-radius:16px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;transition:border-color .16s ease}
+.ev-offer-card:hover{border-color:rgba(52,211,153,.5)}
+.ev-offer-left{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.ev-offer-ico{width:34px;height:34px;border-radius:10px;background:rgba(16,185,129,.18);color:#34D399;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ev-offer-title{font-size:15px;font-weight:700;color:#fff;line-height:1.25}
+.ev-offer-sub{font-size:13px;color:#A7F3D0;margin-top:3px;line-height:1.35}
+.ev-offer-alt{font-size:12px;color:#9CA3AF;margin-top:4px}
+.ev-offer-count{flex-shrink:0;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#A7F3D0;background:rgba(16,185,129,.14);border-radius:8px;padding:4px 9px}
+.ev-about-card{background:#16181C;border:1px solid #23262C;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;color:#D1D5DB;font-size:14.5px;line-height:1.62}
+.ev-about-card p{color:#D1D5DB}
+.ev-about-lead{color:#F3F4F6;font-weight:500}
+.ev-about-sub{color:#fff;font-weight:700;font-size:15px;margin-top:4px}
+.ev-specs-card{margin-top:14px;background:#141619;border:1px solid #23262C;border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ev-spec-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ev-spec-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,82,0,.14);color:#FF5200;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ev-spec-k{font-size:11.5px;color:#9CA3AF;line-height:1.25}
+.ev-spec-v{font-size:13.5px;font-weight:600;color:#fff;margin-top:2px;line-height:1.3}
+.ev-venue-card{background:#16181C;border:1px solid #23262C;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ev-venue-text{font-size:14px;font-weight:600;color:#fff;line-height:1.4}
+.ev-venue-meta{font-size:12.5px;color:#9CA3AF;margin-top:3px}
+.ev-support-banner{margin-top:12px;width:100%;background:#2A1F0D;border:1px solid #6B4C1E;border-radius:14px;padding:14px 16px;color:#FDE68A;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .16s ease,background-color .16s ease}
+.ev-support-banner:hover{border-color:#FF5200;background:#332610}
+.ev-support-banner:focus-visible{outline:2px solid #FF5200;outline-offset:2px}
+.ev-terms-details{background:#16181C;border:1px solid #23262C;border-radius:16px;overflow:hidden}
+.ev-terms-summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;color:#fff;user-select:none}
+.ev-terms-summary::-webkit-details-marker{display:none}
+.ev-terms-chev{color:#9CA3AF;transition:transform .2s ease}
+.ev-terms-details[open] .ev-terms-chev{transform:rotate(180deg)}
+.ev-terms-list{padding:0 16px 18px 34px;display:flex;flex-direction:column;gap:10px;color:#9CA3AF;font-size:13.5px;line-height:1.55}
+.ev-terms-list li strong{color:#E5E7EB;font-weight:600}
+.ev-bottom-wrap{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,12,14,0) 0%,rgba(11,12,14,.94) 38%,#0B0C0E 100%);pointer-events:none}
+.ev-bottom-bar{pointer-events:auto;width:min(728px,100%);margin:0 auto;background:#1F2126;border:1px solid #2D3038;border-radius:999px;padding:10px 10px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.65)}
+.ev-price{font-size:17px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-book-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border-radius:999px;background:#FF5200;color:#FFFFFF;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background-color .16s ease,transform .12s ease}
+.ev-book-btn:hover{background:#FF6A1A;transform:translateY(-1px)}
+.ev-book-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:520px){
+  .ev-specs-card{grid-template-columns:1fr}
+}
+
 @media (prefers-reduced-motion:reduce){
   #num.roll,#num.flick,#num.settle,#word.pop,.fvk-chrome-wordmark.animate-pop,.proof-track.up,.proof-track.down{animation:none}
-  #orange,.curtain,.fvk-chrome-wordmark,#menuCancelBtn,#enquireModal{transition:none}
+  #orange,.curtain,.fvk-chrome-wordmark,#menuCancelBtn,#enquireModal,#heroEventPromo,#eventsView{transition:none}
 }
 </style>
 </head>
@@ -265,7 +352,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   <button id="menuCancelBtn" type="button" aria-label="Cancel and close menu">&#10005; CANCEL</button>
   <ul><li><a href="#">login</a></li><li><a href="#">signup</a></li></ul>
   <ul><li><a href="/brand-deals" id="brandDealsLink">brand deals</a></li><li><a href="/about" id="aboutLink">about us</a></li><li><a href="#">creators club</a></li></ul>
-  <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="#">merch</a></li><li><a href="#">event</a></li><li><a href="#">linkedin</a></li></ul>
+  <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="#">merch</a></li><li><a href="/events" id="eventsLink">events</a></li><li><a href="#">linkedin</a></li></ul>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"><b>Nothing here yet.</b><span>We haven&rsquo;t paid the developer, so there&rsquo;s nothing here. An update is coming soon.</span></div>
@@ -413,6 +500,8 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
     <header id="heroTopBar">
       <button id="heroMenuBtn" type="button" class="hero-nav-btn" aria-label="Open menu">MENU</button>
       <div class="hero-nav-right">
+        <button id="heroEventsBtn" type="button" class="hero-nav-btn">EVENTS</button>
+        <span class="hero-nav-sep" aria-hidden="true">/</span>
         <a class="hero-nav-link" href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
         <span class="hero-nav-sep" aria-hidden="true">/</span>
         <button id="heroSignBtn" type="button" class="hero-nav-btn hero-nav-sign"><span>SIGNUP/IN</span></button>
@@ -516,7 +605,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
           <div class="footer-group">
             <button type="button" class="footer-link footer-soon">merch</button>
             <a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener noreferrer" class="footer-link">instagram</a>
-            <button type="button" class="footer-link footer-soon">event</button>
+            <a href="/events" id="footerEventsLink" class="footer-link">events</a>
           </div>
           <div class="footer-group">
             <button type="button" class="footer-link footer-soon">linkedin</button>
@@ -577,9 +666,184 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   <div class="curtain left"><div class="curtain-inner"><div class="c-word" lang="en">namaste</div><div class="c-lang">for everyone</div></div></div>
   <div class="curtain right"><div class="curtain-inner"><div class="c-word" lang="en">namaste</div><div class="c-lang">for everyone</div></div></div>
 </div>
+<div id="heroEventPromo" role="region" aria-label="Featured event" tabindex="0">
+  <button id="promoCloseBtn" class="promo-close" type="button" aria-label="Close event promo">&#10005;</button>
+  <img class="promo-thumb" src="/src/assets/images/santa_senorita_banner.jpg" alt="Santa and Senorita poster" loading="lazy" decoding="async">
+  <div class="promo-body">
+    <div class="promo-badge">24TH DEC &bull; 6:00 PM</div>
+    <div class="promo-title">SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ</div>
+    <div class="promo-sub">THE APT, Dhakoli &bull; From &#8377;1200</div>
+  </div>
+</div>
 </div>
 <div id="aboutView" aria-hidden="true"><iframe id="aboutFrame" title="About fvk cult"></iframe></div>
 <div id="brandDealsView" aria-hidden="true"><iframe id="brandDealsFrame" title="Brand Deals — fvk cult"></iframe></div>
+<section id="eventsView" aria-label="Events" aria-hidden="true">
+  <div class="ev-shell">
+    <header class="ev-header">
+      <button id="eventsBackBtn" class="ev-circle-btn" type="button" aria-label="Back to main page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+      <h1 class="ev-header-title">SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ</h1>
+      <button id="eventsShareBtn" class="ev-circle-btn" type="button" aria-label="Share event link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </header>
+
+    <div class="ev-banner-wrap">
+      <img class="ev-banner-img" src="/src/assets/images/santa_senorita_banner.jpg" alt="Bingoz Presents Santa &amp; Senorita - Tricity's Coolest Christmas House Party - 24 December Thursday 6 PM Onwards" loading="eager" decoding="async">
+    </div>
+    <div class="ev-banner-heading">SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ</div>
+
+    <div class="ev-quick-card">
+      <div class="ev-quick-row">
+        <div class="ev-quick-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="ev-quick-main">24th Dec &bull; 6:00 PM</div>
+        </div>
+      </div>
+      <div class="ev-quick-row between">
+        <div class="ev-quick-left">
+          <div class="ev-quick-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="ev-quick-main">THE APT</div>
+            <div class="ev-quick-sub">Dhakoli</div>
+          </div>
+        </div>
+        <div class="ev-quick-actions">
+          <button id="evPhoneBtn" class="ev-circle-btn" type="button" aria-label="Venue contact">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+          <a class="ev-circle-btn" href="https://maps.google.com/?q=THE+APT+Dhakoli+Chandigarh" target="_blank" rel="noopener noreferrer" aria-label="Directions to THE APT Dhakoli">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev-tabs-sticky">
+      <div class="ev-tabs-bar" role="tablist" aria-label="Event sections">
+        <button type="button" class="ev-tab-btn active" role="tab" aria-selected="true" data-target="evSecAbout">About</button>
+        <button type="button" class="ev-tab-btn" role="tab" aria-selected="false" data-target="evSecVenue">Venue</button>
+        <button type="button" class="ev-tab-btn" role="tab" aria-selected="false" data-target="evSecHelp">Help</button>
+      </div>
+    </div>
+
+    <div id="evSecAbout" class="ev-section">
+      <h2 class="ev-sec-label">Offers on booking</h2>
+      <div id="evOfferCard" class="ev-offer-card" role="button" tabindex="0" aria-label="Cycle booking offers">
+        <div class="ev-offer-left">
+          <div class="ev-offer-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div>
+            <div id="evOfferTitle" class="ev-offer-title">20% off upto &#8377;1500</div>
+            <div id="evOfferCode" class="ev-offer-sub">use SCENES20 | Above &#8377;6000</div>
+            <div class="ev-offer-alt">Also available: use SCENES15 | Above &#8377;2000</div>
+          </div>
+        </div>
+        <span id="evOfferCount" class="ev-offer-count">1/4</span>
+      </div>
+
+      <h2 class="ev-sec-label">About</h2>
+      <div class="ev-about-card">
+        <p class="ev-about-lead">This Christmas Eve, we are not organising another big event. We&rsquo;ve taken up a little mission of our own: turning 82 strangers into friends. On 24th December, from 6 PM onwards, we&rsquo;re hosting SANTA &amp; SENORITA at THE APT. The idea is to bring together 82 people, many of whom might not know each other today, and create an evening full of conversations, new connections, music and Christmas memories. Because sometimes, the best part of a party isn&rsquo;t the music or the venue, it&rsquo;s the people you meet.</p>
+        <p class="ev-about-sub">SANTA AND SE&Ntilde;ORITA A Christmas Night House Party &mdash; YOUR WINTER PLANS JUST GOT A LOT MORE INTERESTING!</p>
+        <p>Imagine a Christmas-themed terrace house party, chilly winter vibes, a DJ setting the mood, festive surprises, and a bunch of strangers who could turn into your favourite people.</p>
+        <p>And here&rsquo;s the best part - YOU BRING THE BOTTLE, WE BRING THE PARTY! Forget overpriced club drinks and ridiculous bar bills. Bring your own bottle (BYOB), pay the applicable corkage charge, and enjoy your favourite drink without spending a fortune at the bar. Expect basic snacks, great music, festive surprises, and an intimate setup where you can actually meet people and socialise.</p>
+        <p>BUT THERE&rsquo;S A CATCH! We&rsquo;re keeping the guest list strictly limited to 82 guests. This is a private, limited-entry experience - once the passes are gone, that&rsquo;s it. No unlimited walk-ins or last-minute guarantees.</p>
+        <p><strong>DRESS CODE: RED AND WHITE</strong> &mdash; Bring your Christmas spirit. Dress to impress!</p>
+      </div>
+
+      <div class="ev-specs-card" aria-label="Event specifications">
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+          <div><div class="ev-spec-k">Language</div><div class="ev-spec-v">English, Hindi, Punjabi</div></div>
+        </div>
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg></div>
+          <div><div class="ev-spec-k">Seating Arrangement</div><div class="ev-spec-v">Standing &amp; Seating</div></div>
+        </div>
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="ev-spec-k">Duration</div><div class="ev-spec-v">5 hours</div></div>
+        </div>
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+          <div><div class="ev-spec-k">Layout</div><div class="ev-spec-v">Indoor &amp; Outdoor</div></div>
+        </div>
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><div class="ev-spec-k">Age Limit</div><div class="ev-spec-v">16 yrs+</div></div>
+        </div>
+        <div class="ev-spec-item">
+          <div class="ev-spec-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 1 5 0"/></svg></div>
+          <div><div class="ev-spec-k">Kid Friendly?</div><div class="ev-spec-v">No</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="evSecVenue" class="ev-section">
+      <h2 class="ev-sec-label">Venue &amp; seating</h2>
+      <div class="ev-venue-card">
+        <div>
+          <div class="ev-venue-text">239.0 km &bull; THE APT &bull; Dhakoli, Chandigarh</div>
+          <div class="ev-venue-meta">Standing &amp; Seating &bull; Indoor &amp; Outdoor terrace space</div>
+        </div>
+        <a class="ev-circle-btn" href="https://maps.google.com/?q=THE+APT+Dhakoli+Chandigarh" target="_blank" rel="noopener noreferrer" aria-label="Open directions in maps">&#8599;</a>
+      </div>
+      <button id="evSupportBanner" class="ev-support-banner" type="button">
+        <span>Have queries or need help with something? Hit us up</span>
+        <span aria-hidden="true">&gt;</span>
+      </button>
+    </div>
+
+    <div id="evSecHelp" class="ev-section">
+      <h2 class="ev-sec-label">Help</h2>
+      <details class="ev-terms-details" open>
+        <summary class="ev-terms-summary">
+          <span>Event terms and conditions</span>
+          <svg class="ev-terms-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <ul class="ev-terms-list">
+          <li><strong>Things to remember</strong></li>
+          <li><strong>BYOB:</strong> Bring your own bottle.</li>
+          <li><strong>Corkage charges:</strong> A corkage fee applies to each bottle brought in.</li>
+          <li><strong>Bottles only:</strong> Only bottled beverages will be served; loose drinks and individual glass servings will not be available. No shots or pegs will be sold at the venue.</li>
+          <li><strong>Ticket inclusions:</strong> Your ticket covers entry only. Certain items, such as snacks and non-alcoholic beverages, may be provided complimentary at the host&rsquo;s discretion.</li>
+          <li><strong>Valid ID:</strong> Carry a valid government-issued photo ID. Age restrictions apply.</li>
+          <li><strong>Limited entry:</strong> Entry is strictly limited to confirmed ticket holders.</li>
+          <li>Entry is subject to availability and prior confirmation.</li>
+          <li><strong>No refunds:</strong> All bookings are non-refundable.</li>
+          <li><strong>Respect the space:</strong> Please maintain decorum and respect the property and fellow guests.</li>
+          <li><strong>Timings:</strong> Kindly arrive within the event timings mentioned. Complimentary food will only be served during the first two hours.</li>
+          <li>Tickets are non-transferable, non-modifiable, and non-refundable, except if the event is cancelled by the organiser.</li>
+          <li>The organiser may adjust the event schedule at their discretion.</li>
+          <li>Confirmed tickets and updates may be shared via WhatsApp or email.</li>
+          <li>Carry a valid government-issued photo ID for entry.</li>
+          <li>Admission is at the sole discretion of the organiser.</li>
+          <li>Dangerous or restricted items (weapons, knives, fireworks, helmets, bottles, lasers, musical instruments, etc.) are prohibited.</li>
+          <li>Event details, including venue, lineup, and timings, may change without prior notice.</li>
+          <li>The platform acts solely as a ticketing facilitator and is not responsible for event management or safety.</li>
+          <li>Attendees are responsible for their own safety and belongings, the organiser and platform are not liable for any injury, loss, or damage.</li>
+          <li>By attending, you consent to photography and video recording for promotional purposes.</li>
+          <li>Attendees must comply with all venue, organiser, and government regulations, including safety and age restrictions.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <div class="ev-bottom-wrap">
+    <div class="ev-bottom-bar">
+      <div class="ev-price">From &#8377;1200</div>
+      <a id="evBookTicketsBtn" class="ev-book-btn" href="https://r.swiggy.com/v1/swiggy/scenes/comms/100139960" target="_blank" rel="noopener noreferrer">Book Tickets</a>
+    </div>
+  </div>
+</section>
 <div id="enquireModal" role="dialog" aria-modal="true" aria-labelledby="enquireModalTitle" aria-hidden="true">
   <div class="enq-dialog">
     <div class="enq-head">
@@ -909,6 +1173,135 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
     }catch(e){}
   });
 
+  var SWIGGY_BOOK_URL='https://r.swiggy.com/v1/swiggy/scenes/comms/100139960';
+  var eventsView=document.getElementById('eventsView'),
+      eventsBackBtn=document.getElementById('eventsBackBtn'),
+      eventsShareBtn=document.getElementById('eventsShareBtn'),
+      evPhoneBtn=document.getElementById('evPhoneBtn'),
+      evSupportBanner=document.getElementById('evSupportBanner'),
+      evOfferCard=document.getElementById('evOfferCard'),
+      evOfferTitle=document.getElementById('evOfferTitle'),
+      evOfferCode=document.getElementById('evOfferCode'),
+      evOfferCount=document.getElementById('evOfferCount'),
+      evTabBtns=document.querySelectorAll('#eventsView .ev-tab-btn[data-target]'),
+      heroEventPromo=document.getElementById('heroEventPromo'),
+      promoCloseBtn=document.getElementById('promoCloseBtn'),
+      promoDismissed=false;
+
+  var EV_OFFERS=[
+    ['20% off upto \u20B91500','use SCENES20 | Above \u20B96000'],
+    ['15% off upto \u20B9750','use SCENES15 | Above \u20B92000'],
+    ['Flat \u20B9300 off','use PARTY300 | Above \u20B92400'],
+    ['10% instant bank off','Select cards at Swiggy checkout']
+  ];
+  var evOfferIdx=0;
+  function cycleEvOffer(){
+    evOfferIdx=(evOfferIdx+1)%EV_OFFERS.length;
+    if(evOfferTitle) evOfferTitle.textContent=EV_OFFERS[evOfferIdx][0];
+    if(evOfferCode) evOfferCode.textContent=EV_OFFERS[evOfferIdx][1];
+    if(evOfferCount) evOfferCount.textContent=(evOfferIdx+1)+'/'+EV_OFFERS.length;
+  }
+  if(evOfferCard){
+    evOfferCard.addEventListener('click',cycleEvOffer);
+    evOfferCard.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleEvOffer(); } });
+  }
+
+  function setActiveEvTab(targetId){
+    evTabBtns.forEach(function(btn){
+      var active=btn.getAttribute('data-target')===targetId;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-selected',active?'true':'false');
+    });
+  }
+  evTabBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-target');
+      var sec=id?document.getElementById(id):null;
+      setActiveEvTab(id);
+      if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  if(eventsView){
+    eventsView.addEventListener('scroll',function(){
+      var st=eventsView.scrollTop+165;
+      var sHelp=document.getElementById('evSecHelp');
+      var sVenue=document.getElementById('evSecVenue');
+      if(sHelp&&st>=sHelp.offsetTop) setActiveEvTab('evSecHelp');
+      else if(sVenue&&st>=sVenue.offsetTop) setActiveEvTab('evSecVenue');
+      else setActiveEvTab('evSecAbout');
+    },{passive:true});
+  }
+
+  function updatePromoVisibility(top){
+    if(!heroEventPromo) return;
+    var show=orange.classList.contains('dark') && top<=70 && !promoDismissed && (!eventsView||!eventsView.classList.contains('open')) && !page.classList.contains('open');
+    heroEventPromo.classList.toggle('is-active',show);
+    document.body.classList.toggle('promo-visible',show);
+  }
+
+  function skipToHero(){
+    if(started) return;
+    started=true;
+    clearInterval(timer);
+    intro.style.opacity=0; intro.style.display='none';
+    btnwrap.style.display='none';
+    word.style.display='none'; lang.style.display='none';
+    orange.classList.add('open','dark');
+    page.style.background='#050403'; menubtn.style.color='#fff';
+    armScroll();
+  }
+
+  function openEvents(){
+    if(!eventsView) return;
+    eventsView.classList.add('open');
+    eventsView.setAttribute('aria-hidden','false');
+    eventsView.scrollTop=0;
+    setActiveEvTab('evSecAbout');
+    updatePromoVisibility(orange.scrollTop||0);
+  }
+  function closeEvents(){
+    if(!eventsView) return;
+    eventsView.classList.remove('open');
+    eventsView.setAttribute('aria-hidden','true');
+    if(!started) skipToHero();
+    updatePromoVisibility(orange.scrollTop||0);
+  }
+
+  if(eventsBackBtn) eventsBackBtn.addEventListener('click',closeEvents);
+  if(eventsShareBtn) eventsShareBtn.addEventListener('click',function(){
+    var shareUrl=SWIGGY_BOOK_URL;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareUrl).then(function(){
+        showToast('Link copied','Event booking link copied to clipboard.');
+      }).catch(function(){
+        showToast('Share event',shareUrl);
+      });
+    }else{
+      showToast('Share event',shareUrl);
+    }
+  });
+  if(evPhoneBtn) evPhoneBtn.addEventListener('click',function(){
+    showToast('Venue desk','THE APT, Dhakoli • Use Enquiries or DM @fvk.cult for guest list queries.');
+  });
+  if(evSupportBanner) evSupportBanner.addEventListener('click',function(){
+    closeEvents();
+    skipToHero();
+    openEnquire();
+  });
+
+  if(promoCloseBtn) promoCloseBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    promoDismissed=true;
+    updatePromoVisibility(orange.scrollTop||0);
+  });
+  if(heroEventPromo){
+    heroEventPromo.addEventListener('click',openEvents);
+    heroEventPromo.addEventListener('keydown',function(e){
+      if(e.target===promoCloseBtn) return;
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEvents(); }
+    });
+  }
+
   function armScroll(){
     if(armed) return; armed=true;
     menubtn.hidden=false;
@@ -918,6 +1311,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
     orange.scrollTop=0;
     orange.tabIndex=-1;
     try{ orange.focus({preventScroll:true}); }catch(e){}
+    updatePromoVisibility(0);
     (function loop(){
       var top=orange.scrollTop, H=page.clientHeight||window.innerHeight, qaTop=qa.offsetTop;
       var target=qaTop>0?clamp(top/qaTop):0;
@@ -925,6 +1319,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       else{ cur+=(target-cur)*0.14; if(Math.abs(target-cur)<0.0008) cur=target; }
       hint.classList.toggle('show',top<12);
       menubtn.classList.toggle('is-visible',top>Math.max(100,H*0.38));
+      updatePromoVisibility(top);
       render(cur,top,qaTop);
       if(cur>=0.91&&!autoDone&&!autoBusy) autoScroll(qaTop);
       if(cur<0.6) autoDone=false;
@@ -1007,6 +1402,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
     }
     menu.setAttribute('aria-hidden',open?'false':'true');
     if(!open) toast.classList.remove('show');
+    if(typeof updatePromoVisibility==='function') updatePromoVisibility(orange.scrollTop||0);
   }
   menubtn.addEventListener('click',function(e){ e.stopPropagation(); setMenu(!page.classList.contains('open')); });
   if(menuCancelBtn) menuCancelBtn.addEventListener('click',function(e){ e.stopPropagation(); setMenu(false); });
@@ -1025,6 +1421,8 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   function showSoonToast(){ showToast(); }
 
   /* First page hero interactive controls */
+  var heroEventsBtn=document.getElementById('heroEventsBtn');
+  if(heroEventsBtn) heroEventsBtn.addEventListener('click',openEvents);
   if(heroMenuBtn) heroMenuBtn.addEventListener('click',function(e){ e.stopPropagation(); setMenu(!page.classList.contains('open')); });
   if(heroSignBtn) heroSignBtn.addEventListener('click',function(){ showSoonToast(); });
 
@@ -1043,6 +1441,12 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       openBrandDeals();
       return;
     }
+    if(a.id==='eventsLink'){
+      e.preventDefault();
+      setMenu(false);
+      openEvents();
+      return;
+    }
     var href=a.getAttribute('href')||'';
     if(href.indexOf('http')===0){
       setMenu(false);
@@ -1052,11 +1456,18 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
     showSoonToast();
   });
   var footerAboutLink=document.getElementById('footerAboutLink'),
+      footerEventsLink=document.getElementById('footerEventsLink'),
       footerBrandWordmark=document.getElementById('footerBrandWordmark');
   if(footerAboutLink){
     footerAboutLink.addEventListener('click',function(e){
       e.preventDefault();
       openAbout();
+    });
+  }
+  if(footerEventsLink){
+    footerEventsLink.addEventListener('click',function(e){
+      e.preventDefault();
+      openEvents();
     });
   }
   document.querySelectorAll('#siteFooter .footer-soon').forEach(function(el){
@@ -1073,13 +1484,19 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){
       if(enquireModal&&enquireModal.classList.contains('open')) closeEnquire();
+      else if(eventsView&&eventsView.classList.contains('open')) closeEvents();
       else if(brandDealsView.classList.contains('open')) closeBrandDeals();
       else if(aboutView.classList.contains('open')) closeAbout();
       else setMenu(false);
     }
   });
 
-  setTimeout(openNamaste,2000);
+  if(window.location.pathname==='/events'||window.location.pathname==='/events.html'){
+    skipToHero();
+    openEvents();
+  }else{
+    setTimeout(openNamaste,2000);
+  }
 })();
 </script>
 <script type="module">
