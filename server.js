@@ -495,14 +495,49 @@ app.post('/api/admin/merch', requireAdmin, (req, res) => {
   return res.status(201).json(store.getAdminSnapshot());
 });
 
+app.patch('/api/admin/merch/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const item = data.merch.find((entry) => entry.id === req.params.id);
+  if (!item) {
+    return res.status(404).json({ error: 'Merch item not found.' });
+  }
+  const previousImage = item.image;
+  if (typeof req.body?.name === 'string') {
+    const nextName = store.cleanStr(req.body.name, 80);
+    if (!nextName) return res.status(400).json({ error: 'Product name cannot be empty.' });
+    item.name = nextName;
+  }
+  if (typeof req.body?.category === 'string') {
+    item.category = store.cleanStr(req.body.category, 40) || 'Drop';
+  }
+  if (typeof req.body?.price === 'string') {
+    item.price = store.cleanStr(req.body.price, 40);
+  }
+  if (typeof req.body?.meta === 'string') {
+    item.meta = store.cleanStr(req.body.meta, 100);
+  }
+  if (typeof req.body?.image === 'string') {
+    const nextImg = store.safeUrl(req.body.image, '');
+    if (!nextImg) return res.status(400).json({ error: 'Invalid image URL.' });
+    item.image = nextImg;
+    item.imageWebp = store.findWebpForImage(nextImg);
+  }
+  store.writeStore(data);
+  if (previousImage && previousImage !== item.image) {
+    store.deleteUploadedPosterIfUnused(previousImage, data);
+  }
+  return res.json(store.getAdminSnapshot());
+});
+
 app.delete('/api/admin/merch/:id', requireAdmin, (req, res) => {
   const data = store.readStore();
   const id = req.params.id;
-  const prevLen = data.merch.length;
-  data.merch = data.merch.filter((item) => item.id !== id);
-  if (data.merch.length === prevLen) {
+  const target = data.merch.find((item) => item.id === id);
+  if (!target) {
     return res.status(404).json({ error: 'Merch item not found.' });
   }
+  const removedImage = target.image;
+  data.merch = data.merch.filter((item) => item.id !== id);
   data.ads.forEach((ad) => {
     if (ad.targetType === 'merch' && ad.targetId === id) {
       ad.targetId = '';
@@ -510,6 +545,9 @@ app.delete('/api/admin/merch/:id', requireAdmin, (req, res) => {
     }
   });
   store.writeStore(data);
+  if (removedImage) {
+    store.deleteUploadedPosterIfUnused(removedImage, data);
+  }
   return res.json(store.getAdminSnapshot());
 });
 
@@ -552,14 +590,62 @@ app.post('/api/admin/events', requireAdmin, (req, res) => {
   return res.status(201).json(store.getAdminSnapshot());
 });
 
+app.patch('/api/admin/events/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const ev = data.events.find((entry) => entry.id === req.params.id);
+  if (!ev) {
+    return res.status(404).json({ error: 'Event not found.' });
+  }
+  const previousImage = ev.image;
+  if (typeof req.body?.title === 'string') {
+    const nextTitle = store.cleanStr(req.body.title, 120);
+    if (!nextTitle) return res.status(400).json({ error: 'Event title cannot be empty.' });
+    ev.title = nextTitle;
+  }
+  if (typeof req.body?.dateBadge === 'string') {
+    ev.dateBadge = store.cleanStr(req.body.dateBadge, 60) || 'UPCOMING';
+  }
+  if (typeof req.body?.venue === 'string') {
+    ev.venue = store.cleanStr(req.body.venue, 100) || 'TBA';
+  }
+  if (typeof req.body?.price === 'string') {
+    ev.price = store.cleanStr(req.body.price, 40);
+  }
+  if (typeof req.body?.description === 'string') {
+    ev.description = store.cleanStr(req.body.description, 600);
+  }
+  if (typeof req.body?.bookingUrl === 'string') {
+    const rawBookUrl = req.body.bookingUrl.trim();
+    if (!rawBookUrl) {
+      ev.bookingUrl = '';
+    } else {
+      const nextBook = store.safeUrl(rawBookUrl, '');
+      if (!nextBook) return res.status(400).json({ error: 'Please enter a valid http(s) booking URL.' });
+      ev.bookingUrl = nextBook;
+    }
+  }
+  if (typeof req.body?.image === 'string') {
+    const nextImg = store.safeUrl(req.body.image, '');
+    if (!nextImg) return res.status(400).json({ error: 'Invalid poster image URL.' });
+    ev.image = nextImg;
+    ev.imageWebp = store.findWebpForImage(nextImg);
+  }
+  store.writeStore(data);
+  if (previousImage && previousImage !== ev.image) {
+    store.deleteUploadedPosterIfUnused(previousImage, data);
+  }
+  return res.json(store.getAdminSnapshot());
+});
+
 app.delete('/api/admin/events/:id', requireAdmin, (req, res) => {
   const data = store.readStore();
   const id = req.params.id;
-  const prevLen = data.events.length;
-  data.events = data.events.filter((ev) => ev.id !== id);
-  if (data.events.length === prevLen) {
+  const target = data.events.find((ev) => ev.id === id);
+  if (!target) {
     return res.status(404).json({ error: 'Event not found.' });
   }
+  const removedImage = target.image;
+  data.events = data.events.filter((ev) => ev.id !== id);
   data.ads.forEach((ad) => {
     if (ad.targetType === 'event' && ad.targetId === id) {
       ad.targetId = '';
@@ -567,6 +653,9 @@ app.delete('/api/admin/events/:id', requireAdmin, (req, res) => {
     }
   });
   store.writeStore(data);
+  if (removedImage) {
+    store.deleteUploadedPosterIfUnused(removedImage, data);
+  }
   return res.json(store.getAdminSnapshot());
 });
 
@@ -581,8 +670,27 @@ const staticOpts = {
   }
 };
 
-app.use(express.static(__dirname, staticOpts));
-app.use(express.static(path.join(__dirname, 'public'), staticOpts));
+app.use((req, res, next) => {
+  const p = req.path.toLowerCase();
+  if (
+    p.startsWith('/data/') || p === '/data' ||
+    p.startsWith('/lib/') || p === '/lib' ||
+    p.startsWith('/.') || p.includes('/.') ||
+    p === '/server.js' || p === '/build.js' ||
+    p === '/package.json' || p === '/package-lock.json' ||
+    p === '/bun.lock' || p === '/vercel.json'
+  ) {
+    return res.status(404).end();
+  }
+  return next();
+});
+
+app.use('/src/assets', express.static(path.join(__dirname, 'src', 'assets'), { ...staticOpts, dotfiles: 'deny' }));
+app.get('/hero3d.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(__dirname, 'hero3d.js'));
+});
+app.use(express.static(path.join(__dirname, 'public'), { ...staticOpts, dotfiles: 'deny' }));
 
 app.use((req, res) => {
   if (path.extname(req.path)) {

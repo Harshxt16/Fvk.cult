@@ -136,6 +136,9 @@ a{color:var(--accent);text-decoration:none}
 .upload-status.ok{color:#6EE7B7}
 .upload-status.err{color:#FCA5A5}
 .upload-row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px}
+.row-card.is-editing,.cat-card.is-editing{border-color:var(--accent);box-shadow:0 0 0 1px rgba(255,82,0,.35)}
+.form-actions{display:flex;gap:8px}
+.form-actions .btn-primary{flex:1}
 .sr-file{display:none}
 
 @media (max-width:860px){
@@ -316,9 +319,9 @@ a{color:var(--accent);text-decoration:none}
           <div id="merchList" class="catalog-grid"></div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Add Product to Catalog</div>
-          <div class="card-sub">Add a new hoodie, tee, cap, or accessory to the live merch catalog.</div>
+        <div id="merchFormCard" class="card">
+          <div id="merchFormTitle" class="card-title">Add Product to Catalog</div>
+          <div id="merchFormSub" class="card-sub">Add a new hoodie, tee, cap, or accessory to the live merch catalog.</div>
           <form id="merchForm">
             <div class="field">
               <label for="merchName">Product Name</label>
@@ -339,14 +342,26 @@ a{color:var(--accent);text-decoration:none}
               <input id="merchMeta" class="input" type="text" maxlength="100" placeholder="e.g. 420 GSM boxy fleece">
             </div>
             <div class="field">
-              <label for="merchImagePreset">Image Preset</label>
+              <label for="merchImageFile">Upload Product Image (optional)</label>
+              <div id="merchUploadBox" class="upload-box">
+                <input id="merchImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload product image from device">
+                <div class="upload-title">Click or drag image here</div>
+                <div class="upload-hint">PNG, JPG, WebP, or GIF &bull; Max 5 MB</div>
+                <div id="merchUploadStatus" class="upload-status"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="merchImagePreset">Or Choose Image Preset</label>
               <select id="merchImagePreset" class="select"></select>
             </div>
             <div class="field">
               <label for="merchImage">Image URL</label>
-              <input id="merchImage" class="input" type="text" maxlength="500" placeholder="/src/assets/images/...">
+              <input id="merchImage" class="input" type="text" maxlength="500" placeholder="/uploads/... or /src/assets/images/...">
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Add Product</button>
+            <div class="form-actions">
+              <button id="merchSubmitBtn" class="btn btn-primary" type="submit">Add Product</button>
+              <button id="merchCancelBtn" class="btn btn-ghost" type="button" hidden>Cancel</button>
+            </div>
           </form>
         </div>
       </div>
@@ -361,9 +376,9 @@ a{color:var(--accent);text-decoration:none}
           <div id="eventsList" class="list"></div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Add Event to Catalog</div>
-          <div class="card-sub">Publish a new house party or night directly to the site.</div>
+        <div id="eventFormCard" class="card">
+          <div id="eventFormTitle" class="card-title">Add Event to Catalog</div>
+          <div id="eventFormSub" class="card-sub">Publish a new house party or night directly to the site.</div>
           <form id="eventForm">
             <div class="field">
               <label for="evTitle">Event Title</label>
@@ -392,14 +407,26 @@ a{color:var(--accent);text-decoration:none}
               <textarea id="evDesc" class="textarea" maxlength="600" placeholder="Short event summary..."></textarea>
             </div>
             <div class="field">
-              <label for="evImagePreset">Poster Preset</label>
+              <label for="evImageFile">Upload Poster Image (optional)</label>
+              <div id="evUploadBox" class="upload-box">
+                <input id="evImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload event poster from device">
+                <div class="upload-title">Click or drag poster here</div>
+                <div class="upload-hint">PNG, JPG, WebP, or GIF &bull; Max 5 MB</div>
+                <div id="evUploadStatus" class="upload-status"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="evImagePreset">Or Choose Poster Preset</label>
               <select id="evImagePreset" class="select"></select>
             </div>
             <div class="field">
               <label for="evImage">Poster Image URL</label>
-              <input id="evImage" class="input" type="text" maxlength="500" placeholder="/src/assets/images/...">
+              <input id="evImage" class="input" type="text" maxlength="500" placeholder="/uploads/... or /src/assets/images/...">
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Add Event</button>
+            <div class="form-actions">
+              <button id="evSubmitBtn" class="btn btn-primary" type="submit">Add Event</button>
+              <button id="evCancelBtn" class="btn btn-ghost" type="button" hidden>Cancel</button>
+            </div>
           </form>
         </div>
       </div>
@@ -963,6 +990,146 @@ a{color:var(--accent);text-decoration:none}
       .catch(function(err){ showToast(err.message); });
   }
 
+  var editingMerchId = null;
+  var editingEventId = null;
+  var merchUploadBusy = false;
+  var evUploadBusy = false;
+
+  var merchFormCard = document.getElementById('merchFormCard');
+  var merchFormTitle = document.getElementById('merchFormTitle');
+  var merchFormSub = document.getElementById('merchFormSub');
+  var merchSubmitBtn = document.getElementById('merchSubmitBtn');
+  var merchCancelBtn = document.getElementById('merchCancelBtn');
+  var merchImageFile = document.getElementById('merchImageFile');
+  var merchUploadBox = document.getElementById('merchUploadBox');
+  var merchUploadStatus = document.getElementById('merchUploadStatus');
+
+  var eventFormCard = document.getElementById('eventFormCard');
+  var eventFormTitle = document.getElementById('eventFormTitle');
+  var eventFormSub = document.getElementById('eventFormSub');
+  var evSubmitBtn = document.getElementById('evSubmitBtn');
+  var evCancelBtn = document.getElementById('evCancelBtn');
+  var evImageFile = document.getElementById('evImageFile');
+  var evUploadBox = document.getElementById('evUploadBox');
+  var evUploadStatus = document.getElementById('evUploadStatus');
+
+  function bindCatalogUpload(fileEl, boxEl, statusEl, urlInputId, presetId, submitBtn, setBusy){
+    function setState(mode, text){
+      statusEl.className = 'upload-status' + (mode ? ' ' + mode : '');
+      statusEl.textContent = text || '';
+      boxEl.classList.toggle('has-file', mode === 'ok');
+    }
+    function handle(file){
+      if (!file) return;
+      setBusy(true);
+      submitBtn.disabled = true;
+      setState('', 'Uploading image…');
+      uploadPosterFile(file)
+        .then(function(res){
+          document.getElementById(urlInputId).value = res.url;
+          var presetSel = document.getElementById(presetId);
+          if (presetSel) presetSel.value = '';
+          setState('ok', 'Uploaded: ' + file.name);
+          showToast('Image uploaded and ready');
+        })
+        .catch(function(err){
+          fileEl.value = '';
+          setState('err', err.message || 'Upload failed.');
+          showToast(err.message || 'Upload failed');
+        })
+        .finally(function(){
+          setBusy(false);
+          submitBtn.disabled = false;
+        });
+    }
+    fileEl.addEventListener('change', function(){
+      if (fileEl.files && fileEl.files[0]) handle(fileEl.files[0]);
+    });
+    ['dragenter', 'dragover'].forEach(function(evt){
+      boxEl.addEventListener(evt, function(e){ e.preventDefault(); boxEl.classList.add('is-drag'); });
+    });
+    ['dragleave', 'drop'].forEach(function(evt){
+      boxEl.addEventListener(evt, function(e){ e.preventDefault(); boxEl.classList.remove('is-drag'); });
+    });
+    boxEl.addEventListener('drop', function(e){
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) handle(files[0]);
+    });
+    return { reset: function(){ fileEl.value = ''; setState('', ''); } };
+  }
+
+  var merchUploadCtrl = bindCatalogUpload(
+    merchImageFile, merchUploadBox, merchUploadStatus, 'merchImage', 'merchImagePreset', merchSubmitBtn,
+    function(v){ merchUploadBusy = v; }
+  );
+  var evUploadCtrl = bindCatalogUpload(
+    evImageFile, evUploadBox, evUploadStatus, 'evImage', 'evImagePreset', evSubmitBtn,
+    function(v){ evUploadBusy = v; }
+  );
+
+  function resetMerchForm(){
+    editingMerchId = null;
+    document.getElementById('merchForm').reset();
+    if (state.imagePresets[1]) document.getElementById('merchImage').value = state.imagePresets[1].src;
+    merchUploadCtrl.reset();
+    merchFormTitle.textContent = 'Add Product to Catalog';
+    merchFormSub.textContent = 'Add a new hoodie, tee, cap, or accessory to the live merch catalog.';
+    merchSubmitBtn.textContent = 'Add Product';
+    merchCancelBtn.hidden = true;
+    renderMerch();
+  }
+
+  function startEditMerch(item){
+    editingMerchId = item.id;
+    document.getElementById('merchName').value = item.name || '';
+    document.getElementById('merchCategory').value = item.category || '';
+    document.getElementById('merchPrice').value = item.price || '';
+    document.getElementById('merchMeta').value = item.meta || '';
+    document.getElementById('merchImage').value = item.image || '';
+    document.getElementById('merchImagePreset').value = '';
+    merchUploadCtrl.reset();
+    merchFormTitle.textContent = 'Edit Product';
+    merchFormSub.textContent = 'Update details or replace the image for "' + item.name + '".';
+    merchSubmitBtn.textContent = 'Save Changes';
+    merchCancelBtn.hidden = false;
+    renderMerch();
+    merchFormCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetEventForm(){
+    editingEventId = null;
+    document.getElementById('eventForm').reset();
+    if (state.imagePresets[0]) document.getElementById('evImage').value = state.imagePresets[0].src;
+    evUploadCtrl.reset();
+    eventFormTitle.textContent = 'Add Event to Catalog';
+    eventFormSub.textContent = 'Publish a new house party or night directly to the site.';
+    evSubmitBtn.textContent = 'Add Event';
+    evCancelBtn.hidden = true;
+    renderEvents();
+  }
+
+  function startEditEvent(ev){
+    editingEventId = ev.id;
+    document.getElementById('evTitle').value = ev.title || '';
+    document.getElementById('evDateBadge').value = ev.dateBadge || '';
+    document.getElementById('evPrice').value = ev.price || '';
+    document.getElementById('evVenue').value = ev.venue || '';
+    document.getElementById('evBookingUrl').value = ev.bookingUrl || '';
+    document.getElementById('evDesc').value = ev.description || '';
+    document.getElementById('evImage').value = ev.image || '';
+    document.getElementById('evImagePreset').value = '';
+    evUploadCtrl.reset();
+    eventFormTitle.textContent = 'Edit Event';
+    eventFormSub.textContent = 'Update details or replace the poster for "' + ev.title + '".';
+    evSubmitBtn.textContent = 'Save Changes';
+    evCancelBtn.hidden = false;
+    renderEvents();
+    eventFormCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  merchCancelBtn.addEventListener('click', resetMerchForm);
+  evCancelBtn.addEventListener('click', resetEventForm);
+
   function renderMerch(){
     var box = document.getElementById('merchList');
     box.textContent = '';
@@ -971,7 +1138,7 @@ a{color:var(--accent);text-decoration:none}
       return;
     }
     state.merch.forEach(function(item){
-      var card = el('article', 'cat-card');
+      var card = el('article', 'cat-card' + (editingMerchId === item.id ? ' is-editing' : ''));
       var img = document.createElement('img');
       img.src = safeImg(item.image);
       img.alt = item.name;
@@ -989,6 +1156,11 @@ a{color:var(--accent);text-decoration:none}
       body.appendChild(info);
 
       var btns = el('div', 'cat-btns');
+      var editBtn = el('button', 'btn btn-ghost btn-sm', 'Edit');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function(){ startEditMerch(item); });
+      btns.appendChild(editBtn);
+
       var makeAdBtn = el('button', 'btn btn-ghost btn-sm', 'Make Ad');
       makeAdBtn.type = 'button';
       makeAdBtn.addEventListener('click', function(){
@@ -1001,7 +1173,11 @@ a{color:var(--accent);text-decoration:none}
       btns.appendChild(makeAdBtn);
       btns.appendChild(makeDeleteButton('merch:' + item.id, 'Delete', function(){
         api('/api/admin/merch/' + encodeURIComponent(item.id), { method: 'DELETE' })
-          .then(function(d){ showApp(d); showToast('Product removed from catalog'); })
+          .then(function(d){
+            if (editingMerchId === item.id) resetMerchForm();
+            showApp(d);
+            showToast('Product removed from catalog');
+          })
           .catch(function(err){ showToast(err.message); });
       }));
       body.appendChild(btns);
@@ -1018,7 +1194,7 @@ a{color:var(--accent);text-decoration:none}
       return;
     }
     state.events.forEach(function(ev){
-      var row = el('div', 'row-card');
+      var row = el('div', 'row-card' + (editingEventId === ev.id ? ' is-editing' : ''));
       var img = el('img', 'row-thumb');
       img.src = safeImg(ev.image);
       img.alt = ev.title;
@@ -1034,6 +1210,11 @@ a{color:var(--accent);text-decoration:none}
       row.appendChild(main);
 
       var actions = el('div', 'row-actions');
+      var editBtn = el('button', 'btn btn-ghost btn-sm', 'Edit');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function(){ startEditEvent(ev); });
+      actions.appendChild(editBtn);
+
       var makeAdBtn = el('button', 'btn btn-ghost btn-sm', 'Make Ad');
       makeAdBtn.type = 'button';
       makeAdBtn.addEventListener('click', function(){
@@ -1046,7 +1227,11 @@ a{color:var(--accent);text-decoration:none}
       actions.appendChild(makeAdBtn);
       actions.appendChild(makeDeleteButton('ev:' + ev.id, 'Delete', function(){
         api('/api/admin/events/' + encodeURIComponent(ev.id), { method: 'DELETE' })
-          .then(function(d){ showApp(d); showToast('Event removed from catalog'); })
+          .then(function(d){
+            if (editingEventId === ev.id) resetEventForm();
+            showApp(d);
+            showToast('Event removed from catalog');
+          })
           .catch(function(err){ showToast(err.message); });
       }));
       row.appendChild(actions);
@@ -1089,6 +1274,10 @@ a{color:var(--accent);text-decoration:none}
 
   document.getElementById('merchForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if (merchUploadBusy) {
+      showToast('Please wait for the image upload to finish.');
+      return;
+    }
     var payload = {
       name: document.getElementById('merchName').value.trim(),
       category: document.getElementById('merchCategory').value.trim(),
@@ -1096,17 +1285,23 @@ a{color:var(--accent);text-decoration:none}
       meta: document.getElementById('merchMeta').value.trim(),
       image: document.getElementById('merchImage').value.trim()
     };
-    api('/api/admin/merch', { method: 'POST', body: payload })
+    var isEditing = Boolean(editingMerchId);
+    var url = isEditing ? '/api/admin/merch/' + encodeURIComponent(editingMerchId) : '/api/admin/merch';
+    api(url, { method: isEditing ? 'PATCH' : 'POST', body: payload })
       .then(function(d){
-        document.getElementById('merchForm').reset();
+        resetMerchForm();
         showApp(d);
-        showToast('Added product to merch catalog');
+        showToast(isEditing ? 'Product updated live' : 'Added product to merch catalog');
       })
       .catch(function(err){ showToast(err.message); });
   });
 
   document.getElementById('eventForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if (evUploadBusy) {
+      showToast('Please wait for the poster upload to finish.');
+      return;
+    }
     var payload = {
       title: document.getElementById('evTitle').value.trim(),
       dateBadge: document.getElementById('evDateBadge').value.trim(),
@@ -1116,11 +1311,13 @@ a{color:var(--accent);text-decoration:none}
       description: document.getElementById('evDesc').value.trim(),
       image: document.getElementById('evImage').value.trim()
     };
-    api('/api/admin/events', { method: 'POST', body: payload })
+    var isEditing = Boolean(editingEventId);
+    var url = isEditing ? '/api/admin/events/' + encodeURIComponent(editingEventId) : '/api/admin/events';
+    api(url, { method: isEditing ? 'PATCH' : 'POST', body: payload })
       .then(function(d){
-        document.getElementById('eventForm').reset();
+        resetEventForm();
         showApp(d);
-        showToast('Added event to catalog');
+        showToast(isEditing ? 'Event updated live' : 'Added event to catalog');
       })
       .catch(function(err){ showToast(err.message); });
   });
