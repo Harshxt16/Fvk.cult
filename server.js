@@ -6,15 +6,13 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+const SITE_ORIGIN = 'https://fvkcult.store';
 const INDEX_PAGE = path.join(__dirname, 'index.html');
 const ABOUT_PAGE = path.join(__dirname, 'public', 'assets', 'aistudio', 'FVK_Cult___About_Us_035b9b3d.html');
 const BRAND_DEALS_PAGE = path.join(__dirname, 'public', 'assets', 'aistudio', 'Brand_Deals___Lipstick_Scroll_6c4fe598.html');
-
-const SITE_ORIGIN = 'https://fvkcult.store';
-
-function getSafeOrigin() {
-  return SITE_ORIGIN;
-}
+const EVENT_SANTA_PAGE = path.join(__dirname, 'public', 'events', 'santa-and-senorita-chandigarh.html');
+const CITY_CHD_PAGE = path.join(__dirname, 'public', 'events', 'chandigarh.html');
+const CITY_DEL_PAGE = path.join(__dirname, 'public', 'events', 'delhi.html');
 
 function escapeAttr(val) {
   return String(val)
@@ -24,7 +22,7 @@ function escapeAttr(val) {
     .replace(/>/g, '&gt;');
 }
 
-function injectAbsoluteSeo(html, origin, overrides = {}) {
+function injectAbsoluteSeo(html, overrides = {}) {
   let out = html;
   if (overrides.title) {
     const safeTitle = escapeAttr(overrides.title);
@@ -39,12 +37,14 @@ function injectAbsoluteSeo(html, origin, overrides = {}) {
     out = out.replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/i, `$1${safeDesc}$2`);
   }
   if (overrides.canonicalPath) {
-    out = out.replace(/(<link\s+rel="canonical"[^>]*\shref=")[^"]*(")/i, `$1${overrides.canonicalPath}$2`);
-    out = out.replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${overrides.canonicalPath}$2`);
+    const fullUrl = `${SITE_ORIGIN}${overrides.canonicalPath}`;
+    out = out.replace(/(<link\s+rel="canonical"[^>]*\shref=")[^"]*(")/i, `$1${fullUrl}$2`);
+    out = out.replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${fullUrl}$2`);
   }
   if (overrides.imagePath) {
-    out = out.replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")/i, `$1${overrides.imagePath}$2`);
-    out = out.replace(/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/i, `$1${overrides.imagePath}$2`);
+    const fullImg = `${SITE_ORIGIN}${overrides.imagePath}`;
+    out = out.replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")/i, `$1${fullImg}$2`);
+    out = out.replace(/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/i, `$1${fullImg}$2`);
     if (overrides.imageWidth) {
       out = out.replace(/(<meta\s+property="og:image:width"\s+content=")[^"]*(")/i, `$1${overrides.imageWidth}$2`);
     }
@@ -57,77 +57,90 @@ function injectAbsoluteSeo(html, origin, overrides = {}) {
       out = out.replace(/(<meta\s+name="twitter:image:alt"\s+content=")[^"]*(")/i, `$1${safeAlt}$2`);
     }
   }
-  if (origin) {
-    out = out
-      .replace(/(<link\s+rel="canonical"[^>]*\shref=")\/([^"]*")/gi, `$1${origin}/$2`)
-      .replace(/(<meta\s+property="og:(?:url|image)"\s+content=")\/([^"]*")/gi, `$1${origin}/$2`)
-      .replace(/(<meta\s+name="twitter:image"\s+content=")\/([^"]*")/gi, `$1${origin}/$2`)
-      .replace(/("(?:@id|url|logo|image|item)"\s*:\s*")\/([^"]*")/g, `$1${origin}/$2`)
-      .replace(/"\/src\/assets\/images\//g, `"${origin}/src/assets/images/`);
-  }
   return out;
 }
 
-function sendSeoHtml(res, filePath, req, overrides = {}) {
+function sendSeoHtml(res, filePath, overrides = {}) {
   fs.readFile(filePath, 'utf8', (err, html) => {
     if (err) return res.status(404).end();
-    const origin = getSafeOrigin(req);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Vary', 'Host');
-    res.send(injectAbsoluteSeo(html, origin, overrides));
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600');
+    res.send(injectAbsoluteSeo(html, overrides));
   });
 }
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
+  const host = String(req.headers['x-forwarded-host'] || req.get('host') || '').split(',')[0].trim().toLowerCase();
+  if (host === 'www.fvkcult.store') {
+    return res.redirect(301, `${SITE_ORIGIN}${req.originalUrl}`);
+  }
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
 
 app.get('/robots.txt', (req, res) => {
-  const origin = getSafeOrigin(req);
-  const sitemapLine = origin ? `${origin}/sitemap.xml` : '/sitemap.xml';
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${sitemapLine}\n`);
+  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
 });
 
 app.get('/sitemap.xml', (req, res) => {
-  const origin = getSafeOrigin(req);
-  const base = origin || '';
   const today = new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>${base}/</loc>
+    <loc>${SITE_ORIGIN}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>${base}/src/assets/images/hero_coke_table_wide_1796999298821.jpg</image:loc>
+      <image:loc>${SITE_ORIGIN}/src/assets/images/hero_coke_table_wide_1796999298821.jpg</image:loc>
       <image:title>fvk.cult studio hero</image:title>
     </image:image>
   </url>
   <url>
-    <loc>${base}/events</loc>
+    <loc>${SITE_ORIGIN}/events</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>${base}/src/assets/images/santa_senorita_banner.jpg</image:loc>
+      <image:loc>${SITE_ORIGIN}/src/assets/images/santa_senorita_banner.jpg</image:loc>
       <image:title>SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ</image:title>
     </image:image>
   </url>
   <url>
-    <loc>${base}/about</loc>
+    <loc>${SITE_ORIGIN}/events/santa-and-senorita-chandigarh</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${SITE_ORIGIN}/src/assets/images/santa_senorita_banner.jpg</image:loc>
+      <image:title>Santa and Senorita Christmas House Party Chandigarh</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/events/chandigarh</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/events/delhi</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/about</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>${base}/brand-deals</loc>
+    <loc>${SITE_ORIGIN}/brand-deals</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -140,11 +153,11 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 app.get(['/', '/index.html'], (req, res) => {
-  sendSeoHtml(res, INDEX_PAGE, req, { canonicalPath: '/' });
+  sendSeoHtml(res, INDEX_PAGE, { canonicalPath: '/' });
 });
 
 app.get(['/events', '/events.html'], (req, res) => {
-  sendSeoHtml(res, INDEX_PAGE, req, {
+  sendSeoHtml(res, INDEX_PAGE, {
     title: 'Santa & Senorita Christmas House Party | fvk.cult',
     description: 'Book passes for Santa & Senorita Christmas House Party by Bingoz at THE APT, Dhakoli on 24 Dec from 6 PM. Limited 82-guest BYOB terrace party from ₹1200.',
     canonicalPath: '/events',
@@ -155,22 +168,45 @@ app.get(['/events', '/events.html'], (req, res) => {
   });
 });
 
+app.get(['/events/santa-and-senorita-chandigarh', '/events/santa-and-senorita-chandigarh.html'], (req, res) => {
+  sendSeoHtml(res, EVENT_SANTA_PAGE, { canonicalPath: '/events/santa-and-senorita-chandigarh' });
+});
+
+app.get(['/events/chandigarh', '/events/chandigarh.html'], (req, res) => {
+  sendSeoHtml(res, CITY_CHD_PAGE, { canonicalPath: '/events/chandigarh' });
+});
+
+app.get(['/events/delhi', '/events/delhi.html'], (req, res) => {
+  sendSeoHtml(res, CITY_DEL_PAGE, { canonicalPath: '/events/delhi' });
+});
+
 app.get(['/about', '/about.html'], (req, res) => {
-  sendSeoHtml(res, ABOUT_PAGE, req, { canonicalPath: '/about' });
+  sendSeoHtml(res, ABOUT_PAGE, { canonicalPath: '/about' });
 });
 
 app.get(['/brand-deals', '/brand-deals.html'], (req, res) => {
-  sendSeoHtml(res, BRAND_DEALS_PAGE, req, { canonicalPath: '/brand-deals' });
+  sendSeoHtml(res, BRAND_DEALS_PAGE, { canonicalPath: '/brand-deals' });
 });
 
-app.use(express.static(__dirname, { index: false }));
-app.use(express.static(path.join(__dirname, 'public'), { index: false }));
+const staticOpts = {
+  index: false,
+  setHeaders(res, filePath) {
+    if (/\.(webp|jpg|jpeg|png|svg|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.js$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    }
+  }
+};
+
+app.use(express.static(__dirname, staticOpts));
+app.use(express.static(path.join(__dirname, 'public'), staticOpts));
 
 app.use((req, res) => {
   if (path.extname(req.path)) {
     return res.status(404).end();
   }
-  sendSeoHtml(res, INDEX_PAGE, req, { canonicalPath: '/' });
+  sendSeoHtml(res, INDEX_PAGE, { canonicalPath: '/' });
 });
 
 if (require.main === module) {
