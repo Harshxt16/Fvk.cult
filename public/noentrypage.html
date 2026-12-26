@@ -235,9 +235,9 @@ a{color:var(--accent);text-decoration:none}
           <div id="adsList" class="list"></div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Create New Ad</div>
-          <div class="card-sub">Pick an existing event or merch product from your site to auto-fill, or create a custom promo card.</div>
+        <div id="adFormCard" class="card">
+          <div id="adFormTitle" class="card-title">Create New Ad</div>
+          <div id="adFormSub" class="card-sub">Pick an existing event or merch product from your site to auto-fill, or create a custom promo card.</div>
           <form id="adForm">
             <div class="field">
               <label for="adTargetType">Ad Type</label>
@@ -304,7 +304,10 @@ a{color:var(--accent);text-decoration:none}
               <span class="switch-track"></span>
               <span>Show on first page right away</span>
             </label>
-            <button id="adSubmitBtn" class="btn btn-primary btn-block" type="submit">Create Ad</button>
+            <div class="form-actions">
+              <button id="adSubmitBtn" class="btn btn-primary" type="submit">Create Ad</button>
+              <button id="adCancelBtn" class="btn btn-ghost" type="button" hidden>Cancel</button>
+            </div>
           </form>
         </div>
       </div>
@@ -880,6 +883,64 @@ a{color:var(--accent);text-decoration:none}
     return btn;
   }
 
+  var editingAdId = null;
+  var adFormCard = document.getElementById('adFormCard');
+  var adFormTitle = document.getElementById('adFormTitle');
+  var adFormSub = document.getElementById('adFormSub');
+  var adCancelBtn = document.getElementById('adCancelBtn');
+
+  function resetAdForm(){
+    editingAdId = null;
+    adImageFile.value = '';
+    setAdUploadState('', '');
+    adFormTitle.textContent = 'Create New Ad';
+    adFormSub.textContent = 'Pick an existing event or merch product from your site to auto-fill, or create a custom promo card.';
+    adSubmitBtn.textContent = 'Create Ad';
+    adCancelBtn.hidden = true;
+    document.getElementById('adActive').checked = true;
+    if (adTargetType.value === 'custom') {
+      adTitle.value = '';
+      adSubtitle.value = '';
+      adCtaUrl.value = '';
+      adImage.value = '';
+      updateAdPreview();
+    }
+    renderAds();
+  }
+
+  function startEditAd(ad){
+    editingAdId = ad.id;
+    adTargetType.value = ad.targetType || 'custom';
+    adTargetWrap.hidden = adTargetType.value === 'custom';
+    adCtaWrap.hidden = adTargetType.value !== 'custom';
+    adTargetId.textContent = '';
+    var items = adTargetType.value === 'event' ? state.events : adTargetType.value === 'merch' ? state.merch : [];
+    items.forEach(function(item){
+      var opt = el('option', '', adTargetType.value === 'event' ? item.title : item.name);
+      opt.value = item.id;
+      adTargetId.appendChild(opt);
+    });
+    if (ad.targetId) adTargetId.value = ad.targetId;
+    adBadge.value = ad.badge || '';
+    adTitle.value = ad.title || '';
+    adSubtitle.value = ad.subtitle || '';
+    adImage.value = ad.image || '';
+    adCtaUrl.value = ad.ctaUrl || '';
+    document.getElementById('adImagePreset').value = '';
+    document.getElementById('adActive').checked = Boolean(ad.active);
+    adImageFile.value = '';
+    setAdUploadState('', '');
+    adFormTitle.textContent = 'Edit Ad';
+    adFormSub.textContent = 'Update headline, badge, link, or upload a new poster for "' + (ad.title || 'this ad') + '".';
+    adSubmitBtn.textContent = 'Save Changes';
+    adCancelBtn.hidden = false;
+    updateAdPreview();
+    renderAds();
+    adFormCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  adCancelBtn.addEventListener('click', resetAdForm);
+
   function renderAds(){
     var box = document.getElementById('adsList');
     box.textContent = '';
@@ -888,7 +949,7 @@ a{color:var(--accent);text-decoration:none}
       return;
     }
     state.ads.forEach(function(ad, idx){
-      var row = el('div', 'row-card' + (ad.active ? ' is-live' : ''));
+      var row = el('div', 'row-card' + (ad.active ? ' is-live' : '') + (editingAdId === ad.id ? ' is-editing' : ''));
       var img = el('img', 'row-thumb');
       img.src = safeImg(ad.image);
       img.alt = ad.title || 'Ad thumbnail';
@@ -968,9 +1029,18 @@ a{color:var(--accent);text-decoration:none}
       actions.appendChild(posterBtn);
       actions.appendChild(posterInput);
 
+      var editAdBtn = el('button', 'btn btn-ghost btn-sm', 'Edit');
+      editAdBtn.type = 'button';
+      editAdBtn.addEventListener('click', function(){ startEditAd(ad); });
+      actions.appendChild(editAdBtn);
+
       actions.appendChild(makeDeleteButton('ad:' + ad.id, 'Delete', function(){
         api('/api/admin/ads/' + encodeURIComponent(ad.id), { method: 'DELETE' })
-          .then(function(d){ showApp(d); showToast('Ad deleted'); })
+          .then(function(d){
+            if (editingAdId === ad.id) resetAdForm();
+            showApp(d);
+            showToast('Ad deleted');
+          })
           .catch(function(err){ showToast(err.message); });
       }));
       row.appendChild(actions);
@@ -1255,19 +1325,13 @@ a{color:var(--accent);text-decoration:none}
       ctaUrl: adTargetType.value === 'custom' ? adCtaUrl.value.trim() : '',
       active: document.getElementById('adActive').checked
     };
-    api('/api/admin/ads', { method: 'POST', body: payload })
+    var isEditingAd = Boolean(editingAdId);
+    var adUrl = isEditingAd ? '/api/admin/ads/' + encodeURIComponent(editingAdId) : '/api/admin/ads';
+    api(adUrl, { method: isEditingAd ? 'PATCH' : 'POST', body: payload })
       .then(function(d){
-        adImageFile.value = '';
-        setAdUploadState('', '');
-        if (adTargetType.value === 'custom') {
-          adTitle.value = '';
-          adSubtitle.value = '';
-          adCtaUrl.value = '';
-          adImage.value = '';
-          updateAdPreview();
-        }
+        resetAdForm();
         showApp(d);
-        showToast(payload.active ? 'Custom ad is now LIVE on homepage' : 'New ad saved (hidden)');
+        showToast(isEditingAd ? 'Ad updated live' : (payload.active ? 'Custom ad is now LIVE on homepage' : 'New ad saved (hidden)'));
       })
       .catch(function(err){ showToast(err.message); });
   });

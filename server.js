@@ -418,6 +418,25 @@ app.patch('/api/admin/ads/:id', requireAdmin, (req, res) => {
     return res.status(404).json({ error: 'Ad not found.' });
   }
   const previousImage = ad.image;
+  if (typeof req.body?.targetType === 'string') {
+    const rawType = store.cleanStr(req.body.targetType, 20).toLowerCase();
+    if (['event', 'merch', 'custom'].includes(rawType)) {
+      ad.targetType = rawType;
+      if (rawType === 'custom') ad.targetId = '';
+    }
+  }
+  if (typeof req.body?.targetId === 'string' && ad.targetType !== 'custom') {
+    const reqId = store.cleanStr(req.body.targetId, 80);
+    if (!reqId) {
+      ad.targetId = '';
+    } else {
+      const exists = ad.targetType === 'event'
+        ? data.events.some((ev) => ev.id === reqId)
+        : data.merch.some((item) => item.id === reqId);
+      if (!exists) return res.status(400).json({ error: 'Selected event or product was not found.' });
+      ad.targetId = reqId;
+    }
+  }
   if (typeof req.body?.active === 'boolean') ad.active = req.body.active;
   if (typeof req.body?.order === 'number' && Number.isFinite(req.body.order)) {
     ad.order = Math.max(0, Math.min(999, Math.floor(req.body.order)));
