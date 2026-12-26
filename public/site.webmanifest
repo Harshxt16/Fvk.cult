@@ -1,0 +1,17 @@
+{
+  "name": "fvk.cult",
+  "short_name": "fvk.cult",
+  "description": "Underground house parties, indie filmmaking, creator collaborations, and streetwear drops across Delhi and Chandigarh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050403",
+  "theme_color": "#050403",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
