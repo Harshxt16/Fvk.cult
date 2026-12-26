@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const store = require('./lib/store');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -13,6 +14,7 @@ const BRAND_DEALS_PAGE = path.join(__dirname, 'public', 'assets', 'aistudio', 'B
 const EVENT_SANTA_PAGE = path.join(__dirname, 'public', 'events', 'santa-and-senorita-chandigarh.html');
 const CITY_CHD_PAGE = path.join(__dirname, 'public', 'events', 'chandigarh.html');
 const CITY_DEL_PAGE = path.join(__dirname, 'public', 'events', 'delhi.html');
+const NOENTRY_PAGE = path.join(__dirname, 'public', 'noentrypage.html');
 
 function escapeAttr(val) {
   return String(val)
@@ -80,10 +82,19 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(express.json({ limit: '100kb' }));
+app.use((err, req, res, next) => {
+  if (err && err.type === 'entity.parse.failed') {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(400).json({ error: 'Invalid JSON request body.' });
+  }
+  return next(err);
+});
+
 app.get('/robots.txt', (req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
+  res.send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /noentrypage\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
 });
 
 app.get('/sitemap.xml', (req, res) => {
@@ -196,6 +207,331 @@ app.get(['/about', '/about.html'], (req, res) => {
 
 app.get(['/brand-deals', '/brand-deals.html'], (req, res) => {
   sendSeoHtml(res, BRAND_DEALS_PAGE, { canonicalPath: '/brand-deals' });
+});
+
+function setNoStoreNoIndex(res) {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+}
+
+app.get(['/noentrypage', '/noentrypage.html'], (req, res) => {
+  setNoStoreNoIndex(res);
+  res.sendFile(NOENTRY_PAGE, (err) => {
+    if (err && !res.headersSent) res.status(404).end();
+  });
+});
+
+function getClientIp(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return fwd || req.socket.remoteAddress || 'unknown';
+}
+
+function requireAdmin(req, res, next) {
+  setNoStoreNoIndex(res);
+  const token = store.extractBearer(req);
+  if (!store.verifyToken(token)) {
+    return res.status(401).json({ error: 'Authentication required.' });
+  }
+  return next();
+}
+
+app.get('/api/catalog', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(store.getPublicCatalog());
+});
+
+app.get('/api/admin/status', (req, res) => {
+  setNoStoreNoIndex(res);
+  const auth = store.getAuthState();
+  const authenticated = store.verifyToken(store.extractBearer(req));
+  res.json({ configured: auth.configured, source: auth.source, authenticated });
+});
+
+app.post('/api/admin/setup', (req, res) => {
+  setNoStoreNoIndex(res);
+  const ip = getClientIp(req);
+  if (!store.checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Too many attempts. Please wait 15 minutes and try again.' });
+  }
+  const auth = store.getAuthState();
+  if (auth.configured) {
+    return res.status(409).json({ error: 'Admin password is already configured.' });
+  }
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (password.length < 8 || password.length > 128) {
+    store.recordFailedAttempt(ip);
+    return res.status(400).json({ error: 'Password must be between 8 and 128 characters.' });
+  }
+  const data = store.readStore();
+  data.adminAuth = store.hashPassword(password);
+  store.writeStore(data);
+  store.clearFailedAttempts(ip);
+  return res.status(201).json({ token: store.signToken() });
+});
+
+app.post('/api/admin/login', (req, res) => {
+  setNoStoreNoIndex(res);
+  const ip = getClientIp(req);
+  if (!store.checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Too many failed attempts. Please wait 15 minutes and try again.' });
+  }
+  const auth = store.getAuthState();
+  if (!auth.configured) {
+    return res.status(409).json({ error: 'Admin password has not been set up yet.' });
+  }
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (!store.verifyAdminPassword(password)) {
+    store.recordFailedAttempt(ip);
+    return res.status(401).json({ error: 'Incorrect password.' });
+  }
+  store.clearFailedAttempts(ip);
+  return res.json({ token: store.signToken() });
+});
+
+app.post('/api/admin/logout', (req, res) => {
+  setNoStoreNoIndex(res);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/change-password', requireAdmin, (req, res) => {
+  const ip = getClientIp(req);
+  if (!store.checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Too many attempts. Please wait 15 minutes and try again.' });
+  }
+  const auth = store.getAuthState();
+  if (auth.source === 'env') {
+    return res.status(400).json({ error: 'Password is managed by the ADMIN_PASSWORD environment variable.' });
+  }
+  const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+  const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+  if (!store.verifyAdminPassword(currentPassword)) {
+    store.recordFailedAttempt(ip);
+    return res.status(401).json({ error: 'Current password is incorrect.' });
+  }
+  if (newPassword.length < 8 || newPassword.length > 128) {
+    return res.status(400).json({ error: 'New password must be between 8 and 128 characters.' });
+  }
+  const data = store.readStore();
+  data.adminAuth = store.hashPassword(newPassword);
+  store.writeStore(data);
+  store.clearFailedAttempts(ip);
+  return res.json({ ok: true });
+});
+
+app.get('/api/admin/data', requireAdmin, (req, res) => {
+  res.json(store.getAdminSnapshot());
+});
+
+app.post('/api/admin/ads', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  if (data.ads.length >= store.MAX_ADS) {
+    return res.status(400).json({ error: `Maximum of ${store.MAX_ADS} ads reached. Delete an unused ad first.` });
+  }
+  const rawType = store.cleanStr(req.body?.targetType, 20).toLowerCase();
+  const targetType = ['event', 'merch', 'custom'].includes(rawType) ? rawType : 'custom';
+  const requestedTargetId = targetType === 'custom' ? '' : store.cleanStr(req.body?.targetId, 80);
+
+  let target = null;
+  if (targetType === 'event' && requestedTargetId) {
+    target = data.events.find((ev) => ev.id === requestedTargetId) || null;
+  } else if (targetType === 'merch' && requestedTargetId) {
+    target = data.merch.find((item) => item.id === requestedTargetId) || null;
+  }
+  if (targetType !== 'custom' && requestedTargetId && !target) {
+    return res.status(400).json({ error: 'Selected event or product was not found.' });
+  }
+
+  const defaultTitle = target ? (target.title || target.name || '') : '';
+  const defaultBadge = target
+    ? (targetType === 'event' ? (target.dateBadge || 'EVENT') : `${target.category || 'MERCH'} • DROP`)
+    : 'FEATURED';
+  const defaultSub = target
+    ? (targetType === 'event'
+      ? [target.venue, target.price].filter(Boolean).join(' • ')
+      : [target.meta, target.price].filter(Boolean).join(' • '))
+    : '';
+
+  const title = store.cleanStr(req.body?.title, 120) || store.cleanStr(defaultTitle, 120);
+  if (!title) {
+    return res.status(400).json({ error: 'Ad title is required.' });
+  }
+  const badge = store.cleanStr(req.body?.badge, 60) || store.cleanStr(defaultBadge, 60);
+  const subtitle = store.cleanStr(req.body?.subtitle, 140) || store.cleanStr(defaultSub, 140);
+  const fallbackImg = (target && target.image) || store.IMAGE_PRESETS[0].src;
+  const image = store.safeUrl(req.body?.image, fallbackImg) || fallbackImg;
+  const imageWebp = store.findWebpForImage(image) || (target && target.image === image ? (target.imageWebp || '') : '');
+  const ctaUrl = targetType === 'custom' ? store.safeUrl(req.body?.ctaUrl, '') : '';
+  if (targetType === 'custom' && req.body?.ctaUrl && !ctaUrl) {
+    return res.status(400).json({ error: 'Please enter a valid http(s) or relative URL.' });
+  }
+  const maxOrder = data.ads.reduce((m, ad) => Math.max(m, typeof ad.order === 'number' ? ad.order : 0), -1);
+
+  data.ads.push({
+    id: store.slugId('ad', title),
+    targetType,
+    targetId: target ? target.id : '',
+    active: Boolean(req.body?.active),
+    badge,
+    title,
+    subtitle,
+    image,
+    imageWebp,
+    ctaUrl,
+    order: maxOrder + 1
+  });
+  store.writeStore(data);
+  return res.status(201).json(store.getAdminSnapshot());
+});
+
+app.patch('/api/admin/ads/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const ad = data.ads.find((entry) => entry.id === req.params.id);
+  if (!ad) {
+    return res.status(404).json({ error: 'Ad not found.' });
+  }
+  if (typeof req.body?.active === 'boolean') ad.active = req.body.active;
+  if (typeof req.body?.order === 'number' && Number.isFinite(req.body.order)) {
+    ad.order = Math.max(0, Math.min(999, Math.floor(req.body.order)));
+  }
+  if (typeof req.body?.badge === 'string') ad.badge = store.cleanStr(req.body.badge, 60) || ad.badge;
+  if (typeof req.body?.title === 'string') {
+    const nextTitle = store.cleanStr(req.body.title, 120);
+    if (!nextTitle) return res.status(400).json({ error: 'Ad title cannot be empty.' });
+    ad.title = nextTitle;
+  }
+  if (typeof req.body?.subtitle === 'string') ad.subtitle = store.cleanStr(req.body.subtitle, 140);
+  if (typeof req.body?.image === 'string') {
+    const nextImg = store.safeUrl(req.body.image, '');
+    if (!nextImg) return res.status(400).json({ error: 'Invalid image URL.' });
+    ad.image = nextImg;
+    ad.imageWebp = store.findWebpForImage(nextImg);
+  }
+  if (typeof req.body?.ctaUrl === 'string') {
+    if (!req.body.ctaUrl.trim()) {
+      ad.ctaUrl = '';
+    } else {
+      const nextCta = store.safeUrl(req.body.ctaUrl, '');
+      if (!nextCta) return res.status(400).json({ error: 'Invalid link URL.' });
+      ad.ctaUrl = nextCta;
+    }
+  }
+  store.writeStore(data);
+  return res.json(store.getAdminSnapshot());
+});
+
+app.delete('/api/admin/ads/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const prevLen = data.ads.length;
+  data.ads = data.ads.filter((entry) => entry.id !== req.params.id);
+  if (data.ads.length === prevLen) {
+    return res.status(404).json({ error: 'Ad not found.' });
+  }
+  store.writeStore(data);
+  return res.json(store.getAdminSnapshot());
+});
+
+app.post('/api/admin/merch', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  if (data.merch.length >= store.MAX_MERCH) {
+    return res.status(400).json({ error: `Maximum of ${store.MAX_MERCH} merch items reached.` });
+  }
+  const name = store.cleanStr(req.body?.name, 80);
+  if (!name) {
+    return res.status(400).json({ error: 'Product name is required.' });
+  }
+  const category = store.cleanStr(req.body?.category, 40) || 'Drop';
+  const price = store.cleanStr(req.body?.price, 40);
+  const meta = store.cleanStr(req.body?.meta, 100);
+  const fallbackImg = store.IMAGE_PRESETS[1].src;
+  const image = store.safeUrl(req.body?.image, fallbackImg) || fallbackImg;
+  const imageWebp = store.findWebpForImage(image);
+
+  data.merch.push({
+    id: store.slugId('merch', name),
+    name,
+    category,
+    meta,
+    price,
+    image,
+    imageWebp
+  });
+  store.writeStore(data);
+  return res.status(201).json(store.getAdminSnapshot());
+});
+
+app.delete('/api/admin/merch/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const id = req.params.id;
+  const prevLen = data.merch.length;
+  data.merch = data.merch.filter((item) => item.id !== id);
+  if (data.merch.length === prevLen) {
+    return res.status(404).json({ error: 'Merch item not found.' });
+  }
+  data.ads.forEach((ad) => {
+    if (ad.targetType === 'merch' && ad.targetId === id) {
+      ad.targetId = '';
+      ad.active = false;
+    }
+  });
+  store.writeStore(data);
+  return res.json(store.getAdminSnapshot());
+});
+
+app.post('/api/admin/events', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  if (data.events.length >= store.MAX_EVENTS) {
+    return res.status(400).json({ error: `Maximum of ${store.MAX_EVENTS} events reached.` });
+  }
+  const title = store.cleanStr(req.body?.title, 120);
+  if (!title) {
+    return res.status(400).json({ error: 'Event title is required.' });
+  }
+  const dateBadge = store.cleanStr(req.body?.dateBadge, 60) || 'UPCOMING';
+  const venue = store.cleanStr(req.body?.venue, 100) || 'TBA';
+  const price = store.cleanStr(req.body?.price, 40);
+  const description = store.cleanStr(req.body?.description, 600);
+  const rawBookUrl = typeof req.body?.bookingUrl === 'string' ? req.body.bookingUrl.trim() : '';
+  const bookingUrl = rawBookUrl ? store.safeUrl(rawBookUrl, '') : '';
+  if (rawBookUrl && !bookingUrl) {
+    return res.status(400).json({ error: 'Please enter a valid http(s) booking URL.' });
+  }
+  const fallbackImg = store.IMAGE_PRESETS[0].src;
+  const image = store.safeUrl(req.body?.image, fallbackImg) || fallbackImg;
+  const imageWebp = store.findWebpForImage(image);
+
+  data.events.push({
+    id: store.slugId('event', title),
+    title,
+    dateBadge,
+    venue,
+    price,
+    bookingUrl,
+    description,
+    image,
+    imageWebp,
+    featured: false,
+    createdAt: new Date().toISOString()
+  });
+  store.writeStore(data);
+  return res.status(201).json(store.getAdminSnapshot());
+});
+
+app.delete('/api/admin/events/:id', requireAdmin, (req, res) => {
+  const data = store.readStore();
+  const id = req.params.id;
+  const prevLen = data.events.length;
+  data.events = data.events.filter((ev) => ev.id !== id);
+  if (data.events.length === prevLen) {
+    return res.status(404).json({ error: 'Event not found.' });
+  }
+  data.ads.forEach((ad) => {
+    if (ad.targetType === 'event' && ad.targetId === id) {
+      ad.targetId = '';
+      ad.active = false;
+    }
+  });
+  store.writeStore(data);
+  return res.json(store.getAdminSnapshot());
 });
 
 const staticOpts = {

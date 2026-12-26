@@ -444,8 +444,8 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 .footer-tagline{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
 /* Main page floating quick dock: Event + Merch cards (hover lift + vanish on scroll > 70px) */
-#heroQuickDock{position:fixed;right:clamp(16px,2.8vw,32px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;align-items:stretch;gap:12px;max-width:calc(100vw - 24px);pointer-events:none}
-.quick-promo-card{position:relative;width:clamp(268px,26vw,334px);background:#0D0E10;border:1px solid #26282C;border-radius:16px;padding:11px 36px 11px 11px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 14px 32px rgba(0,0,0,.62);cursor:pointer;opacity:0;pointer-events:none;transform:translate3d(0,20px,0);transition:opacity .26s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),border-color .18s ease,box-shadow .18s ease;display:flex;align-items:center;gap:11px;-webkit-tap-highlight-color:transparent}
+#heroQuickDock{position:fixed;right:clamp(16px,2.8vw,32px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:stretch;gap:12px;max-width:calc(100vw - 24px);pointer-events:none}
+.quick-promo-card{position:relative;width:clamp(268px,26vw,334px);background:#0D0E10;border:1px solid #26282C;border-radius:16px;padding:11px 36px 11px 11px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 14px 32px rgba(0,0,0,.62);cursor:pointer;opacity:0;pointer-events:none;transform:translate3d(0,20px,0);transition:opacity .26s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),border-color .18s ease,box-shadow .18s ease;display:flex;align-items:center;gap:11px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .quick-promo-card.is-active{opacity:1;pointer-events:auto;transform:translate3d(0,0,0)}
 .quick-promo-card.is-active:hover{transform:translate3d(0,-4px,0);border-color:#FF5200;box-shadow:0 22px 44px rgba(0,0,0,.76),0 0 0 1px rgba(255,82,0,.22)}
 .quick-promo-card.is-dismissed{display:none}
@@ -458,14 +458,28 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 .promo-close{position:absolute;top:5px;right:5px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:#9CA3AF;font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .16s ease,color .16s ease}
 .promo-close:hover{background:rgba(255,255,255,.08);color:#fff}
 .promo-close:focus-visible{outline:2px solid #FF5200;outline-offset:2px}
+.ev-extra-list{display:flex;flex-direction:column;gap:14px}
+.ev-extra-card{background:#16181C;border:1px solid #23262C;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:140px minmax(0,1fr);gap:0}
+.ev-extra-img{width:100%;height:100%;min-height:160px;object-fit:cover;display:block;background:#0f1115}
+.ev-extra-body{padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.ev-extra-badge{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF5200}
+.ev-extra-title{font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.22;text-transform:uppercase;color:#fff}
+.ev-extra-meta{font-size:13px;color:#9CA3AF}
+.ev-extra-desc{font-size:13.5px;color:#D1D5DB;line-height:1.5}
+.ev-extra-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.ev-extra-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:11px;border:0;background:#FF5200;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .16s ease}
+.ev-extra-btn:hover{background:#FF6D26}
 @media (max-width:720px){
-  #heroQuickDock{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;gap:8px;justify-content:center}
-  .quick-promo-card{flex:1 1 0;width:auto;min-width:0;max-width:340px;padding:9px 26px 9px 9px;gap:8px;border-radius:14px}
+  #heroQuickDock{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #heroQuickDock::-webkit-scrollbar{display:none}
+  .quick-promo-card{flex:1 0 min(46vw,210px);width:auto;min-width:152px;max-width:320px;padding:9px 26px 9px 9px;gap:8px;border-radius:14px}
   .promo-thumb{width:40px;height:52px;border-radius:8px}
   .promo-badge{font-size:9px;letter-spacing:.04em;margin-bottom:2px}
   .promo-title{font-size:10.5px;line-height:1.18}
   .promo-sub{font-size:10px;margin-top:2px}
   .promo-close{width:24px;height:24px;top:3px;right:3px;font-size:12px}
+  .ev-extra-card{grid-template-columns:1fr}
+  .ev-extra-img{aspect-ratio:16/9;min-height:0}
   body.promo-visible #hint{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 
@@ -1128,6 +1142,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
         </ul>
       </details>
     </div>
+    <div id="evExtraEvents" class="ev-section" hidden></div>
   </div>
 
   <div class="ev-bottom-wrap">
@@ -1153,7 +1168,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
         <p class="mv-sub">Limited-run heavyweight garments, headwear, and afterhours objects. Tap enquire on any piece to pre-order or request sizing directly with the Delhi team.</p>
       </div>
     </div>
-    <div class="mv-grid">
+    <div id="merchGrid" class="mv-grid">
       <article class="mv-card">
         <div class="mv-img-wrap">
           <span class="mv-tag">Apparel</span>
@@ -1627,14 +1642,16 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       evOfferCode=document.getElementById('evOfferCode'),
       evOfferCount=document.getElementById('evOfferCount'),
       evTabBtns=document.querySelectorAll('#eventsView .ev-tab-btn[data-target]'),
+      heroQuickDock=document.getElementById('heroQuickDock'),
       heroEventPromo=document.getElementById('heroEventPromo'),
       promoCloseBtn=document.getElementById('promoCloseBtn'),
       heroMerchPromo=document.getElementById('heroMerchPromo'),
       merchPromoCloseBtn=document.getElementById('merchPromoCloseBtn'),
       merchView=document.getElementById('merchView'),
       merchBackBtn=document.getElementById('merchBackBtn'),
-      promoDismissed=false,
-      merchPromoDismissed=false;
+      merchGrid=document.getElementById('merchGrid'),
+      evExtraEvents=document.getElementById('evExtraEvents'),
+      dismissedAdIds={};
 
   var EV_OFFERS=[
     ['20% off upto \u20B91500','use SCENES20 | Above \u20B96000'],
@@ -1683,17 +1700,19 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   function updatePromoVisibility(top){
     var overlayOpen=(eventsView&&eventsView.classList.contains('open'))||(merchView&&merchView.classList.contains('open'))||page.classList.contains('open');
     var baseShow=orange.classList.contains('dark') && top<=70 && !overlayOpen;
-    var showEv=baseShow && !promoDismissed;
-    var showMerch=baseShow && !merchPromoDismissed;
-    if(heroEventPromo){
-      heroEventPromo.classList.toggle('is-active',showEv);
-      heroEventPromo.classList.toggle('is-dismissed',promoDismissed);
+    var anyShown=false;
+    if(heroQuickDock){
+      var cards=heroQuickDock.querySelectorAll('.quick-promo-card');
+      cards.forEach(function(card){
+        var adId=card.getAttribute('data-ad-id')||card.id;
+        var dismissed=Boolean(adId && dismissedAdIds[adId]);
+        var show=baseShow && !dismissed;
+        card.classList.toggle('is-active',show);
+        card.classList.toggle('is-dismissed',dismissed);
+        if(show) anyShown=true;
+      });
     }
-    if(heroMerchPromo){
-      heroMerchPromo.classList.toggle('is-active',showMerch);
-      heroMerchPromo.classList.toggle('is-dismissed',merchPromoDismissed);
-    }
-    document.body.classList.toggle('promo-visible',showEv||showMerch);
+    document.body.classList.toggle('promo-visible',anyShown);
   }
 
   function skipToHero(){
@@ -1771,7 +1790,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 
   if(promoCloseBtn) promoCloseBtn.addEventListener('click',function(e){
     e.stopPropagation();
-    promoDismissed=true;
+    dismissedAdIds['heroEventPromo']=true;
     updatePromoVisibility(orange.scrollTop||0);
   });
   if(heroEventPromo){
@@ -1783,7 +1802,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   }
   if(merchPromoCloseBtn) merchPromoCloseBtn.addEventListener('click',function(e){
     e.stopPropagation();
-    merchPromoDismissed=true;
+    dismissedAdIds['heroMerchPromo']=true;
     updatePromoVisibility(orange.scrollTop||0);
   });
   if(heroMerchPromo){
@@ -1801,6 +1820,266 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       openEnquire('Custom Drop','Interested in: '+item+' (size / availability / price)');
     });
   });
+
+  function safeCatalogUrl(val,fallback){
+    if(typeof val!=='string') return fallback||'';
+    var s=val.trim();
+    if(!s) return fallback||'';
+    if(s.charAt(0)==='/'&&s.charAt(1)!=='/'&&s.indexOf('\\')===-1) return s;
+    try{
+      var u=new URL(s,window.location.origin);
+      if(u.protocol==='https:'||u.protocol==='http:') return u.href;
+    }catch(e){}
+    return fallback||'';
+  }
+
+  function makePictureEl(src,webp,alt,cls,w,h){
+    var pic=document.createElement('picture');
+    var cleanWebp=safeCatalogUrl(webp,'');
+    var cleanSrc=safeCatalogUrl(src,'/src/assets/images/merch_heavyweight_hoodie_1796994222104.jpg');
+    if(cleanWebp){
+      var source=document.createElement('source');
+      source.type='image/webp';
+      source.srcset=cleanWebp;
+      pic.appendChild(source);
+    }
+    var img=document.createElement('img');
+    if(cls) img.className=cls;
+    img.src=cleanSrc;
+    img.alt=alt||'';
+    if(w) img.width=w;
+    if(h) img.height=h;
+    img.loading='lazy';
+    img.decoding='async';
+    pic.appendChild(img);
+    return pic;
+  }
+
+  function renderLiveAds(ads){
+    if(!heroQuickDock||!Array.isArray(ads)) return;
+    heroQuickDock.textContent='';
+    ads.forEach(function(ad){
+      if(!ad||!ad.title) return;
+      var adId=String(ad.id||ad.title);
+      var targetType=ad.targetType==='event'?'event':(ad.targetType==='merch'?'merch':'custom');
+      var customUrl=targetType==='custom'?safeCatalogUrl(ad.ctaUrl,''):'';
+      var card;
+      if(targetType==='custom'&&customUrl){
+        card=document.createElement('a');
+        card.href=customUrl;
+        if(customUrl.indexOf('http://')===0||customUrl.indexOf('https://')===0){
+          card.target='_blank';
+          card.rel='noopener noreferrer';
+        }
+      }else{
+        card=document.createElement('div');
+        card.setAttribute('role','region');
+        card.tabIndex=0;
+      }
+      card.className='quick-promo-card';
+      card.setAttribute('data-ad-id',adId);
+      card.setAttribute('aria-label',String(ad.title));
+
+      var closeBtn=document.createElement('button');
+      closeBtn.type='button';
+      closeBtn.className='promo-close';
+      closeBtn.setAttribute('aria-label','Close promo');
+      closeBtn.textContent='\u2715';
+      closeBtn.addEventListener('click',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        dismissedAdIds[adId]=true;
+        updatePromoVisibility(orange.scrollTop||0);
+      });
+
+      var pic=makePictureEl(ad.image,ad.imageWebp,String(ad.title),'promo-thumb',52,66);
+      var body=document.createElement('div');
+      body.className='promo-body';
+      if(ad.badge){
+        var badgeEl=document.createElement('div');
+        badgeEl.className='promo-badge';
+        badgeEl.textContent=String(ad.badge);
+        body.appendChild(badgeEl);
+      }
+      var titleEl=document.createElement('div');
+      titleEl.className='promo-title';
+      titleEl.textContent=String(ad.title);
+      body.appendChild(titleEl);
+      if(ad.subtitle){
+        var subEl=document.createElement('div');
+        subEl.className='promo-sub';
+        subEl.textContent=String(ad.subtitle);
+        body.appendChild(subEl);
+      }
+
+      card.appendChild(closeBtn);
+      card.appendChild(pic);
+      card.appendChild(body);
+
+      if(!(targetType==='custom'&&customUrl)){
+        var activate=function(){
+          if(targetType==='event') openEvents();
+          else if(targetType==='merch') openMerch();
+          else{ skipToHero(); openEnquire(); }
+        };
+        card.addEventListener('click',activate);
+        card.addEventListener('keydown',function(e){
+          if(e.target===closeBtn) return;
+          if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(); }
+        });
+      }
+      heroQuickDock.appendChild(card);
+    });
+    updatePromoVisibility(orange.scrollTop||0);
+  }
+
+  function renderLiveMerch(items){
+    if(!merchGrid||!Array.isArray(items)) return;
+    merchGrid.textContent='';
+    items.forEach(function(item){
+      if(!item||!item.name) return;
+      var card=document.createElement('article');
+      card.className='mv-card';
+
+      var imgWrap=document.createElement('div');
+      imgWrap.className='mv-img-wrap';
+      var tag=document.createElement('span');
+      tag.className='mv-tag';
+      tag.textContent=String(item.category||'Drop');
+      imgWrap.appendChild(tag);
+      imgWrap.appendChild(makePictureEl(item.image,item.imageWebp,'fvk.cult '+String(item.name),'',0,0));
+
+      var body=document.createElement('div');
+      body.className='mv-body';
+      var info=document.createElement('div');
+      var nameEl=document.createElement('div');
+      nameEl.className='mv-name';
+      nameEl.textContent=String(item.name);
+      info.appendChild(nameEl);
+      var metaParts=[];
+      if(item.meta) metaParts.push(String(item.meta));
+      if(item.price) metaParts.push(String(item.price));
+      if(metaParts.length){
+        var metaEl=document.createElement('div');
+        metaEl.className='mv-meta';
+        metaEl.textContent=metaParts.join(' \u2022 ');
+        info.appendChild(metaEl);
+      }
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='mv-enq-btn';
+      btn.textContent='Enquire / Pre-Order';
+      btn.addEventListener('click',function(){
+        closeMerch();
+        skipToHero();
+        openEnquire('Custom Drop','Interested in: '+String(item.name)+' (size / availability / price)');
+      });
+      body.appendChild(info);
+      body.appendChild(btn);
+
+      card.appendChild(imgWrap);
+      card.appendChild(body);
+      merchGrid.appendChild(card);
+    });
+  }
+
+  function renderExtraEvents(events){
+    if(!evExtraEvents||!Array.isArray(events)) return;
+    var extras=events.filter(function(ev){ return ev&&ev.id!=='santa-senorita'&&ev.title; });
+    evExtraEvents.textContent='';
+    if(!extras.length){
+      evExtraEvents.hidden=true;
+      return;
+    }
+    var heading=document.createElement('h2');
+    heading.className='ev-sec-label';
+    heading.textContent='More events';
+    evExtraEvents.appendChild(heading);
+
+    var list=document.createElement('div');
+    list.className='ev-extra-list';
+    extras.forEach(function(ev){
+      var card=document.createElement('article');
+      card.className='ev-extra-card';
+      var img=document.createElement('img');
+      img.className='ev-extra-img';
+      img.src=safeCatalogUrl(ev.image,'/src/assets/images/santa_senorita_banner.jpg');
+      img.alt=String(ev.title);
+      img.loading='lazy';
+      img.decoding='async';
+
+      var body=document.createElement('div');
+      body.className='ev-extra-body';
+      var topWrap=document.createElement('div');
+      if(ev.dateBadge){
+        var b=document.createElement('div');
+        b.className='ev-extra-badge';
+        b.textContent=String(ev.dateBadge);
+        topWrap.appendChild(b);
+      }
+      var t=document.createElement('div');
+      t.className='ev-extra-title';
+      t.textContent=String(ev.title);
+      topWrap.appendChild(t);
+      var metaParts=[];
+      if(ev.venue) metaParts.push(String(ev.venue));
+      if(ev.price) metaParts.push(String(ev.price));
+      if(metaParts.length){
+        var m=document.createElement('div');
+        m.className='ev-extra-meta';
+        m.textContent=metaParts.join(' \u2022 ');
+        topWrap.appendChild(m);
+      }
+      if(ev.description){
+        var d=document.createElement('p');
+        d.className='ev-extra-desc';
+        d.textContent=String(ev.description);
+        topWrap.appendChild(d);
+      }
+      var actions=document.createElement('div');
+      actions.className='ev-extra-actions';
+      var bookUrl=safeCatalogUrl(ev.bookingUrl,'');
+      if(bookUrl){
+        var a=document.createElement('a');
+        a.className='ev-extra-btn';
+        a.href=bookUrl;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.textContent='Book Tickets';
+        actions.appendChild(a);
+      }else{
+        var enq=document.createElement('button');
+        enq.type='button';
+        enq.className='ev-extra-btn';
+        enq.textContent='Enquire';
+        enq.addEventListener('click',function(){
+          closeEvents();
+          skipToHero();
+          openEnquire('Private Party','Interested in event: '+String(ev.title));
+        });
+        actions.appendChild(enq);
+      }
+      body.appendChild(topWrap);
+      body.appendChild(actions);
+      card.appendChild(img);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+    evExtraEvents.appendChild(list);
+    evExtraEvents.hidden=false;
+  }
+
+  function loadLiveCatalog(){
+    fetch('/api/catalog',{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(data){
+        if(!data) return;
+        renderLiveAds(data.ads);
+        renderLiveMerch(data.merch);
+        renderExtraEvents(data.events);
+      })
+      .catch(function(){});
+  }
 
   function armScroll(){
     if(armed) return; armed=true;
@@ -2060,6 +2339,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   }else{
     setTimeout(openNamaste,2000);
   }
+  loadLiveCatalog();
   syncClientSeoUrls();
 })();
 </script>

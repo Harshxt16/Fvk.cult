@@ -16,6 +16,8 @@
     { "source": "/brand-deals.html", "destination": "/assets/aistudio/Brand_Deals___Lipstick_Scroll_6c4fe598.html" },
     { "source": "/events/santa-and-senorita-chandigarh", "destination": "/events/santa-and-senorita-chandigarh.html" },
     { "source": "/events/chandigarh", "destination": "/events/chandigarh.html" },
-    { "source": "/events/delhi", "destination": "/events/delhi.html" }
+    { "source": "/events/delhi", "destination": "/events/delhi.html" },
+    { "source": "/noentrypage", "destination": "/noentrypage.html" },
+    { "source": "/noentrypage.html", "destination": "/noentrypage.html" }
   ]
 }

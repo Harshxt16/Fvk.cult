@@ -7,6 +7,7 @@ const pub = path.join(root, 'public');
 
 execFileSync(process.execPath, ['--check', path.join(root, 'server.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--check', path.join(root, 'hero3d.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--check', path.join(root, 'lib', 'store.js')], { stdio: 'inherit' });
 
 function copyIfExists(src, dest) {
   if (!fs.existsSync(src)) return;
