@@ -82,11 +82,16 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/api/admin/upload', express.json({ limit: '9mb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use((err, req, res, next) => {
   if (err && err.type === 'entity.parse.failed') {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(400).json({ error: 'Invalid JSON request body.' });
+  }
+  if (err && err.type === 'entity.too.large') {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(413).json({ error: 'File is too large. Please upload an image under 5 MB.' });
   }
   return next(err);
 });
@@ -383,12 +388,32 @@ app.post('/api/admin/ads', requireAdmin, (req, res) => {
   return res.status(201).json(store.getAdminSnapshot());
 });
 
+app.get('/uploads/:filename', (req, res) => {
+  const file = store.readUploadedPoster(req.params.filename);
+  if (!file) {
+    return res.status(404).end();
+  }
+  res.setHeader('Content-Type', file.mime);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.send(file.buffer);
+});
+
+app.post('/api/admin/upload', requireAdmin, (req, res) => {
+  const result = store.saveUploadedPoster(req.body?.dataUrl);
+  if (result.error) {
+    return res.status(400).json({ error: result.error });
+  }
+  return res.status(201).json(result);
+});
+
 app.patch('/api/admin/ads/:id', requireAdmin, (req, res) => {
   const data = store.readStore();
   const ad = data.ads.find((entry) => entry.id === req.params.id);
   if (!ad) {
     return res.status(404).json({ error: 'Ad not found.' });
   }
+  const previousImage = ad.image;
   if (typeof req.body?.active === 'boolean') ad.active = req.body.active;
   if (typeof req.body?.order === 'number' && Number.isFinite(req.body.order)) {
     ad.order = Math.max(0, Math.min(999, Math.floor(req.body.order)));
@@ -416,17 +441,24 @@ app.patch('/api/admin/ads/:id', requireAdmin, (req, res) => {
     }
   }
   store.writeStore(data);
+  if (previousImage && previousImage !== ad.image) {
+    store.deleteUploadedPosterIfUnused(previousImage, data);
+  }
   return res.json(store.getAdminSnapshot());
 });
 
 app.delete('/api/admin/ads/:id', requireAdmin, (req, res) => {
   const data = store.readStore();
-  const prevLen = data.ads.length;
-  data.ads = data.ads.filter((entry) => entry.id !== req.params.id);
-  if (data.ads.length === prevLen) {
+  const target = data.ads.find((entry) => entry.id === req.params.id);
+  if (!target) {
     return res.status(404).json({ error: 'Ad not found.' });
   }
+  const removedImage = target.image;
+  data.ads = data.ads.filter((entry) => entry.id !== req.params.id);
   store.writeStore(data);
+  if (removedImage) {
+    store.deleteUploadedPosterIfUnused(removedImage, data);
+  }
   return res.json(store.getAdminSnapshot());
 });
 

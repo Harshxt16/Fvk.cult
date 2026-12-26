@@ -126,6 +126,18 @@ a{color:var(--accent);text-decoration:none}
 .modal.open{display:flex}
 .modal-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
 
+.upload-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border:1.5px dashed var(--border-hi);border-radius:12px;background:#0F1115;text-align:center;cursor:pointer;transition:border-color .16s ease,background-color .16s ease}
+.upload-box:hover,.upload-box.is-drag{border-color:var(--accent);background:#151210}
+.upload-box.has-file{border-color:rgba(16,185,129,.55);background:#0E1513}
+.upload-box input[type="file"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.upload-title{font-size:13px;font-weight:700;color:#fff}
+.upload-hint{font-size:11.5px;color:var(--muted)}
+.upload-status{font-size:11.5px;font-weight:600;color:var(--muted);min-height:15px}
+.upload-status.ok{color:#6EE7B7}
+.upload-status.err{color:#FCA5A5}
+.upload-row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px}
+.sr-file{display:none}
+
 @media (max-width:860px){
   .grid-2{grid-template-columns:1fr}
 }
@@ -229,7 +241,7 @@ a{color:var(--accent);text-decoration:none}
               <select id="adTargetType" class="select">
                 <option value="event">Event</option>
                 <option value="merch">Product / Drop</option>
-                <option value="custom">Custom Link</option>
+                <option value="custom">Custom Ad (Upload Poster)</option>
               </select>
             </div>
             <div id="adTargetWrap" class="field">
@@ -249,16 +261,29 @@ a{color:var(--accent);text-decoration:none}
               <input id="adSubtitle" class="input" type="text" maxlength="100" placeholder="e.g. Limited Sizes • Enquire Now">
             </div>
             <div id="adCtaWrap" class="field" hidden>
-              <label for="adCtaUrl">Destination URL</label>
-              <input id="adCtaUrl" class="input" type="url" maxlength="500" placeholder="https://...">
+              <label for="adCtaUrl">Destination URL (optional)</label>
+              <input id="adCtaUrl" class="input" type="url" maxlength="500" placeholder="https://... (leave blank to open Enquiry)">
             </div>
             <div class="field">
-              <label for="adImagePreset">Image Preset</label>
+              <label for="adImageFile">Upload Poster from Device</label>
+              <div id="adUploadBox" class="upload-box">
+                <input id="adImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload poster image from device">
+                <div class="upload-title">Click or drag poster image here</div>
+                <div class="upload-hint">PNG, JPG, WebP, or GIF &bull; Max 5 MB</div>
+                <div id="adUploadStatus" class="upload-status"></div>
+              </div>
+              <div class="upload-row">
+                <span class="upload-hint">Uploaded poster goes live when ad is switched on.</span>
+                <button id="adClearUploadBtn" class="btn btn-ghost btn-sm" type="button" hidden>Remove</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="adImagePreset">Or Choose Existing Preset</label>
               <select id="adImagePreset" class="select"></select>
             </div>
             <div class="field">
               <label for="adImage">Image URL</label>
-              <input id="adImage" class="input" type="text" maxlength="500" placeholder="/src/assets/images/...">
+              <input id="adImage" class="input" type="text" maxlength="500" placeholder="/uploads/... or /src/assets/images/...">
             </div>
             <div class="preview-box">
               <div class="preview-lbl">Live Front-Page Card Preview</div>
@@ -276,7 +301,7 @@ a{color:var(--accent);text-decoration:none}
               <span class="switch-track"></span>
               <span>Show on first page right away</span>
             </label>
-            <button class="btn btn-primary btn-block" type="submit">Create Ad</button>
+            <button id="adSubmitBtn" class="btn btn-primary btn-block" type="submit">Create Ad</button>
           </form>
         </div>
       </div>
@@ -652,6 +677,97 @@ a{color:var(--accent);text-decoration:none}
   var adSubtitle = document.getElementById('adSubtitle');
   var adImage = document.getElementById('adImage');
   var adCtaUrl = document.getElementById('adCtaUrl');
+  var adImageFile = document.getElementById('adImageFile');
+  var adUploadBox = document.getElementById('adUploadBox');
+  var adUploadStatus = document.getElementById('adUploadStatus');
+  var adClearUploadBtn = document.getElementById('adClearUploadBtn');
+  var adSubmitBtn = document.getElementById('adSubmitBtn');
+  var adUploadBusy = false;
+
+  var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+  var ALLOWED_UPLOAD_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+
+  function readFileAsDataUrl(file){
+    return new Promise(function(resolve, reject){
+      if (!file) return reject(new Error('Please choose an image file.'));
+      if (ALLOWED_UPLOAD_TYPES.indexOf(file.type) === -1) {
+        return reject(new Error('Only PNG, JPG, WebP, or GIF images are allowed.'));
+      }
+      if (file.size === 0 || file.size > MAX_UPLOAD_BYTES) {
+        return reject(new Error('Image must be under 5 MB.'));
+      }
+      var reader = new FileReader();
+      reader.onload = function(){ resolve(String(reader.result || '')); };
+      reader.onerror = function(){ reject(new Error('Could not read the selected image.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function uploadPosterFile(file){
+    return readFileAsDataUrl(file).then(function(dataUrl){
+      return api('/api/admin/upload', { method: 'POST', body: { dataUrl: dataUrl } });
+    });
+  }
+
+  function setAdUploadState(mode, text){
+    adUploadStatus.className = 'upload-status' + (mode ? ' ' + mode : '');
+    adUploadStatus.textContent = text || '';
+    adUploadBox.classList.toggle('has-file', mode === 'ok');
+    adClearUploadBtn.hidden = mode !== 'ok';
+  }
+
+  function handleAdPosterSelect(file){
+    if (!file) return;
+    adUploadBusy = true;
+    adSubmitBtn.disabled = true;
+    setAdUploadState('', 'Uploading poster…');
+    uploadPosterFile(file)
+      .then(function(res){
+        adImage.value = res.url;
+        var presetSel = document.getElementById('adImagePreset');
+        if (presetSel) presetSel.value = '';
+        updateAdPreview();
+        setAdUploadState('ok', 'Poster uploaded: ' + file.name);
+        showToast('Poster uploaded and ready');
+      })
+      .catch(function(err){
+        adImageFile.value = '';
+        setAdUploadState('err', err.message || 'Upload failed.');
+        showToast(err.message || 'Upload failed');
+      })
+      .finally(function(){
+        adUploadBusy = false;
+        adSubmitBtn.disabled = false;
+      });
+  }
+
+  adImageFile.addEventListener('change', function(){
+    if (adImageFile.files && adImageFile.files[0]) {
+      handleAdPosterSelect(adImageFile.files[0]);
+    }
+  });
+  ['dragenter', 'dragover'].forEach(function(evt){
+    adUploadBox.addEventListener(evt, function(e){
+      e.preventDefault();
+      adUploadBox.classList.add('is-drag');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function(evt){
+    adUploadBox.addEventListener(evt, function(e){
+      e.preventDefault();
+      adUploadBox.classList.remove('is-drag');
+    });
+  });
+  adUploadBox.addEventListener('drop', function(e){
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0]) handleAdPosterSelect(files[0]);
+  });
+  adClearUploadBtn.addEventListener('click', function(){
+    adImageFile.value = '';
+    adImage.value = '';
+    setAdUploadState('', '');
+    updateAdPreview();
+  });
 
   function populateAdTargets(){
     var t = adTargetType.value;
@@ -664,7 +780,12 @@ a{color:var(--accent);text-decoration:none}
       opt.value = item.id;
       adTargetId.appendChild(opt);
     });
-    if (items.length) autofillAdFromTarget();
+    if (items.length) {
+      autofillAdFromTarget();
+    } else if (t === 'custom') {
+      if (!adBadge.value.trim()) adBadge.value = 'CUSTOM • LIVE';
+      updateAdPreview();
+    }
   }
 
   function autofillAdFromTarget(){
@@ -685,6 +806,8 @@ a{color:var(--accent);text-decoration:none}
       adSubtitle.value = [m.price || m.meta, 'Enquire Now'].filter(Boolean).join(' • ');
       adImage.value = m.image || '';
     }
+    setAdUploadState('', '');
+    adImageFile.value = '';
     updateAdPreview();
   }
 
@@ -783,6 +906,40 @@ a{color:var(--accent);text-decoration:none}
         dnBtn.addEventListener('click', function(){ swapAdOrder(idx, idx + 1); });
         actions.appendChild(dnBtn);
       }
+
+      var posterInput = document.createElement('input');
+      posterInput.type = 'file';
+      posterInput.className = 'sr-file';
+      posterInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
+      var posterBtn = el('button', 'btn btn-ghost btn-sm', 'Update Poster');
+      posterBtn.type = 'button';
+      posterBtn.title = 'Upload a new poster image from your device';
+      posterBtn.addEventListener('click', function(){ posterInput.click(); });
+      posterInput.addEventListener('change', function(){
+        var file = posterInput.files && posterInput.files[0];
+        if (!file) return;
+        posterBtn.disabled = true;
+        posterBtn.textContent = 'Uploading…';
+        uploadPosterFile(file)
+          .then(function(res){
+            return api('/api/admin/ads/' + encodeURIComponent(ad.id), {
+              method: 'PATCH',
+              body: { image: res.url }
+            });
+          })
+          .then(function(d){
+            showApp(d);
+            showToast(ad.active ? 'Poster updated LIVE on homepage' : 'Ad poster updated');
+          })
+          .catch(function(err){
+            posterBtn.disabled = false;
+            posterBtn.textContent = 'Update Poster';
+            posterInput.value = '';
+            showToast(err.message || 'Could not update poster');
+          });
+      });
+      actions.appendChild(posterBtn);
+      actions.appendChild(posterInput);
 
       actions.appendChild(makeDeleteButton('ad:' + ad.id, 'Delete', function(){
         api('/api/admin/ads/' + encodeURIComponent(ad.id), { method: 'DELETE' })
@@ -899,6 +1056,10 @@ a{color:var(--accent);text-decoration:none}
 
   document.getElementById('adForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if (adUploadBusy) {
+      showToast('Please wait for the poster upload to finish.');
+      return;
+    }
     var payload = {
       targetType: adTargetType.value,
       targetId: adTargetType.value === 'custom' ? '' : adTargetId.value,
@@ -911,8 +1072,17 @@ a{color:var(--accent);text-decoration:none}
     };
     api('/api/admin/ads', { method: 'POST', body: payload })
       .then(function(d){
+        adImageFile.value = '';
+        setAdUploadState('', '');
+        if (adTargetType.value === 'custom') {
+          adTitle.value = '';
+          adSubtitle.value = '';
+          adCtaUrl.value = '';
+          adImage.value = '';
+          updateAdPreview();
+        }
         showApp(d);
-        showToast('New front-page ad created');
+        showToast(payload.active ? 'Custom ad is now LIVE on homepage' : 'New ad saved (hidden)');
       })
       .catch(function(err){ showToast(err.message); });
   });
