@@ -15,6 +15,7 @@ const EVENT_SANTA_PAGE = path.join(__dirname, 'public', 'events', 'santa-and-sen
 const CITY_CHD_PAGE = path.join(__dirname, 'public', 'events', 'chandigarh.html');
 const CITY_DEL_PAGE = path.join(__dirname, 'public', 'events', 'delhi.html');
 const NOENTRY_PAGE = path.join(__dirname, 'public', 'noentrypage.html');
+const TYPE_GARDEN_PAGE = path.join(__dirname, 'public', 'type-garden.html');
 
 function escapeAttr(val) {
   return String(val)
@@ -161,6 +162,16 @@ app.get('/sitemap.xml', (req, res) => {
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${SITE_ORIGIN}/type-garden</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>${SITE_ORIGIN}/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg</image:loc>
+      <image:title>Type Garden — Interactive Floral Typography by fvk.cult</image:title>
+    </image:image>
+  </url>
 </urlset>
 `;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -212,6 +223,28 @@ app.get(['/about', '/about.html'], (req, res) => {
 
 app.get(['/brand-deals', '/brand-deals.html'], (req, res) => {
   sendSeoHtml(res, BRAND_DEALS_PAGE, { canonicalPath: '/brand-deals' });
+});
+
+app.get('/type-garden', (req, res) => {
+  sendSeoHtml(res, TYPE_GARDEN_PAGE, { canonicalPath: '/type-garden' });
+});
+
+app.get([
+  '/type-garden.html',
+  '/typegarden',
+  '/typegarden.html',
+  '/text-garden',
+  '/text-garden.html',
+  '/textgarden',
+  '/textgarden.html',
+  '/typ-garden',
+  '/txet-garden',
+  '/type-gardn',
+  '/type-grden',
+  '/flower-text',
+  '/floral-text'
+], (req, res) => {
+  return res.redirect(301, '/type-garden');
 });
 
 app.get(['/creators-club', '/creator-club', '/creators-club.html', '/creator-club.html'], (req, res) => {

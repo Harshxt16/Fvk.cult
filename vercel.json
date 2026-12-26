@@ -7,7 +7,14 @@
       "has": [{ "type": "host", "value": "www.fvkcult.store" }],
       "destination": "https://fvkcult.store/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/type-garden.html", "destination": "/type-garden", "permanent": true },
+    { "source": "/typegarden", "destination": "/type-garden", "permanent": true },
+    { "source": "/typegarden.html", "destination": "/type-garden", "permanent": true },
+    { "source": "/text-garden", "destination": "/type-garden", "permanent": true },
+    { "source": "/text-garden.html", "destination": "/type-garden", "permanent": true },
+    { "source": "/textgarden", "destination": "/type-garden", "permanent": true },
+    { "source": "/textgarden.html", "destination": "/type-garden", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about", "destination": "/assets/aistudio/FVK_Cult___About_Us_035b9b3d.html" },
@@ -17,6 +24,7 @@
     { "source": "/events/santa-and-senorita-chandigarh", "destination": "/events/santa-and-senorita-chandigarh.html" },
     { "source": "/events/chandigarh", "destination": "/events/chandigarh.html" },
     { "source": "/events/delhi", "destination": "/events/delhi.html" },
+    { "source": "/type-garden", "destination": "/type-garden.html" },
     { "source": "/noentrypage", "destination": "/noentrypage.html" },
     { "source": "/noentrypage.html", "destination": "/noentrypage.html" }
   ]

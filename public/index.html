@@ -597,6 +597,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       <a href="/events" style="color:#ff8a2a">Events</a>
       <a href="/about" style="color:#ff8a2a">About Us</a>
       <a href="/brand-deals" style="color:#ff8a2a">Brand Deals</a>
+      <a href="/type-garden" style="color:#ff8a2a">Type Garden</a>
       <a href="https://www.instagram.com/fvk.cult/" style="color:#ff8a2a">Instagram (@fvk.cult)</a>
     </p>
   </div>
@@ -606,7 +607,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   <button id="menuCancelBtn" type="button" aria-label="Cancel and close menu">&#10005; CANCEL</button>
   <ul><li><a href="#">login</a></li><li><a href="#">signup</a></li></ul>
   <ul><li><a href="/brand-deals" id="brandDealsLink">brand deals</a></li><li><a href="/about" id="aboutLink">about us</a></li><li><a href="https://www.instagram.com/j/CF07ky6ehUr1fn7A/" target="_blank" rel="noopener noreferrer">creators club</a></li></ul>
-  <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="/merch" id="merchLink">merch</a></li><li><a href="/events" id="eventsLink">events</a></li><li><a href="#">linkedin</a></li></ul>
+  <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="/merch" id="merchLink">merch</a></li><li><a href="/events" id="eventsLink">events</a></li><li><a href="/type-garden" id="typeGardenLink">type garden</a></li></ul>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"><b>Nothing here yet.</b><span>We haven&rsquo;t paid the developer, so there&rsquo;s nothing here. An update is coming soon.</span></div>
@@ -895,7 +896,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
             <a href="/events" id="footerEventsLink" class="footer-link">events</a>
           </div>
           <div class="footer-group">
-            <button type="button" class="footer-link footer-soon">linkedin</button>
+            <a href="/type-garden" class="footer-link">type garden</a>
           </div>
           <div class="footer-group">
             <button type="button" class="footer-link footer-soon">filmmakers</button>
@@ -2298,6 +2299,10 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       e.preventDefault();
       setMenu(false);
       openMerch();
+      return;
+    }
+    if(a.id==='typeGardenLink'){
+      setMenu(false);
       return;
     }
     var href=a.getAttribute('href')||'';
