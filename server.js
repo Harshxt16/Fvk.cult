@@ -10,18 +10,10 @@ const INDEX_PAGE = path.join(__dirname, 'index.html');
 const ABOUT_PAGE = path.join(__dirname, 'public', 'assets', 'aistudio', 'FVK_Cult___About_Us_035b9b3d.html');
 const BRAND_DEALS_PAGE = path.join(__dirname, 'public', 'assets', 'aistudio', 'Brand_Deals___Lipstick_Scroll_6c4fe598.html');
 
-function getSafeOrigin(req) {
-  const configured = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  if (/^https?:\/\/[a-zA-Z0-9.-]+(:\d+)?$/.test(configured)) {
-    return configured;
-  }
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
-  const proto = forwardedProto === 'https' || forwardedProto === 'http' ? forwardedProto : (req.protocol || 'https');
-  const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || '').split(',')[0].trim();
-  if (/^[a-zA-Z0-9.-]+(:\d+)?$/.test(rawHost)) {
-    return `${proto}://${rawHost}`;
-  }
-  return '';
+const SITE_ORIGIN = 'https://fvkcult.store';
+
+function getSafeOrigin() {
+  return SITE_ORIGIN;
 }
 
 function escapeAttr(val) {
