@@ -214,6 +214,10 @@ app.get(['/brand-deals', '/brand-deals.html'], (req, res) => {
   sendSeoHtml(res, BRAND_DEALS_PAGE, { canonicalPath: '/brand-deals' });
 });
 
+app.get(['/creators-club', '/creator-club', '/creators-club.html', '/creator-club.html'], (req, res) => {
+  return res.redirect(302, 'https://www.instagram.com/j/CF07ky6ehUr1fn7A/');
+});
+
 function setNoStoreNoIndex(res) {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');

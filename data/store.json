@@ -1,0 +1,151 @@
+{
+  "adminAuth": null,
+  "events": [
+    {
+      "id": "santa-senorita",
+      "title": "SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ",
+      "dateBadge": "24TH DEC • 6:00 PM",
+      "venue": "THE APT, Dhakoli",
+      "price": "From ₹1200",
+      "bookingUrl": "https://r.swiggy.com/v1/swiggy/scenes/comms/100139960",
+      "description": "Limited 82-guest BYOB Christmas Eve terrace house party at THE APT, Dhakoli with DJ music, festive surprises, snacks, and red & white dress code.",
+      "image": "/src/assets/images/santa_senorita_banner.jpg",
+      "imageWebp": "/src/assets/images/santa_senorita_banner.webp",
+      "featured": true,
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    }
+  ],
+  "merch": [
+    {
+      "id": "heavyweight-hoodie",
+      "name": "Heavyweight Hoodie",
+      "category": "Apparel",
+      "meta": "Boxy fleece • Limited run",
+      "price": "",
+      "image": "/src/assets/images/merch_heavyweight_hoodie_1796994222104.jpg",
+      "imageWebp": "/src/assets/images/merch_heavyweight_hoodie_1796994222104.webp"
+    },
+    {
+      "id": "oversized-tee",
+      "name": "Oversized Tee",
+      "category": "Apparel",
+      "meta": "Drop-shoulder cotton",
+      "price": "",
+      "image": "/src/assets/images/merch_oversized_tee_1796994222422.jpg",
+      "imageWebp": "/src/assets/images/merch_oversized_tee_1796994222422.webp"
+    },
+    {
+      "id": "solo-hoodie",
+      "name": "Solo Hoodie",
+      "category": "Apparel",
+      "meta": "Washed studio cut",
+      "price": "",
+      "image": "/src/assets/images/merch_solo_hoodie_1796994434274.jpg",
+      "imageWebp": "/src/assets/images/merch_solo_hoodie_1796994434274.webp"
+    },
+    {
+      "id": "cult-graphic-tee",
+      "name": "Cult Graphic Tee",
+      "category": "Apparel",
+      "meta": "Heavy jersey • Puff print",
+      "price": "",
+      "image": "/src/assets/images/merch_cult_tee_1796994433527.jpg",
+      "imageWebp": "/src/assets/images/merch_cult_tee_1796994433527.webp"
+    },
+    {
+      "id": "work-jacket",
+      "name": "Work Jacket",
+      "category": "Outerwear",
+      "meta": "Structured twill shell",
+      "price": "",
+      "image": "/src/assets/images/merch_work_jacket_1796994435608.jpg",
+      "imageWebp": "/src/assets/images/merch_work_jacket_1796994435608.webp"
+    },
+    {
+      "id": "chrome-cap",
+      "name": "Chrome Cap",
+      "category": "Headwear",
+      "meta": "Embroidered logo crown",
+      "price": "",
+      "image": "/src/assets/images/merch_chrome_cap_1796994221868.jpg",
+      "imageWebp": "/src/assets/images/merch_chrome_cap_1796994221868.webp"
+    },
+    {
+      "id": "track-cap",
+      "name": "Track Cap",
+      "category": "Headwear",
+      "meta": "Unstructured 6-panel",
+      "price": "",
+      "image": "/src/assets/images/merch_track_cap_1796994433207.jpg",
+      "imageWebp": "/src/assets/images/merch_track_cap_1796994433207.webp"
+    },
+    {
+      "id": "canvas-tote",
+      "name": "Canvas Tote",
+      "category": "Carry",
+      "meta": "Heavy duty daily carry",
+      "price": "",
+      "image": "/src/assets/images/merch_canvas_tote_1796994434379.jpg",
+      "imageWebp": "/src/assets/images/merch_canvas_tote_1796994434379.webp"
+    },
+    {
+      "id": "crimson-tumbler",
+      "name": "Crimson Tumbler",
+      "category": "Object",
+      "meta": "Insulated matte edition",
+      "price": "",
+      "image": "/src/assets/images/merch_crimson_tumbler_1796994223814.jpg",
+      "imageWebp": "/src/assets/images/merch_crimson_tumbler_1796994223814.webp"
+    },
+    {
+      "id": "red-cup-set",
+      "name": "Red Cup Set",
+      "category": "Afterhours",
+      "meta": "House party signature pack",
+      "price": "",
+      "image": "/src/assets/images/merch_red_cup_1796994432800.jpg",
+      "imageWebp": "/src/assets/images/merch_red_cup_1796994432800.webp"
+    }
+  ],
+  "ads": [
+    {
+      "id": "ad-santa-senorita",
+      "targetType": "event",
+      "targetId": "santa-senorita",
+      "active": true,
+      "badge": "24TH DEC • 6:00 PM",
+      "title": "SANTA AND SENORITA - CHRISTMAS HOUSE PARTY BY BINGOZ",
+      "subtitle": "THE APT, Dhakoli • From ₹1200",
+      "image": "/src/assets/images/santa_senorita_banner.jpg",
+      "imageWebp": "/src/assets/images/santa_senorita_banner.webp",
+      "ctaUrl": "",
+      "order": 0
+    },
+    {
+      "id": "ad-drop-01",
+      "targetType": "merch",
+      "targetId": "heavyweight-hoodie",
+      "active": true,
+      "badge": "DROP 01 • LIMITED",
+      "title": "FVK.CULT HEAVYWEIGHT MERCH & GEAR",
+      "subtitle": "Hoodies, Tees, Caps • Enquire Now",
+      "image": "/src/assets/images/merch_heavyweight_hoodie_1796994222104.jpg",
+      "imageWebp": "/src/assets/images/merch_heavyweight_hoodie_1796994222104.webp",
+      "ctaUrl": "",
+      "order": 1
+    },
+    {
+      "id": "ad-creators-club",
+      "targetType": "custom",
+      "targetId": "",
+      "active": true,
+      "badge": "COMMUNITY • OPEN NOW",
+      "title": "JOIN THE FVK.CULT CREATORS CLUB",
+      "subtitle": "Filmmakers, Models & Creators • Join IG",
+      "image": "/src/assets/images/creators_club_clean_1798302525057.jpg",
+      "imageWebp": "",
+      "ctaUrl": "https://www.instagram.com/j/CF07ky6ehUr1fn7A/",
+      "order": 2
+    }
+  ]
+}
