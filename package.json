@@ -11,6 +11,7 @@
     "lint": "node --check server.js && node --check hero3d.js"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "express": "^4.21.2",
     "three": "^0.187.0"
   }
