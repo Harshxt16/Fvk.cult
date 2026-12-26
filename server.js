@@ -168,6 +168,16 @@ app.get(['/events', '/events.html'], (req, res) => {
   });
 });
 
+app.get(['/merch', '/merch.html'], (req, res) => {
+  sendSeoHtml(res, INDEX_PAGE, {
+    title: 'Drop 01 Merch & Streetwear | fvk.cult',
+    description: 'Shop limited heavyweight hoodies, oversized tees, caps, totes, and afterhours gear from fvk.cult (FVK Cult) Drop 01. Enquire directly for sizing and pre-orders.',
+    canonicalPath: '/merch',
+    imagePath: '/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg',
+    imageAlt: 'fvk.cult official logo'
+  });
+});
+
 app.get(['/events/santa-and-senorita-chandigarh', '/events/santa-and-senorita-chandigarh.html'], (req, res) => {
   sendSeoHtml(res, EVENT_SANTA_PAGE, { canonicalPath: '/events/santa-and-senorita-chandigarh' });
 });
