@@ -16,6 +16,9 @@ const CITY_CHD_PAGE = path.join(__dirname, 'public', 'events', 'chandigarh.html'
 const CITY_DEL_PAGE = path.join(__dirname, 'public', 'events', 'delhi.html');
 const NOENTRY_PAGE = path.join(__dirname, 'public', 'noentrypage.html');
 const TYPE_GARDEN_PAGE = path.join(__dirname, 'public', 'type-garden.html');
+const LOGIN_PAGE = path.join(__dirname, 'public', 'login.html');
+const PRIVACY_PAGE = path.join(__dirname, 'public', 'privacy.html');
+const TERMS_PAGE = path.join(__dirname, 'public', 'terms.html');
 
 function escapeAttr(val) {
   return String(val)
@@ -172,6 +175,30 @@ app.get('/sitemap.xml', (req, res) => {
       <image:title>Type Garden — Interactive Floral Typography by fvk.cult</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>${SITE_ORIGIN}/login</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/signup</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/privacy</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/terms</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>
 `;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -245,6 +272,46 @@ app.get([
   '/floral-text'
 ], (req, res) => {
   return res.redirect(301, '/type-garden');
+});
+
+app.get('/login', (req, res) => {
+  sendSeoHtml(res, LOGIN_PAGE, {
+    title: 'Log In — fvk.cult',
+    description: 'Log in to your fvk.cult account for curated house-party guestlists, limited merch drops, and creator collaborations.',
+    canonicalPath: '/login'
+  });
+});
+
+app.get('/signup', (req, res) => {
+  sendSeoHtml(res, LOGIN_PAGE, {
+    title: 'Sign Up — fvk.cult',
+    description: 'Create your fvk.cult account for house-party guestlists, early merch drop access, and creator club collabs.',
+    canonicalPath: '/signup'
+  });
+});
+
+app.get(['/login.html', '/signin', '/sign-in', '/auth'], (req, res) => {
+  return res.redirect(301, '/login');
+});
+
+app.get(['/signup.html', '/sign-up', '/register'], (req, res) => {
+  return res.redirect(301, '/signup');
+});
+
+app.get('/privacy', (req, res) => {
+  sendSeoHtml(res, PRIVACY_PAGE, { canonicalPath: '/privacy' });
+});
+
+app.get(['/privacy.html', '/privacy-policy', '/privacy-policy.html'], (req, res) => {
+  return res.redirect(301, '/privacy');
+});
+
+app.get('/terms', (req, res) => {
+  sendSeoHtml(res, TERMS_PAGE, { canonicalPath: '/terms' });
+});
+
+app.get(['/terms.html', '/terms-and-conditions', '/terms-and-conditions.html', '/terms-of-service', '/tos'], (req, res) => {
+  return res.redirect(301, '/terms');
 });
 
 app.get(['/creators-club', '/creator-club', '/creators-club.html', '/creator-club.html'], (req, res) => {
@@ -722,6 +789,33 @@ const staticOpts = {
   }
 };
 
+app.get('/firebase-applet-config.json', (req, res) => {
+  const cfgPath = path.join(__dirname, 'firebase-applet-config.json');
+  fs.readFile(cfgPath, 'utf8', (err, raw) => {
+    if (err) return res.status(404).json({ error: 'Firebase config not found.' });
+    try {
+      const parsed = JSON.parse(raw);
+      const publicCfg = {
+        projectId: parsed.projectId,
+        appId: parsed.appId,
+        apiKey: parsed.apiKey,
+        authDomain: parsed.authDomain,
+        firestoreDatabaseId: parsed.firestoreDatabaseId,
+        storageBucket: parsed.storageBucket,
+        messagingSenderId: parsed.messagingSenderId,
+        measurementId: parsed.measurementId || '',
+        oAuthClientId: parsed.oAuthClientId || '',
+        recaptchaSiteKey: parsed.recaptchaSiteKey || ''
+      };
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      return res.json(publicCfg);
+    } catch {
+      return res.status(500).json({ error: 'Invalid Firebase configuration.' });
+    }
+  });
+});
+
 app.use((req, res, next) => {
   const p = req.path.toLowerCase();
   if (
@@ -730,7 +824,10 @@ app.use((req, res, next) => {
     p.startsWith('/.') || p.includes('/.') ||
     p === '/server.js' || p === '/build.js' ||
     p === '/package.json' || p === '/package-lock.json' ||
-    p === '/bun.lock' || p === '/vercel.json'
+    p === '/bun.lock' || p === '/vercel.json' ||
+    p === '/firestore.rules' || p === '/draft_firestore.rules' ||
+    p === '/firebase-blueprint.json' || p === '/security_spec.md' ||
+    p === '/eslint.config.mjs' || p === '/firestore.rules.test.ts'
   ) {
     return res.status(404).end();
   }

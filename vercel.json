@@ -14,7 +14,22 @@
     { "source": "/text-garden", "destination": "/type-garden", "permanent": true },
     { "source": "/text-garden.html", "destination": "/type-garden", "permanent": true },
     { "source": "/textgarden", "destination": "/type-garden", "permanent": true },
-    { "source": "/textgarden.html", "destination": "/type-garden", "permanent": true }
+    { "source": "/textgarden.html", "destination": "/type-garden", "permanent": true },
+    { "source": "/login.html", "destination": "/login", "permanent": true },
+    { "source": "/signin", "destination": "/login", "permanent": true },
+    { "source": "/sign-in", "destination": "/login", "permanent": true },
+    { "source": "/auth", "destination": "/login", "permanent": true },
+    { "source": "/signup.html", "destination": "/signup", "permanent": true },
+    { "source": "/sign-up", "destination": "/signup", "permanent": true },
+    { "source": "/register", "destination": "/signup", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/privacy-policy.html", "destination": "/privacy", "permanent": true },
+    { "source": "/terms.html", "destination": "/terms", "permanent": true },
+    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true },
+    { "source": "/terms-and-conditions.html", "destination": "/terms", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
+    { "source": "/tos", "destination": "/terms", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about", "destination": "/assets/aistudio/FVK_Cult___About_Us_035b9b3d.html" },
@@ -25,6 +40,10 @@
     { "source": "/events/chandigarh", "destination": "/events/chandigarh.html" },
     { "source": "/events/delhi", "destination": "/events/delhi.html" },
     { "source": "/type-garden", "destination": "/type-garden.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/login.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
     { "source": "/noentrypage", "destination": "/noentrypage.html" },
     { "source": "/noentrypage.html", "destination": "/noentrypage.html" }
   ]

@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private member profile collected after authentication on fvk.cult containing essential contact and city details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address from Firebase Authentication.",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Member full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "dob": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of birth in YYYY-MM-DD format (minimum age 16 enforced client-side).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone or WhatsApp contact number.",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[+]?[0-9\\s\\-()]{10,20}$"
+        },
+        "city": {
+          "type": "string",
+          "description": "Primary city for event invites and drops.",
+          "minLength": 1,
+          "maxLength": 40,
+          "enum": [
+            "Delhi NCR",
+            "Chandigarh / Tricity",
+            "Gurugram",
+            "Noida",
+            "Mumbai",
+            "Bengaluru",
+            "Jaipur",
+            "Pune",
+            "Hyderabad",
+            "Other"
+          ]
+        },
+        "instagram": {
+          "type": "string",
+          "description": "Optional Instagram handle normalized with a leading @ or empty string.",
+          "minLength": 0,
+          "maxLength": 31,
+          "pattern": "^$|^@[a-zA-Z0-9._]{1,30}$"
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Primary Firebase Authentication provider identifier.",
+          "minLength": 1,
+          "maxLength": 40,
+          "enum": [
+            "google.com",
+            "password"
+          ]
+        },
+        "acceptedTerms": {
+          "type": "boolean",
+          "description": "Confirmation that the member agreed to Terms & Conditions and Privacy Policy."
+        },
+        "acceptedTermsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when Terms & Conditions and Privacy Policy were accepted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "dob",
+        "phone",
+        "city",
+        "instagram",
+        "authProvider",
+        "acceptedTerms",
+        "acceptedTermsAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only private user profile document storing verified email, name, date of birth, phone/WhatsApp, city, optional Instagram handle, and consent timestamps."
+    }
+  }
+}

@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log In &amp; Sign Up — fvk.cult</title>
+<meta name="description" content="Log in or create your fvk.cult account for curated house-party guestlists, limited merch drops, and creator collaborations across Delhi and Chandigarh.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#050403">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://fvkcult.store/login">
+<link rel="icon" type="image/jpeg" href="/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg">
+<link rel="apple-touch-icon" href="https://fvkcult.store/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fvk.cult">
+<meta property="og:title" content="Log In &amp; Sign Up — fvk.cult">
+<meta property="og:description" content="Log in or create your fvk.cult account for house-party guestlists, limited merch drops, and creator collaborations.">
+<meta property="og:url" content="https://fvkcult.store/login">
+<meta property="og:image" content="https://fvkcult.store/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Log In &amp; Sign Up — fvk.cult">
+<meta name="twitter:description" content="Log in or create your fvk.cult account for house-party guestlists, limited merch drops, and creator collaborations.">
+<meta name="twitter:image" content="https://fvkcult.store/assets/aistudio/954251167_18087929522379774_6215745425469161570_n_b9f8bff6.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050403;
+  --surface:#0c0a09;
+  --surface-elev:#14110f;
+  --field:#0f0d0b;
+  --border:rgba(243,239,232,.11);
+  --border-hi:rgba(243,239,232,.22);
+  --ink:#f3efe8;
+  --muted:#a6a097;
+  --accent:#ff6a00;
+  --accent-hi:#ff8a2a;
+  --accent-d:#c24a00;
+  --accent-dd:#7f2c00;
+  --danger:#ff6b57;
+  --ok:#6ee7b7;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(5,4,3,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 clamp(20px,4vw,40px);
+  height:64px;
+  display:flex;align-items:center;
+}
+.topbar-in{
+  width:100%;max-width:1360px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+}
+.brand-link{
+  font-family:"Archivo Black",system-ui,sans-serif;
+  font-size:19px;letter-spacing:-.02em;color:var(--ink);
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-links{
+  display:flex;align-items:center;gap:28px;
+}
+.nav-links a{
+  font-size:13.5px;font-weight:500;color:var(--muted);
+  white-space:nowrap;flex-shrink:0;
+  padding:6px 0;
+  border-bottom:1px solid transparent;
+  transition:color .16s ease,border-color .16s ease;
+}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.top-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:0 18px;border-radius:10px;
+  border:1px solid var(--border-hi);
+  background:transparent;color:var(--ink);
+  font-size:13px;font-weight:600;
+  white-space:nowrap;flex-shrink:0;
+  transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+.top-cta:hover{border-color:var(--accent);color:var(--accent-hi);background:rgba(255,106,0,.06)}
+.top-cta:focus-visible,.nav-links a:focus-visible,.brand-link:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px;border-radius:4px}
+
+.shell{
+  min-height:calc(100dvh - 64px);
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  max-width:1440px;
+  margin:0 auto;
+}
+
+.showcase{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(32px,4.5vw,56px);
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 25%,rgba(255,106,0,.22),transparent 65%),
+    linear-gradient(160deg,#160d08 0%,#050403 100%);
+  border-right:1px solid var(--border);
+}
+.showcase picture,
+.showcase .showcase-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;
+  pointer-events:none;
+}
+.showcase-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(5,4,3,.52) 0%,rgba(5,4,3,.36) 38%,rgba(5,4,3,.88) 78%,rgba(5,4,3,.96) 100%),
+    linear-gradient(90deg,rgba(5,4,3,.42) 0%,rgba(5,4,3,.12) 60%,rgba(5,4,3,.68) 100%);
+}
+.showcase-top,
+.showcase-bottom{position:relative;z-index:2}
+.showcase-kicker{
+  font-size:12.5px;font-weight:500;letter-spacing:.02em;color:rgba(243,239,232,.86);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.showcase-kicker .sep{color:var(--accent)}
+.showcase-headline{
+  font-family:"Archivo Black",system-ui,sans-serif;
+  font-weight:400;
+  font-size:clamp(2.2rem,4.1vw,3.65rem);
+  line-height:1.03;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  text-wrap:balance;
+  max-width:12ch;
+  margin-bottom:16px;
+}
+.showcase-headline em{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;font-weight:600;
+  font-size:1.16em;letter-spacing:-.01em;
+  color:var(--accent);
+}
+.showcase-copy{
+  font-size:15px;line-height:1.62;
+  color:rgba(243,239,232,.82);
+  max-width:44ch;
+  margin-bottom:28px;
+}
+.showcase-meta{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  padding-top:20px;
+  border-top:1px solid rgba(243,239,232,.16);
+  max-width:520px;
+}
+.meta-item dt{
+  font-size:11.5px;color:rgba(243,239,232,.62);margin-bottom:4px;
+}
+.meta-item dd{
+  font-size:14px;font-weight:600;color:var(--ink);
+}
+
+.auth-pane{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,5vw,56px) clamp(20px,5vw,64px);
+  background:var(--bg);
+}
+.auth-box{
+  width:100%;max-width:440px;margin:0 auto;
+}
+.auth-head{margin-bottom:24px}
+.auth-title{
+  font-family:"Archivo Black",system-ui,sans-serif;
+  font-weight:400;
+  font-size:clamp(1.65rem,2.6vw,2.15rem);
+  line-height:1.08;letter-spacing:-.02em;
+  text-wrap:balance;
+  margin-bottom:8px;
+}
+.auth-title em{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;font-weight:600;color:var(--accent);
+  font-size:1.15em;
+}
+.auth-sub{
+  font-size:14.5px;color:var(--muted);line-height:1.55;
+}
+
+.mode-tabs{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4px;padding:4px;
+  background:var(--surface-elev);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:22px;
+}
+.mode-tab{
+  min-height:42px;border:0;border-radius:8px;
+  background:transparent;color:var(--muted);
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:background-color .16s ease,color .16s ease;
+}
+.mode-tab:hover{color:var(--ink)}
+.mode-tab[aria-selected="true"]{
+  background:var(--ink);color:#0b0907;
+}
+.mode-tab:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+
+.google-btn{
+  width:100%;min-height:48px;
+  padding:10px 18px;
+  border-radius:12px;
+  border:1px solid var(--border-hi);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;
+  transition:border-color .16s ease,background-color .16s ease,transform .12s ease;
+}
+.google-btn:hover{border-color:rgba(243,239,232,.4);background:var(--surface-elev)}
+.google-btn:active{transform:translateY(1px)}
+.google-btn:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:20px 0;
+  color:var(--muted);font-size:12.5px;
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;background:var(--border);
+}
+
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.field-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field label{
+  font-size:13px;font-weight:600;color:rgba(243,239,232,.92);
+}
+.field-optional{font-size:12px;font-weight:400;color:var(--muted)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input{
+  width:100%;min-height:48px;
+  padding:11px 14px;
+  background:var(--field);
+  border:1px solid var(--border-hi);
+  border-radius:11px;
+  font-size:14.5px;color:var(--ink);
+  outline:none;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+.input::placeholder{color:#78726a}
+.input:hover{border-color:rgba(243,239,232,.34)}
+.input:focus{border-color:var(--accent);background:#120f0d}
+.input[aria-invalid="true"]{border-color:var(--danger)}
+.input.has-toggle{padding-right:68px}
+.pw-toggle{
+  position:absolute;right:8px;
+  min-height:36px;padding:0 10px;
+  border:0;border-radius:7px;
+  background:transparent;color:var(--muted);
+  font-size:12.5px;font-weight:600;
+  cursor:pointer;
+  transition:color .16s ease;
+}
+.pw-toggle:hover{color:var(--ink)}
+.pw-toggle:focus-visible{outline:2px solid var(--accent-hi);outline-offset:1px}
+.field-err{font-size:12.5px;color:var(--danger);min-height:0}
+.field-err:empty{display:none}
+.field-hint{font-size:12px;color:var(--muted);line-height:1.4}
+
+.text-action{
+  background:transparent;border:0;padding:0;
+  color:var(--accent-hi);font-size:12.5px;font-weight:600;
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  transition:color .16s ease;
+}
+.text-action:hover{color:#ffb37a}
+.text-action:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px;border-radius:3px}
+
+.check-row{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:4px 0 18px;
+  font-size:13px;line-height:1.5;color:var(--muted);
+}
+.check-row input[type="checkbox"]{
+  width:18px;height:18px;margin-top:2px;flex-shrink:0;
+  accent-color:var(--accent);cursor:pointer;
+}
+.check-row label{cursor:pointer}
+.check-row a,.consent-note a,.legal-foot a{
+  color:var(--ink);
+  text-decoration:underline;text-decoration-color:rgba(243,239,232,.42);
+  text-underline-offset:3px;
+  transition:color .16s ease,text-decoration-color .16s ease;
+}
+.check-row a:hover,.consent-note a:hover,.legal-foot a:hover{
+  color:var(--accent-hi);text-decoration-color:var(--accent-hi);
+}
+
+.submit-btn{
+  width:100%;min-height:52px;
+  padding:12px 24px;border:0;border-radius:12px;
+  background:linear-gradient(180deg,#ff8524 0%,#ff6a00 100%);
+  color:#170900;
+  font-family:"Archivo Black",system-ui,sans-serif;
+  font-weight:400;font-size:15px;letter-spacing:.03em;text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,220,185,.65) inset,0 4px 0 var(--accent-d),0 10px 24px rgba(255,106,0,.22);
+  transition:transform .12s ease,box-shadow .12s ease,filter .16s ease;
+}
+.submit-btn:hover{filter:brightness(1.06)}
+.submit-btn:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(255,220,185,.5) inset,0 1px 0 var(--accent-d),0 4px 12px rgba(255,106,0,.2);
+}
+.submit-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.submit-btn:disabled,.google-btn:disabled,.btn-secondary:disabled,.text-action:disabled{opacity:.58;cursor:not-allowed;filter:none;transform:none}
+
+.notice{
+  margin-top:16px;padding:13px 15px;
+  border-radius:11px;
+  border:1px solid var(--border-hi);
+  background:var(--surface);
+  font-size:13px;line-height:1.5;color:var(--ink);
+  display:none;
+}
+.notice.is-show{display:block}
+.notice.is-ok{border-color:rgba(110,231,183,.38);color:var(--ok)}
+.notice.is-err{border-color:rgba(255,107,87,.42);color:var(--danger)}
+.notice.is-info{border-color:rgba(255,138,42,.42);color:#ffd2ad}
+
+.consent-note{
+  margin-top:18px;
+  font-size:12.5px;line-height:1.58;
+  color:var(--muted);
+  text-align:center;
+}
+
+.back-link-row{margin-top:14px;text-align:center}
+
+.legal-foot{
+  margin-top:30px;padding-top:18px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);
+}
+.legal-foot-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+.step-meta{
+  font-size:12.5px;font-weight:500;color:var(--muted);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.step-meta .sep{color:var(--accent)}
+.acct-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 14px;margin-bottom:20px;
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;
+  font-size:13px;
+}
+.acct-bar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.acct-bar-info{min-width:0}
+.acct-bar-lbl{font-size:11.5px;color:var(--muted);line-height:1.2;margin-bottom:2px}
+.acct-bar-email{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar-initial{
+  width:40px;height:40px;border-radius:999px;
+  background:var(--accent);color:#170900;
+  font-family:"Archivo Black",system-ui,sans-serif;
+  font-size:18px;font-weight:400;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.avatar-initial.is-lg{width:56px;height:56px;font-size:25px}
+.profile-hero{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:16px;margin-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.profile-hero-info{min-width:0}
+.profile-hero-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-hero-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.select{
+  width:100%;min-height:48px;
+  padding:11px 36px 11px 14px;
+  background:var(--field);
+  border:1px solid var(--border-hi);
+  border-radius:11px;
+  font-size:14.5px;color:var(--ink);
+  outline:none;
+  color-scheme:dark;
+  cursor:pointer;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a6a097' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+.input[type="date"]{color-scheme:dark}
+.select:hover{border-color:rgba(243,239,232,.34)}
+.select:focus{border-color:var(--accent);background-color:#120f0d}
+.select[aria-invalid="true"]{border-color:var(--danger)}
+.profile-summary{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:20px;margin-bottom:20px;
+}
+.summary-list{display:flex;flex-direction:column;gap:0}
+.summary-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:13.5px;
+}
+.summary-row:last-child{border-bottom:0;padding-bottom:0}
+.summary-row:first-child{padding-top:0}
+.summary-row dt{color:var(--muted);flex-shrink:0}
+.summary-row dd{color:var(--ink);font-weight:600;text-align:right;word-break:break-word}
+.summary-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-secondary{
+  min-height:48px;padding:10px 18px;border-radius:12px;
+  border:1px solid var(--border-hi);background:transparent;color:var(--ink);
+  font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  white-space:nowrap;
+  transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent-hi);background:rgba(255,106,0,.06)}
+.btn-secondary:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+.auth-box.is-wide{max-width:480px}
+
+.hidden{display:none!important}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr;min-height:auto}
+  .showcase{
+    min-height:240px;padding:28px 20px;
+    border-right:0;border-bottom:1px solid var(--border);
+  }
+  .showcase-headline{font-size:clamp(1.9rem,7vw,2.6rem);max-width:none;margin-bottom:10px}
+  .showcase-copy{font-size:14px;margin-bottom:0;max-width:52ch}
+  .showcase-meta{display:none}
+  .auth-pane{padding:32px 20px 44px}
+}
+@media (max-width:680px){
+  .nav-links{display:none}
+  .topbar-in{gap:16px}
+  .field-grid{grid-template-columns:1fr}
+  .summary-actions{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="/" class="brand-link">fvk.cult</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/events">Events</a>
+      <a href="/merch">Merch</a>
+      <a href="/about">About</a>
+      <a href="/type-garden">Type Garden</a>
+    </nav>
+    <a href="/" class="top-cta">Back home</a>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="showcase" aria-label="fvk.cult community">
+    <picture>
+      <source type="image/webp" srcset="/src/assets/images/hero_coke_table_tall_1796999295153.webp">
+      <img class="showcase-img" src="/src/assets/images/hero_coke_table_tall_1796999295153.jpg" alt="fvk.cult house party table scene" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    </picture>
+    <div class="showcase-scrim" aria-hidden="true"></div>
+
+    <div class="showcase-top">
+      <div class="showcase-kicker">
+        <span>@fvk.cult</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Delhi · Chandigarh · Gurugram · Mumbai</span>
+      </div>
+    </div>
+
+    <div class="showcase-bottom">
+      <h1 class="showcase-headline">Pull up to the <em>cult.</em></h1>
+      <p class="showcase-copy">One member account for underground house-party guestlists, early merch drop access, creator club collabs, and brand-deal briefs.</p>
+      <dl class="showcase-meta">
+        <div class="meta-item">
+          <dt>Access</dt>
+          <dd>Guestlists &amp; Drops</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Community</dt>
+          <dd>Creators &amp; Filmmakers</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Support</dt>
+          <dd>DM @fvk.cult</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="auth-pane" aria-label="Account access">
+    <div id="authBox" class="auth-box">
+      <div class="auth-head">
+        <div id="stepMeta" class="step-meta hidden">
+          <span>Step 2 of 2</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Profile details</span>
+        </div>
+        <h2 id="authHeading" class="auth-title">Welcome <em>back.</em></h2>
+        <p id="authSub" class="auth-sub">Log in to manage your passes, merch enquiries, and community profile.</p>
+      </div>
+
+      <div id="modeTabs" class="mode-tabs" role="tablist" aria-label="Sign in or create account">
+        <button id="tabLogin" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Log in</button>
+        <button id="tabSignup" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="signupForm">Sign up</button>
+      </div>
+
+      <div id="oauthBlock">
+        <button id="googleAuthBtn" class="google-btn" type="button" data-auth-provider="google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span id="googleBtnLabel">Continue with Google</span>
+        </button>
+        <div class="divider"><span>or continue with email</span></div>
+      </div>
+
+      <!-- LOG IN FORM -->
+      <form id="loginForm" novalidate data-auth-mode="login">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" class="input" type="email" name="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required>
+          <span id="loginEmailErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="loginPassword">Password</label>
+            <button id="forgotBtn" class="text-action" type="button">Forgot password?</button>
+          </div>
+          <div class="input-wrap">
+            <input id="loginPassword" class="input has-toggle" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button class="pw-toggle" type="button" data-toggle-target="loginPassword" aria-label="Show password">Show</button>
+          </div>
+          <span id="loginPasswordErr" class="field-err" role="alert"></span>
+        </div>
+
+        <button id="loginSubmitBtn" class="submit-btn" type="submit">Log in</button>
+
+        <p class="consent-note">
+          By logging in, you agree to the <a href="/terms">Terms &amp; Conditions</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" class="hidden" novalidate data-auth-mode="signup">
+        <div class="field">
+          <label for="signupName">Full name</label>
+          <input id="signupName" class="input" type="text" name="name" maxlength="100" placeholder="Your name" autocomplete="name" required>
+          <span id="signupNameErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="signupHandle">Instagram handle</label>
+            <span class="field-optional">Optional</span>
+          </div>
+          <input id="signupHandle" class="input" type="text" name="instagram" maxlength="31" placeholder="@yourhandle" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" class="input" type="email" name="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required>
+          <span id="signupEmailErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <div class="input-wrap">
+            <input id="signupPassword" class="input has-toggle" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+            <button class="pw-toggle" type="button" data-toggle-target="signupPassword" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-hint">Use at least 8 characters. Mix letters and numbers for stronger protection.</span>
+          <span id="signupPasswordErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="signupConfirm">Confirm password</label>
+          <div class="input-wrap">
+            <input id="signupConfirm" class="input has-toggle" type="password" name="confirmPassword" placeholder="Repeat your password" autocomplete="new-password" required>
+            <button class="pw-toggle" type="button" data-toggle-target="signupConfirm" aria-label="Show confirm password">Show</button>
+          </div>
+          <span id="signupConfirmErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="check-row">
+          <input id="signupAgree" type="checkbox" required>
+          <label for="signupAgree">I agree to the <a href="/terms">Terms &amp; Conditions</a> and have read the <a href="/privacy">Privacy Policy</a>.</label>
+        </div>
+        <span id="signupAgreeErr" class="field-err" role="alert" style="display:block;margin:-10px 0 14px"></span>
+
+        <button id="signupSubmitBtn" class="submit-btn" type="submit">Create account</button>
+
+        <p class="consent-note">
+          By signing up or logging in, you agree to the <a href="/terms">Terms &amp; Conditions</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <!-- RESET PASSWORD FORM -->
+      <form id="resetForm" class="hidden" novalidate data-auth-mode="reset">
+        <div class="field">
+          <label for="resetEmail">Account email</label>
+          <input id="resetEmail" class="input" type="email" name="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required>
+          <span id="resetEmailErr" class="field-err" role="alert"></span>
+        </div>
+
+        <button id="resetSubmitBtn" class="submit-btn" type="submit">Send reset link</button>
+
+        <div class="back-link-row">
+          <button id="backToLoginBtn" class="text-action" type="button">Back to log in</button>
+        </div>
+      </form>
+
+      <!-- COMPLETE PROFILE FORM (POST-LOGIN) -->
+      <form id="profileForm" class="hidden" novalidate data-auth-mode="profile">
+        <div class="acct-bar">
+          <div class="acct-bar-left">
+            <span id="acctAvatar" class="avatar-initial" aria-hidden="true">M</span>
+            <div class="acct-bar-info">
+              <div id="acctBarLabel" class="acct-bar-lbl">Signed in with Google</div>
+              <div id="profileGoogleEmail" class="acct-bar-email">you@gmail.com</div>
+            </div>
+          </div>
+          <button id="switchAcctBtn" class="text-action" type="button">Switch account</button>
+        </div>
+
+        <div id="verifyEmailBar" class="acct-bar hidden">
+          <div class="acct-bar-info">
+            <div class="acct-bar-lbl">Email verification required</div>
+            <div style="font-size:12.5px;color:var(--muted)">Verify your inbox, then refresh before saving.</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-shrink:0">
+            <button id="resendVerifyBtn" class="text-action" type="button">Resend</button>
+            <button id="checkVerifyBtn" class="text-action" type="button">I verified</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="profileName">Full name</label>
+          <input id="profileName" class="input" type="text" name="fullName" maxlength="100" placeholder="Your full name" autocomplete="name" required>
+          <span id="profileNameErr" class="field-err" role="alert"></span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="profileDob">Date of birth</label>
+            <input id="profileDob" class="input" type="date" name="dob" autocomplete="bday" required>
+            <span id="profileDobErr" class="field-err" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="profilePhone">Phone / WhatsApp</label>
+            <input id="profilePhone" class="input" type="tel" name="phone" maxlength="20" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required>
+            <span id="profilePhoneErr" class="field-err" role="alert"></span>
+          </div>
+        </div>
+        <p class="field-hint" style="margin:-8px 0 15px">Accounts require 16+. Valid ID is checked at venues for 18+ or BYOB events.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="profileCity">City</label>
+            <select id="profileCity" class="select" name="city" required>
+              <option value="">Select your city</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Chandigarh / Tricity">Chandigarh / Tricity</option>
+              <option value="Gurugram">Gurugram</option>
+              <option value="Noida">Noida</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Pune">Pune</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Other">Other</option>
+            </select>
+            <span id="profileCityErr" class="field-err" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="profileInstagram">Instagram</label>
+              <span class="field-optional">Optional</span>
+            </div>
+            <input id="profileInstagram" class="input" type="text" name="instagram" maxlength="31" placeholder="@yourhandle" autocomplete="off">
+            <span id="profileInstagramErr" class="field-err" role="alert"></span>
+          </div>
+        </div>
+
+        <div id="profileAgreeWrap">
+          <div class="check-row">
+            <input id="profileAgree" type="checkbox" required>
+            <label for="profileAgree">I confirm these details are accurate and agree to the <a href="/terms">Terms &amp; Conditions</a> and <a href="/privacy">Privacy Policy</a>.</label>
+          </div>
+          <span id="profileAgreeErr" class="field-err" role="alert" style="display:block;margin:-10px 0 14px"></span>
+        </div>
+
+        <button id="profileSubmitBtn" class="submit-btn" type="submit">Save profile</button>
+
+        <p class="consent-note">
+          By completing your profile, you agree to the <a href="/terms">Terms &amp; Conditions</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <!-- PROFILE SAVED SUMMARY -->
+      <div id="profileDone" class="hidden" data-auth-mode="profile-done">
+        <div class="profile-summary">
+          <div class="profile-hero">
+            <span id="profileDoneAvatar" class="avatar-initial is-lg" aria-hidden="true">M</span>
+            <div class="profile-hero-info">
+              <div id="profileDoneName" class="profile-hero-name">Member</div>
+              <div id="profileDoneSub" class="profile-hero-sub"></div>
+            </div>
+          </div>
+          <dl id="profileSummaryList" class="summary-list"></dl>
+        </div>
+        <div class="summary-actions">
+          <button id="editProfileBtn" class="btn-secondary" type="button">Edit details</button>
+          <a href="/" class="submit-btn" style="display:inline-flex;align-items:center;justify-content:center">Explore fvk.cult</a>
+        </div>
+        <div class="back-link-row">
+          <button id="signOutBtn" class="text-action" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div id="authNotice" class="notice" role="status" aria-live="polite"></div>
+
+      <footer class="legal-foot" aria-label="Legal links">
+        <span>&copy; 2026 fvk.cult</span>
+        <div class="legal-foot-links">
+          <a href="/privacy">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terms">Terms &amp; Conditions</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signOut
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocFromServer,
+  setDoc,
+  updateDoc,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+const OperationType = Object.freeze({
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write'
+});
+
+// Validation constraints synced verbatim with firebase-blueprint.json
+const ALLOWED_CITIES = [
+  'Delhi NCR',
+  'Chandigarh / Tricity',
+  'Gurugram',
+  'Noida',
+  'Mumbai',
+  'Bengaluru',
+  'Jaipur',
+  'Pune',
+  'Hyderabad',
+  'Other'
+];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DOB_RE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+const PHONE_RE = /^[+]?[0-9\s\-()]{10,20}$/;
+const IG_RE = /^$|^@[a-zA-Z0-9._]{1,30}$/;
+
+const authBox = document.getElementById('authBox');
+const stepMeta = document.getElementById('stepMeta');
+const heading = document.getElementById('authHeading');
+const sub = document.getElementById('authSub');
+const modeTabs = document.getElementById('modeTabs');
+const oauthBlock = document.getElementById('oauthBlock');
+const tabLogin = document.getElementById('tabLogin');
+const tabSignup = document.getElementById('tabSignup');
+const googleBtn = document.getElementById('googleAuthBtn');
+const googleBtnLabel = document.getElementById('googleBtnLabel');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const resetForm = document.getElementById('resetForm');
+const profileForm = document.getElementById('profileForm');
+const profileDone = document.getElementById('profileDone');
+const profileSummaryList = document.getElementById('profileSummaryList');
+const acctAvatar = document.getElementById('acctAvatar');
+const acctBarLabel = document.getElementById('acctBarLabel');
+const profileGoogleEmail = document.getElementById('profileGoogleEmail');
+const profileDoneAvatar = document.getElementById('profileDoneAvatar');
+const profileDoneName = document.getElementById('profileDoneName');
+const profileDoneSub = document.getElementById('profileDoneSub');
+const verifyEmailBar = document.getElementById('verifyEmailBar');
+const resendVerifyBtn = document.getElementById('resendVerifyBtn');
+const checkVerifyBtn = document.getElementById('checkVerifyBtn');
+const switchAcctBtn = document.getElementById('switchAcctBtn');
+const editProfileBtn = document.getElementById('editProfileBtn');
+const signOutBtn = document.getElementById('signOutBtn');
+const forgotBtn = document.getElementById('forgotBtn');
+const backToLoginBtn = document.getElementById('backToLoginBtn');
+const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+const resetSubmitBtn = document.getElementById('resetSubmitBtn');
+const profileSubmitBtn = document.getElementById('profileSubmitBtn');
+const profileAgreeWrap = document.getElementById('profileAgreeWrap');
+const profileAgree = document.getElementById('profileAgree');
+const notice = document.getElementById('authNotice');
+const NAV_CACHE_KEY = 'fvk_nav_profile';
+
+function getFirstInitial(name) {
+  const cleaned = String(name || '').trim().replace(/^@+/, '');
+  if (!cleaned) return 'M';
+  const match = cleaned.match(/[A-Za-z0-9]/);
+  return (match ? match[0] : cleaned[0]).toUpperCase();
+}
+
+function getDisplayLabel(user, profile) {
+  return String(
+    profile?.fullName ||
+    (profile?.instagram ? profile.instagram.replace(/^@+/, '') : '') ||
+    user?.displayName ||
+    (user?.email ? user.email.split('@')[0] : '') ||
+    'Member'
+  ).trim();
+}
+
+function syncNavProfileCache(user, profile) {
+  try {
+    if (!user) {
+      localStorage.removeItem(NAV_CACHE_KEY);
+      return;
+    }
+    const label = getDisplayLabel(user, profile);
+    localStorage.setItem(NAV_CACHE_KEY, JSON.stringify({
+      initial: getFirstInitial(label),
+      label: label.slice(0, 60)
+    }));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function readNavProfileCache() {
+  try {
+    const raw = localStorage.getItem(NAV_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+let auth = null;
+let db = null;
+let googleProvider = null;
+let currentUser = null;
+let currentProfile = null;
+let hasExistingProfile = false;
+let authBusy = false;
+let pendingSignupMeta = null;
+
+function clearNotice() {
+  notice.className = 'notice';
+  notice.textContent = '';
+}
+
+function showNotice(kind, text) {
+  notice.className = 'notice is-show is-' + kind;
+  notice.textContent = text;
+}
+
+function setErr(id, msg, inputEl) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = msg || '';
+  if (inputEl) {
+    if (msg) inputEl.setAttribute('aria-invalid', 'true');
+    else inputEl.removeAttribute('aria-invalid');
+  }
+}
+
+function clearAllErrors() {
+  [
+    'loginEmail', 'loginPassword',
+    'signupName', 'signupEmail', 'signupPassword', 'signupConfirm',
+    'resetEmail',
+    'profileName', 'profileDob', 'profilePhone', 'profileCity', 'profileInstagram'
+  ].forEach((id) => setErr(id + 'Err', '', document.getElementById(id)));
+  setErr('signupAgreeErr', '', null);
+  setErr('profileAgreeErr', '', null);
+}
+
+function setBusy(btn, busy, labelWhileBusy, restingLabel) {
+  if (!btn) return;
+  btn.disabled = busy;
+  if (labelWhileBusy && restingLabel) {
+    btn.textContent = busy ? labelWhileBusy : restingLabel;
+  }
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth?.currentUser?.uid,
+      email: auth?.currentUser?.email,
+      emailVerified: auth?.currentUser?.emailVerified,
+      isAnonymous: auth?.currentUser?.isAnonymous,
+      tenantId: auth?.currentUser?.tenantId,
+      providerInfo: (auth?.currentUser?.providerData || []).map((provider) => ({
+        providerId: provider.providerId,
+        email: provider.email
+      }))
+    },
+    operationType,
+    path
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+function friendlyAuthError(err) {
+  const code = err?.code || '';
+  switch (code) {
+    case 'auth/popup-closed-by-user':
+      return 'Google sign-in was cancelled. Try again whenever you are ready.';
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the Google sign-in window. Allow pop-ups for this site and retry.';
+    case 'auth/cancelled-popup-request':
+      return '';
+    case 'auth/operation-not-allowed':
+      return 'Email/password sign-in is not enabled yet in Firebase Console. Please use Google sign-in for now.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Incorrect email or password. Please check your details and try again.';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Try logging in instead.';
+    case 'auth/weak-password':
+      return 'Please choose a stronger password (at least 8 characters).';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Please wait a minute and try again.';
+    case 'auth/network-request-failed':
+      return 'Network error. Please check your connection and try again.';
+    default:
+      return 'Something went wrong while signing in. Please try again.';
+  }
+}
+
+function getAuthProviderId(user) {
+  const providers = (user?.providerData || []).map((p) => p.providerId);
+  if (providers.includes('google.com')) return 'google.com';
+  return 'password';
+}
+
+function calcAge(dobStr) {
+  if (!dobStr || !DOB_RE.test(dobStr)) return -1;
+  const parts = dobStr.split('-');
+  const y = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10) - 1;
+  const d = parseInt(parts[2], 10);
+  const dob = new Date(y, m, d);
+  if (dob.getFullYear() !== y || dob.getMonth() !== m || dob.getDate() !== d) return -1;
+  const today = new Date();
+  let age = today.getFullYear() - y;
+  const moDiff = today.getMonth() - m;
+  if (moDiff < 0 || (moDiff === 0 && today.getDate() < d)) age--;
+  return age;
+}
+
+function setMaxDob() {
+  const dobEl = document.getElementById('profileDob');
+  if (!dobEl) return;
+  const today = new Date();
+  const maxYear = today.getFullYear() - 16;
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  dobEl.max = maxYear + '-' + mm + '-' + dd;
+  dobEl.min = '1920-01-01';
+}
+setMaxDob();
+
+function normalizeHandle(val) {
+  const h = (val || '').trim().replace(/^@+/, '');
+  return h ? '@' + h : '';
+}
+
+function addSummaryRow(label, value) {
+  const row = document.createElement('div');
+  row.className = 'summary-row';
+  const dt = document.createElement('dt');
+  dt.textContent = label;
+  const dd = document.createElement('dd');
+  dd.textContent = value;
+  row.appendChild(dt);
+  row.appendChild(dd);
+  profileSummaryList.appendChild(row);
+}
+
+function renderSummary(profile) {
+  const displayName = getDisplayLabel(currentUser, profile);
+  profileDoneAvatar.textContent = getFirstInitial(displayName);
+  profileDoneName.textContent = displayName;
+  profileDoneSub.textContent = profile.instagram || profile.email || '';
+
+  profileSummaryList.innerHTML = '';
+  addSummaryRow('Email', profile.email || '');
+  addSummaryRow('Name', profile.fullName || '');
+  const age = calcAge(profile.dob);
+  addSummaryRow('Date of birth', age >= 0 ? `${profile.dob} (${age} yrs)` : (profile.dob || ''));
+  addSummaryRow('Phone / WhatsApp', profile.phone || '');
+  addSummaryRow('City', profile.city || '');
+  if (profile.instagram) addSummaryRow('Instagram', profile.instagram);
+}
+
+function populateProfileForm(user, profile) {
+  const providerId = getAuthProviderId(user);
+  const displayName = getDisplayLabel(user, profile);
+  acctAvatar.textContent = getFirstInitial(displayName);
+  acctBarLabel.textContent = providerId === 'google.com' ? 'Signed in with Google' : 'Signed in as';
+  profileGoogleEmail.textContent = user?.email || '';
+  verifyEmailBar.classList.toggle('hidden', Boolean(user?.emailVerified));
+
+  const nameEl = document.getElementById('profileName');
+  const dobEl = document.getElementById('profileDob');
+  const phoneEl = document.getElementById('profilePhone');
+  const cityEl = document.getElementById('profileCity');
+  const igEl = document.getElementById('profileInstagram');
+
+  if (profile) {
+    nameEl.value = profile.fullName || '';
+    dobEl.value = profile.dob || '';
+    phoneEl.value = profile.phone || '';
+    cityEl.value = profile.city || '';
+    igEl.value = profile.instagram || '';
+    profileAgree.checked = true;
+    profileAgreeWrap.classList.add('hidden');
+    profileSubmitBtn.textContent = 'Save changes';
+  } else {
+    nameEl.value = pendingSignupMeta?.fullName || user?.displayName || '';
+    dobEl.value = '';
+    phoneEl.value = '';
+    cityEl.value = '';
+    igEl.value = pendingSignupMeta?.instagram || '';
+    profileAgree.checked = false;
+    profileAgreeWrap.classList.remove('hidden');
+    profileSubmitBtn.textContent = 'Save profile';
+  }
+}
+
+function setMode(mode, updateHistory) {
+  clearNotice();
+  clearAllErrors();
+  const isProfile = mode === 'profile';
+  const isDone = mode === 'profile-done';
+  const hideChrome = mode === 'reset' || isProfile || isDone;
+
+  loginForm.classList.toggle('hidden', mode !== 'login');
+  signupForm.classList.toggle('hidden', mode !== 'signup');
+  resetForm.classList.toggle('hidden', mode !== 'reset');
+  profileForm.classList.toggle('hidden', !isProfile);
+  profileDone.classList.toggle('hidden', !isDone);
+  modeTabs.classList.toggle('hidden', hideChrome);
+  oauthBlock.classList.toggle('hidden', hideChrome);
+  stepMeta.classList.toggle('hidden', !isProfile || hasExistingProfile);
+  authBox.classList.toggle('is-wide', isProfile || isDone);
+
+  tabLogin.setAttribute('aria-selected', mode === 'login' ? 'true' : 'false');
+  tabSignup.setAttribute('aria-selected', mode === 'signup' ? 'true' : 'false');
+
+  if (mode === 'signup') {
+    heading.innerHTML = 'Join the <em>cult.</em>';
+    sub.textContent = 'Create your account for guestlist invites, limited merch drops, and creator updates.';
+    googleBtnLabel.textContent = 'Sign up with Google';
+    document.title = 'Sign Up — fvk.cult';
+    if (updateHistory && window.history?.replaceState) window.history.replaceState(null, '', '/signup');
+  } else if (mode === 'reset') {
+    heading.innerHTML = 'Reset <em>password.</em>';
+    sub.textContent = 'Enter the email connected to your account and we will send recovery steps.';
+    document.title = 'Reset Password — fvk.cult';
+  } else if (isProfile) {
+    heading.innerHTML = hasExistingProfile ? 'Update your <em>profile.</em>' : 'Complete your <em>profile.</em>';
+    sub.textContent = hasExistingProfile
+      ? 'Edit your basic member details below and save changes to your account.'
+      : 'Add a few basic details so we can personalize guestlists, drops, and collabs.';
+    document.title = hasExistingProfile ? 'Edit Profile — fvk.cult' : 'Complete Profile — fvk.cult';
+  } else if (isDone) {
+    heading.innerHTML = 'Your <em>profile.</em>';
+    sub.textContent = 'Manage your saved member details below or head back to explore fvk.cult.';
+    document.title = 'Your Profile — fvk.cult';
+  } else {
+    heading.innerHTML = 'Welcome <em>back.</em>';
+    sub.textContent = 'Log in to manage your passes, merch enquiries, and community profile.';
+    googleBtnLabel.textContent = 'Continue with Google';
+    document.title = 'Log In — fvk.cult';
+    if (updateHistory && window.history?.replaceState) window.history.replaceState(null, '', '/login');
+  }
+}
+
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+      showNotice('err', 'Unable to reach Firebase right now. Please check your connection and reload.');
+    }
+  }
+}
+
+async function loadUserProfile(user) {
+  if (!user) return;
+  if (!user.emailVerified) {
+    currentProfile = null;
+    hasExistingProfile = false;
+    populateProfileForm(user, null);
+    setMode('profile', false);
+    authBox.style.visibility = '';
+    showNotice('info', 'Verify the link sent to your email address, then click "I verified" to save your profile.');
+    return;
+  }
+
+  const profilePath = `users/${user.uid}`;
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (snap.exists()) {
+      currentProfile = snap.data();
+      hasExistingProfile = true;
+      syncNavProfileCache(user, currentProfile);
+      renderSummary(currentProfile);
+      setMode('profile-done', false);
+    } else {
+      currentProfile = null;
+      hasExistingProfile = false;
+      syncNavProfileCache(user, null);
+      populateProfileForm(user, null);
+      setMode('profile', false);
+      document.getElementById('profileName').focus();
+    }
+  } catch (error) {
+    showNotice('err', 'Could not load your profile right now. Please try again.');
+    handleFirestoreError(error, OperationType.GET, profilePath);
+  } finally {
+    authBox.style.visibility = '';
+  }
+}
+
+async function initFirebase() {
+  try {
+    const res = await fetch('/firebase-applet-config.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('Config request failed: ' + res.status);
+    const cfg = await res.json();
+    const app = getApps().length ? getApp() : initializeApp(cfg);
+    auth = getAuth(app);
+    // CRITICAL: Explicitly pass cfg.firestoreDatabaseId (never rely on '(default)')
+    db = getFirestore(app, cfg.firestoreDatabaseId);
+    googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    testConnection();
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (authBusy) return;
+      if (user) {
+        try {
+          await loadUserProfile(user);
+        } catch {
+          // Structured error already logged by handleFirestoreError
+        }
+      } else {
+        currentProfile = null;
+        hasExistingProfile = false;
+        syncNavProfileCache(null, null);
+        if (!profileForm.classList.contains('hidden') || !profileDone.classList.contains('hidden')) {
+          setMode('login', false);
+        } else {
+          modeTabs.classList.remove('hidden');
+          oauthBlock.classList.remove('hidden');
+          loginForm.classList.toggle('hidden', tabSignup.getAttribute('aria-selected') === 'true');
+          signupForm.classList.toggle('hidden', tabSignup.getAttribute('aria-selected') !== 'true');
+        }
+        authBox.style.visibility = '';
+      }
+    });
+  } catch (error) {
+    console.error('Firebase initialization failed:', error);
+    showNotice('err', 'Unable to connect to authentication service right now.');
+  }
+}
+
+tabLogin.addEventListener('click', () => setMode('login', true));
+tabSignup.addEventListener('click', () => setMode('signup', true));
+
+editProfileBtn.addEventListener('click', () => {
+  if (!currentUser) return;
+  populateProfileForm(currentUser, currentProfile);
+  setMode('profile', false);
+  document.getElementById('profileName').focus();
+});
+
+async function handleSignOut() {
+  if (!auth) return;
+  authBusy = true;
+  try {
+    await signOut(auth);
+    currentUser = null;
+    currentProfile = null;
+    hasExistingProfile = false;
+    pendingSignupMeta = null;
+    syncNavProfileCache(null, null);
+    authBox.style.visibility = '';
+    setMode('login', true);
+    showNotice('info', 'You have been signed out.');
+  } catch {
+    showNotice('err', 'Could not sign out right now. Please try again.');
+  } finally {
+    authBusy = false;
+  }
+}
+
+switchAcctBtn.addEventListener('click', handleSignOut);
+signOutBtn.addEventListener('click', handleSignOut);
+
+forgotBtn.addEventListener('click', () => {
+  const currentEmail = document.getElementById('loginEmail').value.trim();
+  setMode('reset', false);
+  if (currentEmail) document.getElementById('resetEmail').value = currentEmail;
+  document.getElementById('resetEmail').focus();
+});
+
+backToLoginBtn.addEventListener('click', () => setMode('login', true));
+
+resendVerifyBtn.addEventListener('click', async () => {
+  if (!currentUser) return;
+  resendVerifyBtn.disabled = true;
+  try {
+    await sendEmailVerification(currentUser);
+    showNotice('ok', 'Verification email sent. Check your inbox and spam folder.');
+  } catch (err) {
+    showNotice('err', friendlyAuthError(err));
+  } finally {
+    resendVerifyBtn.disabled = false;
+  }
+});
+
+checkVerifyBtn.addEventListener('click', async () => {
+  if (!currentUser) return;
+  checkVerifyBtn.disabled = true;
+  try {
+    await currentUser.reload();
+    await currentUser.getIdToken(true);
+    verifyEmailBar.classList.toggle('hidden', Boolean(currentUser.emailVerified));
+    if (currentUser.emailVerified) {
+      await loadUserProfile(currentUser);
+      showNotice('ok', 'Email verified. Complete your profile below to save.');
+    } else {
+      showNotice('info', 'Your email is not verified yet. Open the link in your inbox and click again.');
+    }
+  } catch {
+    showNotice('err', 'Could not refresh verification status. Please try again.');
+  } finally {
+    checkVerifyBtn.disabled = false;
+  }
+});
+
+document.querySelectorAll('.pw-toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+    if (!target) return;
+    const show = target.type === 'password';
+    target.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+});
+
+googleBtn.addEventListener('click', async () => {
+  clearNotice();
+  clearAllErrors();
+  if (!auth || !googleProvider) {
+    showNotice('err', 'Authentication is still loading. Please try again in a moment.');
+    return;
+  }
+  const previousLabel = googleBtnLabel.textContent;
+  googleBtn.disabled = true;
+  googleBtnLabel.textContent = 'Connecting to Google...';
+  authBusy = true;
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    currentUser = cred.user;
+    await loadUserProfile(cred.user);
+  } catch (err) {
+    const msg = friendlyAuthError(err);
+    if (msg) showNotice('err', msg);
+  } finally {
+    authBusy = false;
+    googleBtn.disabled = false;
+    googleBtnLabel.textContent = previousLabel;
+  }
+});
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+  clearNotice();
+  const emailEl = document.getElementById('loginEmail');
+  const pwEl = document.getElementById('loginPassword');
+  const email = emailEl.value.trim();
+  const pw = pwEl.value;
+  let ok = true;
+
+  if (!email || !EMAIL_RE.test(email)) {
+    setErr('loginEmailErr', 'Please enter a valid email address.', emailEl);
+    ok = false;
+  }
+  if (!pw) {
+    setErr('loginPasswordErr', 'Please enter your password.', pwEl);
+    ok = false;
+  }
+  if (!ok || !auth) return;
+
+  setBusy(loginSubmitBtn, true, 'Logging in...', 'Log in');
+  authBusy = true;
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pw);
+    currentUser = cred.user;
+    await loadUserProfile(cred.user);
+  } catch (err) {
+    const msg = friendlyAuthError(err);
+    if (msg) showNotice('err', msg);
+  } finally {
+    authBusy = false;
+    setBusy(loginSubmitBtn, false, 'Logging in...', 'Log in');
+  }
+});
+
+signupForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+  clearNotice();
+  const nameEl = document.getElementById('signupName');
+  const igEl = document.getElementById('signupHandle');
+  const emailEl = document.getElementById('signupEmail');
+  const pwEl = document.getElementById('signupPassword');
+  const confirmEl = document.getElementById('signupConfirm');
+  const agreeEl = document.getElementById('signupAgree');
+  const fullName = nameEl.value.trim();
+  const email = emailEl.value.trim();
+  const igHandle = normalizeHandle(igEl.value);
+  let ok = true;
+
+  if (fullName.length < 2 || fullName.length > 100) {
+    setErr('signupNameErr', 'Please enter your name (2–100 characters).', nameEl);
+    ok = false;
+  }
+  if (!email || !EMAIL_RE.test(email)) {
+    setErr('signupEmailErr', 'Please enter a valid email address.', emailEl);
+    ok = false;
+  }
+  if (pwEl.value.length < 8) {
+    setErr('signupPasswordErr', 'Password must be at least 8 characters long.', pwEl);
+    ok = false;
+  }
+  if (confirmEl.value !== pwEl.value) {
+    setErr('signupConfirmErr', 'Passwords do not match.', confirmEl);
+    ok = false;
+  }
+  if (!agreeEl.checked) {
+    setErr('signupAgreeErr', 'Please agree to the Terms & Conditions and Privacy Policy to continue.', null);
+    ok = false;
+  }
+  if (!ok || !auth) return;
+
+  setBusy(signupSubmitBtn, true, 'Creating account...', 'Create account');
+  authBusy = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pwEl.value);
+    pendingSignupMeta = {
+      fullName: fullName.slice(0, 100),
+      instagram: IG_RE.test(igHandle) ? igHandle : ''
+    };
+    await updateProfile(cred.user, { displayName: fullName.slice(0, 100) });
+    await sendEmailVerification(cred.user);
+    currentUser = cred.user;
+    await loadUserProfile(cred.user);
+  } catch (err) {
+    const msg = friendlyAuthError(err);
+    if (msg) showNotice('err', msg);
+  } finally {
+    authBusy = false;
+    setBusy(signupSubmitBtn, false, 'Creating account...', 'Create account');
+  }
+});
+
+profileForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+  clearNotice();
+  if (!auth?.currentUser || !db) {
+    showNotice('err', 'Please sign in first to save your profile.');
+    setMode('login', true);
+    return;
+  }
+  if (!auth.currentUser.emailVerified) {
+    verifyEmailBar.classList.remove('hidden');
+    showNotice('info', 'Please verify your email address first, then click "I verified" to save your profile.');
+    return;
+  }
+
+  const nameEl = document.getElementById('profileName');
+  const dobEl = document.getElementById('profileDob');
+  const phoneEl = document.getElementById('profilePhone');
+  const cityEl = document.getElementById('profileCity');
+  const igEl = document.getElementById('profileInstagram');
+
+  let ok = true;
+  let firstBad = null;
+  function fail(errId, msg, el) {
+    setErr(errId, msg, el);
+    ok = false;
+    if (!firstBad && el) firstBad = el;
+  }
+
+  const fullName = nameEl.value.trim();
+  if (fullName.length < 2 || fullName.length > 100) {
+    fail('profileNameErr', 'Please enter your full name (2–100 characters).', nameEl);
+  }
+
+  const dob = dobEl.value;
+  const age = calcAge(dob);
+  if (!dob || !DOB_RE.test(dob) || age < 0) {
+    fail('profileDobErr', 'Please select a valid date of birth.', dobEl);
+  } else if (age < 16) {
+    fail('profileDobErr', 'You must be at least 16 years old to join fvk.cult.', dobEl);
+  } else if (age > 110) {
+    fail('profileDobErr', 'Please check your date of birth.', dobEl);
+  }
+
+  const phone = phoneEl.value.trim();
+  const digits = phone.replace(/\D/g, '');
+  if (!PHONE_RE.test(phone) || digits.length < 10 || digits.length > 15) {
+    fail('profilePhoneErr', 'Enter a valid 10-digit phone or WhatsApp number.', phoneEl);
+  }
+
+  const city = cityEl.value;
+  if (!ALLOWED_CITIES.includes(city)) {
+    fail('profileCityErr', 'Please select your city.', cityEl);
+  }
+
+  const igHandle = normalizeHandle(igEl.value);
+  if (!IG_RE.test(igHandle) || igHandle.length > 31) {
+    fail('profileInstagramErr', 'Use letters, numbers, dots, or underscores only (max 30 chars).', igEl);
+  }
+
+  if (!hasExistingProfile && !profileAgree.checked) {
+    fail('profileAgreeErr', 'Please confirm your details and agree to the Terms & Conditions and Privacy Policy.', profileAgree);
+  }
+
+  if (!ok) {
+    if (firstBad?.focus) firstBad.focus();
+    return;
+  }
+
+  const uid = auth.currentUser.uid;
+  const profilePath = `users/${uid}`;
+  const docRef = doc(db, 'users', uid);
+  const saveLabel = hasExistingProfile ? 'Save changes' : 'Save profile';
+  setBusy(profileSubmitBtn, true, 'Saving...', saveLabel);
+
+  try {
+    if (hasExistingProfile) {
+      await updateDoc(docRef, {
+        fullName,
+        dob,
+        phone,
+        city,
+        instagram: igHandle,
+        updatedAt: serverTimestamp()
+      });
+      currentProfile = {
+        ...currentProfile,
+        fullName,
+        dob,
+        phone,
+        city,
+        instagram: igHandle
+      };
+    } else {
+      const payload = {
+        uid,
+        email: auth.currentUser.email,
+        fullName,
+        dob,
+        phone,
+        city,
+        instagram: igHandle,
+        authProvider: getAuthProviderId(auth.currentUser),
+        acceptedTerms: true,
+        acceptedTermsAt: serverTimestamp(),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      await setDoc(docRef, payload);
+      currentProfile = { ...payload };
+      hasExistingProfile = true;
+      pendingSignupMeta = null;
+    }
+
+    syncNavProfileCache(auth.currentUser, currentProfile);
+    renderSummary(currentProfile);
+    setMode('profile-done', false);
+    showNotice('ok', 'Your profile has been saved.');
+  } catch (error) {
+    const errMsg = error instanceof Error ? error.message : '';
+    if (errMsg.includes('Quota exceeded')) {
+      showNotice('err', 'Daily database limit reached. Please try again tomorrow.');
+    } else {
+      showNotice('err', 'Could not save your profile right now. Please try again.');
+    }
+    handleFirestoreError(
+      error,
+      hasExistingProfile ? OperationType.UPDATE : OperationType.CREATE,
+      profilePath
+    );
+  } finally {
+    setBusy(profileSubmitBtn, false, 'Saving...', saveLabel);
+  }
+});
+
+resetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+  clearNotice();
+  const emailEl = document.getElementById('resetEmail');
+  const email = emailEl.value.trim();
+  if (!email || !EMAIL_RE.test(email)) {
+    setErr('resetEmailErr', 'Please enter a valid email address.', emailEl);
+    return;
+  }
+  if (!auth) return;
+
+  setBusy(resetSubmitBtn, true, 'Sending...', 'Send reset link');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showNotice('ok', 'If an account exists for that email, a password reset link has been sent.');
+  } catch (err) {
+    const msg = friendlyAuthError(err);
+    if (msg) showNotice('err', msg);
+  } finally {
+    setBusy(resetSubmitBtn, false, 'Sending...', 'Send reset link');
+  }
+});
+
+// Also ensure authBox is visible when loadUserProfile finishes
+const _origSetMode = setMode;
+if (readNavProfileCache()) {
+  authBox.style.visibility = 'hidden';
+}
+
+// Detect initial mode from URL path or query param
+const initialPath = (window.location.pathname || '').toLowerCase();
+const params = new URLSearchParams(window.location.search || '');
+const qMode = (params.get('mode') || '').toLowerCase();
+if (initialPath.indexOf('/signup') === 0 || qMode === 'signup') {
+  _origSetMode('signup', false);
+} else {
+  _origSetMode('login', false);
+}
+
+initFirebase().finally(() => {
+  setTimeout(() => { authBox.style.visibility = ''; }, 1200);
+});
+</script>
+</body>
+</html>

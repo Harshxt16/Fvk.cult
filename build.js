@@ -26,6 +26,7 @@ function copyIfExists(src, dest) {
 fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
 copyIfExists(path.join(root, 'index.html'), path.join(pub, 'index.html'));
 copyIfExists(path.join(root, 'hero3d.js'), path.join(pub, 'hero3d.js'));
+copyIfExists(path.join(root, 'firebase-applet-config.json'), path.join(pub, 'firebase-applet-config.json'));
 copyIfExists(path.join(root, 'src', 'assets', 'images'), path.join(pub, 'src', 'assets', 'images'));
 
 console.log('Synced static assets into public/ for Express and Vercel CDN');

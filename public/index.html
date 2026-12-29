@@ -293,10 +293,15 @@ body{font-family:"Archivo Black",system-ui,sans-serif;padding-top:env(safe-area-
 .hero-nav-btn:focus-visible,.hero-nav-link:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
 .hero-nav-sep{color:rgba(255,255,255,.42);font-size:11px;user-select:none}
 .hero-nav-sign span{border-bottom:1.5px solid rgba(255,255,255,.9);padding-bottom:2px}
+.hero-nav-sign.is-profile{gap:8px;padding:4px 2px}
+.hero-nav-sign.is-profile .hero-profile-label{border-bottom:0;padding-bottom:0;font-weight:600;letter-spacing:.05em}
+.hero-profile-avatar{width:28px;height:28px;border-radius:999px;background:#ff6a00;color:#170900;font-family:"Archivo Black",system-ui,sans-serif;font-size:13px;font-weight:400;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid rgba(255,255,255,.72);box-shadow:0 2px 10px rgba(0,0,0,.4)}
 @media (max-width:560px){
   .hero-nav-right{gap:7px}
   .hero-nav-sep{font-size:9px}
   .hero-nav-btn,.hero-nav-link{font-size:10.5px;letter-spacing:.02em;padding:6px 1px}
+  .hero-profile-avatar{width:24px;height:24px;font-size:11.5px}
+  .hero-nav-sign.is-profile{gap:5px}
 }
 #heroStageInner{position:static;width:100%;display:flex;flex-direction:column;align-items:center;margin-top:clamp(14px,3.2dvh,42px);pointer-events:none}
 #heroWordmarkWrap{position:relative;z-index:2;width:min(72vw,880px);margin-top:0;display:flex;justify-content:center;pointer-events:none;user-select:none;will-change:transform}
@@ -342,6 +347,8 @@ body.menu-open #menu{visibility:visible;transition:none}
 #menu a{display:block;color:inherit;text-decoration:none;font-weight:500;font-size:clamp(26px,4.2vw,64px);line-height:1.02;letter-spacing:-.025em;padding:.04em 0;opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
 body.menu-open #menu a{opacity:1;transform:none;transition-delay:.25s}
 #menu a:hover{text-decoration:underline;text-underline-offset:.1em}
+#menu a.is-profile{display:inline-flex;align-items:center;gap:clamp(10px,1.4vw,18px);width:fit-content}
+.menu-profile-avatar{width:clamp(34px,4.1vw,58px);height:clamp(34px,4.1vw,58px);border-radius:999px;background:#ff6a00;color:#170900;font-family:"Archivo Black",system-ui,sans-serif;font-size:clamp(16px,2vw,28px);font-weight:400;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 #menu a:focus-visible{outline:2px solid #111;outline-offset:4px}
 #menuCancelBtn{position:absolute;top:calc(clamp(14px,2.4vh,26px) + env(safe-area-inset-top,0px));left:clamp(18px,2.4vw,44px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:#111;color:#f5f4ef;border:1.5px solid #111;border-radius:10px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,background-color .16s ease,color .16s ease;-webkit-tap-highlight-color:transparent}
 body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
@@ -442,6 +449,9 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 @keyframes footerPop{0%{transform:scale(1)}40%{transform:scale(.9) rotate(-4deg)}75%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0deg)}}
 .fvk-chrome-wordmark.animate-pop{animation:footerPop .36s cubic-bezier(.22,1,.36,1)}
 .footer-tagline{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.footer-legal{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:11.5px;letter-spacing:.04em;text-transform:lowercase;color:rgba(255,255,255,.58)}
+.footer-legal a{color:rgba(255,255,255,.68);text-decoration:none;border-bottom:1px solid transparent;transition:color .16s ease,border-color .16s ease}
+.footer-legal a:hover{color:#ff8a2a;border-bottom-color:#ff8a2a}
 
 /* Main page floating quick dock: Event + Merch cards (hover lift + vanish on scroll > 70px) */
 #heroQuickDock{position:fixed;right:clamp(16px,2.8vw,32px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:stretch;gap:12px;max-width:calc(100vw - 24px);pointer-events:none}
@@ -598,6 +608,9 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       <a href="/about" style="color:#ff8a2a">About Us</a>
       <a href="/brand-deals" style="color:#ff8a2a">Brand Deals</a>
       <a href="/type-garden" style="color:#ff8a2a">Type Garden</a>
+      <a href="/login" style="color:#ff8a2a">Log in</a>
+      <a href="/privacy" style="color:#ff8a2a">Privacy Policy</a>
+      <a href="/terms" style="color:#ff8a2a">Terms &amp; Conditions</a>
       <a href="https://www.instagram.com/fvk.cult/" style="color:#ff8a2a">Instagram (@fvk.cult)</a>
     </p>
   </div>
@@ -605,7 +618,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
 
 <nav id="menu" aria-label="menu" aria-hidden="true">
   <button id="menuCancelBtn" type="button" aria-label="Cancel and close menu">&#10005; CANCEL</button>
-  <ul><li><a href="#">login</a></li><li><a href="#">signup</a></li></ul>
+  <ul><li><a href="/login" id="loginLink">login</a></li><li><a href="/signup" id="signupLink">signup</a></li></ul>
   <ul><li><a href="/brand-deals" id="brandDealsLink">brand deals</a></li><li><a href="/about" id="aboutLink">about us</a></li><li><a href="https://www.instagram.com/j/CF07ky6ehUr1fn7A/" target="_blank" rel="noopener noreferrer">creators club</a></li></ul>
   <ul><li><a href="https://www.instagram.com/fvk.cult/" target="_blank" rel="noopener">instagram</a></li><li><a href="/merch" id="merchLink">merch</a></li><li><a href="/events" id="eventsLink">events</a></li><li><a href="/type-garden" id="typeGardenLink">type garden</a></li></ul>
 </nav>
@@ -946,6 +959,11 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
           </svg>
         </div>
         <p class="footer-tagline">@fvk.cult &bull; zero fucks given</p>
+        <p class="footer-legal">
+          <a href="/privacy">privacy policy</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/terms">terms &amp; conditions</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -2272,7 +2290,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
   if(heroEventsBtn) heroEventsBtn.addEventListener('click',openEvents);
   if(heroMerchBtn) heroMerchBtn.addEventListener('click',openMerch);
   if(heroMenuBtn) heroMenuBtn.addEventListener('click',function(e){ e.stopPropagation(); setMenu(!page.classList.contains('open')); });
-  if(heroSignBtn) heroSignBtn.addEventListener('click',function(){ showSoonToast(); });
+  if(heroSignBtn) heroSignBtn.addEventListener('click',function(){ window.location.href='/login'; });
 
   menu.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('a'):null;
@@ -2301,7 +2319,7 @@ body.menu-open #menuCancelBtn{opacity:1;transform:none;transition-delay:.2s}
       openMerch();
       return;
     }
-    if(a.id==='typeGardenLink'){
+    if(a.id==='typeGardenLink'||a.id==='loginLink'||a.id==='signupLink'){
       setMenu(false);
       return;
     }
@@ -2421,5 +2439,6 @@ if (document.getElementById('orange')?.classList.contains('dark')) {
   window.__mountHero3d();
 }
 </script>
+<script type="module" src="/auth-nav.js"></script>
 </body>
 </html>
